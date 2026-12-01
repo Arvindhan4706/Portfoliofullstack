@@ -1,30 +1,65 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import {
+  Space_Grotesk,
+  Plus_Jakarta_Sans,
+  JetBrains_Mono,
+} from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { siteConfig } from "@/data/site";
 
-const inter = Inter({ subsets: ["latin"] });
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space-grotesk",
+  display: "swap",
+});
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-plus-jakarta",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: "Arvindhan SM — Freelance Full-Stack Web Developer",
-  description:
-    "Arvindhan SM is a freelance full-stack web developer building modern websites, web applications and digital experiences for businesses, startups and organizations.",
-  metadataBase: new URL("https://arvindhansm.com"),
+  title: {
+    default: `${siteConfig.name} — AI Engineer, Full-Stack Developer & Product Builder`,
+    template: `%s | ${siteConfig.name}`,
+  },
+  description: siteConfig.heroDescription,
+  metadataBase: new URL(siteConfig.siteUrl),
+  keywords: [
+    "Arvindhan SM",
+    "AI Engineer",
+    "Full-Stack Developer",
+    "Product Builder",
+    "Chennai Institute of Technology",
+    "CodeMind",
+    "VoiceGuard AI",
+    "CyberShield AI",
+    "Next.js",
+    "FastAPI",
+    "PyTorch",
+  ],
+  authors: [{ name: siteConfig.name, url: siteConfig.github }],
   openGraph: {
-    title: "Arvindhan SM — Freelance Full-Stack Web Developer",
-    description:
-      "Premium websites and digital experiences for ambitious businesses. Next.js, React, full-stack development.",
-    url: "https://arvindhansm.com",
-    siteName: "Arvindhan SM",
+    title: `${siteConfig.name} — AI Engineer, Full-Stack Developer & Product Builder`,
+    description: siteConfig.heroDescription,
+    url: siteConfig.siteUrl,
+    siteName: siteConfig.name,
     type: "website",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Arvindhan SM — Freelance Full-Stack Web Developer",
-    description:
-      "Premium websites and digital experiences for ambitious businesses.",
+    title: `${siteConfig.name} — AI Engineer, Full-Stack Developer & Product Builder`,
+    description: siteConfig.heroDescription,
   },
   robots: {
     index: true,
@@ -37,32 +72,46 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const personJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: siteConfig.name,
+    jobTitle: "AI Engineer, Full-Stack Developer & Product Builder",
+    url: siteConfig.siteUrl,
+    email: siteConfig.email,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Chennai",
+      addressCountry: "IN",
+    },
+    alumniOf: {
+      "@type": "CollegeOrUniversity",
+      name: siteConfig.education.institution,
+    },
+    sameAs: [siteConfig.github, siteConfig.linkedin],
+    knowsAbout: [
+      "Artificial Intelligence",
+      "Machine Learning",
+      "Full-Stack Development",
+      "Next.js",
+      "TypeScript",
+      "Python",
+      "FastAPI",
+      "PyTorch",
+      "MLOps",
+    ],
+  };
+
   return (
-    <html lang="en" className="scroll-smooth">
-      <body
-        className={`${inter.className} bg-background text-foreground antialiased selection:bg-zinc-800 selection:text-zinc-50 dark:selection:bg-zinc-200 dark:selection:text-zinc-900`}
-      >
+    <html
+      lang="en"
+      className={`${spaceGrotesk.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} scroll-smooth`}
+    >
+      <body className="bg-background text-foreground antialiased selection:bg-emerald-500/30 selection:text-emerald-100">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Person",
-              name: "Arvindhan SM",
-              jobTitle: "Freelance Full-Stack Web Developer",
-              url: "https://arvindhansm.com",
-              email: "arvindhan476@gmail.com",
-              sameAs: ["https://www.linkedin.com/in/arvindhansm"],
-              knowsAbout: [
-                "Next.js",
-                "React",
-                "TypeScript",
-                "Node.js",
-                "Python",
-                "Web Development",
-                "Full-Stack Development",
-              ],
-            }),
+            __html: JSON.stringify(personJsonLd),
           }}
         />
         <div className="relative min-h-screen flex flex-col">

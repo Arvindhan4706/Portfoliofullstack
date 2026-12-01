@@ -22,6 +22,10 @@ function isRateLimited(ip: string): boolean {
 
 // ── Validation schema ──
 const projectTypes = [
+  "ai_system",
+  "full_stack_product",
+  "research_collaboration",
+  "engineering_opportunity",
   "business_website",
   "web_application",
   "ecommerce",
@@ -35,15 +39,19 @@ const contactSchema = z.object({
   name: z.string().min(1, "Name is required").max(100),
   email: z.string().email("Invalid email address").max(254),
   company: z.string().max(150).optional().or(z.literal("")),
-  projectType: z.enum(projectTypes, { message: "Please select a project type" }),
-  budget: z.string().min(1, "Please enter your budget").max(100),
+  projectType: z.enum(projectTypes, { message: "Please select an inquiry type" }),
+  budget: z.string().min(1, "Please enter a budget or scope note").max(100),
   timeline: z.enum(timelines, { message: "Please select a timeline" }),
   website: z.string().url("Please enter a valid URL").optional().or(z.literal("")),
-  description: z.string().min(1, "Please describe your project").max(3000),
+  description: z.string().min(1, "Please describe your inquiry").max(3000),
   honeypot: z.string().max(0).optional(),
 });
 
 const projectTypeLabels: Record<string, string> = {
+  ai_system: "AI / ML System Engineering",
+  full_stack_product: "Full-Stack Product Build",
+  research_collaboration: "Research Collaboration",
+  engineering_opportunity: "Engineering Role / Internship",
   business_website: "Business Website",
   web_application: "Web Application",
   ecommerce: "E-commerce",
