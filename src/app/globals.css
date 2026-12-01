@@ -1,67 +1,82 @@
 @import "tailwindcss";
 
-@theme {
-  --color-zinc-50: #fafafa;
-  --color-zinc-100: #f4f4f5;
-  --color-zinc-200: #e4e4e7;
-  --color-zinc-300: #d4d4d8;
-  --color-zinc-400: #a1a1aa;
-  --color-zinc-500: #71717a;
-  --color-zinc-600: #52525b;
-  --color-zinc-700: #3f3f46;
-  --color-zinc-800: #27272a;
-  --color-zinc-900: #18181b;
-  --color-zinc-950: #09090b;
+@theme inline {
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 
-  --color-accent: #f4f4f5;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-brass: var(--brass);
 }
 
 :root {
-  --background: var(--color-zinc-50);
-  --foreground: var(--color-zinc-950);
-  --border: var(--color-zinc-200);
-
-  --muted: var(--color-zinc-100);
-  --muted-foreground: var(--color-zinc-500);
+  --background: #0b0c10;
+  --foreground: #f3f2ee;
+  --surface: #111318;
+  --surface-elevated: #171a22;
+  --border: rgba(243, 242, 238, 0.1);
+  --muted: #161922;
+  --muted-foreground: #9ca3af;
+  --accent: #10b981;
+  --accent-foreground: #06130e;
+  --brass: #d9a05b;
+  color-scheme: dark;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: var(--color-zinc-950);
-    --foreground: var(--color-zinc-50);
-    --border: var(--color-zinc-800);
-
-    --muted: var(--color-zinc-900);
-    --muted-foreground: var(--color-zinc-400);
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: var(--background);
+  color: var(--foreground);
 }
 
 body {
   background-color: var(--background);
   color: var(--foreground);
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
 }
 
-html {
-  scroll-behavior: smooth;
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
 }
 
-/* Focus states for accessibility */
+code, pre, .font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Subtle architectural grid background utility */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(243, 242, 238, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(243, 242, 238, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Accessible focus outlines */
 :focus-visible {
-  outline: 2px solid var(--foreground);
-  outline-offset: 2px;
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
-/* Select styling */
+/* Form select styling */
 select {
   color: var(--foreground);
   background-color: var(--muted);
 }
 
 select option {
-  background-color: var(--background);
-  color: var(--foreground);
+  background-color: #111318;
+  color: #f3f2ee;
 }
 
 /* Marquee animation */
@@ -75,12 +90,46 @@ select option {
 }
 
 .animate-marquee {
-  animation: marquee 30s linear infinite;
+  animation: marquee 34s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   .animate-marquee {
     animation: none;
+  }
+}
+
+/* Clean print layout for /resume */
+@media print {
+  :root {
+    --background: #ffffff;
+    --foreground: #111827;
+    --surface: #ffffff;
+    --surface-elevated: #f9fafb;
+    --border: #e5e7eb;
+    --muted: #f3f4f6;
+    --muted-foreground: #4b5563;
+    --accent: #047857;
+    color-scheme: light;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
   }
 }
 

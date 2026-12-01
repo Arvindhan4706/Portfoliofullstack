@@ -2,36 +2,42 @@
 
 export const ValueStrip = () => {
   const capabilities = [
-    "NEXT.JS & REACT",
-    "FULL-STACK DEVELOPMENT",
-    "MODERN UI/UX",
-    "RESPONSIVE DESIGN",
-    "API INTEGRATION",
-    "DATABASES",
-    "AI/ML INTEGRATION",
+    "AST & CODE GRAPH INTELLIGENCE",
+    "REAL-TIME AUDIO ANTI-SPOOFING",
+    "EXPLAINABLE THREAT DETECTION",
+    "REPRODUCIBLE MLOPS (DVC / MLFLOW)",
+    "NEXT.JS & TYPESCRIPT SYSTEMS",
+    "FASTAPI & WEBSOCKET BACKENDS",
+    "PRISMA & POSTGRESQL ARCHITECTURE",
     "PRODUCTION DEPLOYMENT",
   ];
 
   return (
-    <section className="border-y border-border bg-muted py-6 overflow-hidden">
+    <section
+      aria-label="Engineering Capabilities"
+      className="border-b border-white/10 bg-surface py-4 overflow-hidden"
+    >
       <div className="flex w-full whitespace-nowrap">
         <div className="animate-marquee inline-flex items-center">
           {capabilities.map((item, i) => (
             <div key={`first-${i}`} className="flex items-center">
-              <span className="text-xs md:text-sm font-semibold tracking-widest text-muted-foreground mx-4 md:mx-8">
+              <span className="font-mono text-[11px] font-medium tracking-[0.2em] text-muted-foreground mx-5 md:mx-8">
                 {item}
               </span>
-              <span className="text-border mx-2">•</span>
+              <span className="text-emerald-500/60 mx-1">/</span>
             </div>
           ))}
         </div>
-        <div className="animate-marquee inline-flex items-center" aria-hidden="true">
+        <div
+          className="animate-marquee inline-flex items-center"
+          aria-hidden="true"
+        >
           {capabilities.map((item, i) => (
             <div key={`second-${i}`} className="flex items-center">
-              <span className="text-xs md:text-sm font-semibold tracking-widest text-muted-foreground mx-4 md:mx-8">
+              <span className="font-mono text-[11px] font-medium tracking-[0.2em] text-muted-foreground mx-5 md:mx-8">
                 {item}
               </span>
-              <span className="text-border mx-2">•</span>
+              <span className="text-emerald-500/60 mx-1">/</span>
             </div>
           ))}
         </div>

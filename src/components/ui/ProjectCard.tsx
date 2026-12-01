@@ -1,124 +1,88 @@
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, Code2 } from "lucide-react";
 import { Project } from "@/data/projects";
-import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { ProjectStatusBadge } from "@/components/ui/ProjectStatusBadge";
+import { ProjectSchematic } from "@/components/visuals/ProjectSchematic";
 
 interface ProjectCardProps {
   project: Project;
 }
 
-const statusLabels: Record<Project["status"], string> = {
-  client: "Client Project",
-  personal: "Personal Project",
-  academic: "Academic Project",
-  prototype: "Prototype",
-};
-
 export const ProjectCard = ({ project }: ProjectCardProps) => {
   return (
-    <div className="group relative flex flex-col md:flex-row gap-8 py-12 border-b border-border last:border-b-0">
-      {/* Project Screenshot — larger */}
-      <div className="w-full md:w-[55%] aspect-video rounded-xl bg-muted border border-border overflow-hidden relative flex-shrink-0 group-hover:border-foreground/30 transition-colors">
-        {project.image ? (
-          <div className="absolute inset-2 overflow-hidden rounded-lg">
-            <Image
-              src={project.image}
-              alt={project.title}
-              fill
-              className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
-              sizes="(max-width: 768px) 100vw, 55vw"
-            />
-          </div>
-        ) : (
-          <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-zinc-100 to-zinc-200 dark:from-zinc-800 dark:to-zinc-900">
-            <span className="text-2xl font-bold tracking-tighter opacity-20">
-              {project.title.substring(0, 2).toUpperCase()}
-            </span>
-          </div>
-        )}
+    <article className="group flex flex-col md:flex-row gap-8 py-10 border-b border-white/10 last:border-b-0">
+      <div className="w-full md:w-[50%] shrink-0">
+        <ProjectSchematic project={project} />
       </div>
 
-      {/* Project Info */}
-      <div className="w-full md:w-[45%] flex flex-col justify-center">
-        {/* Status badge */}
-        <div className="flex items-center gap-3 mb-4">
-          <span className="text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-full bg-muted border border-border text-muted-foreground">
-            {statusLabels[project.status]}
-          </span>
-          <span className="text-xs font-semibold tracking-wider uppercase text-muted-foreground">
-            {project.category}
+      <div className="w-full md:w-[50%] flex flex-col justify-center space-y-4">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <ProjectStatusBadge status={project.status} />
+          <span className="font-mono text-xs text-emerald-400">
+            {project.primaryCategoryLabel}
           </span>
         </div>
 
-        <h3 className="text-2xl md:text-3xl font-bold tracking-tight mb-4 group-hover:text-foreground/80 transition-colors">
+        <h3 className="font-display text-2xl md:text-3xl font-bold tracking-tight">
           {project.title}
         </h3>
 
-        <p className="text-muted-foreground mb-5 text-balance leading-relaxed">
-          {project.description}
+        <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+          {project.shortDescription}
         </p>
 
-        {/* Challenge → Approach → Result */}
-        <div className="space-y-3 mb-6 text-sm">
-          <div>
-            <span className="font-semibold text-foreground">Challenge: </span>
-            <span className="text-muted-foreground">{project.challenge}</span>
-          </div>
-          <div>
-            <span className="font-semibold text-foreground">Approach: </span>
-            <span className="text-muted-foreground">{project.approach}</span>
-          </div>
-          {project.result && (
-            <div>
-              <span className="font-semibold text-foreground">Result: </span>
-              <span className="text-muted-foreground">{project.result}</span>
-            </div>
-          )}
+        <div className="space-y-2 text-xs sm:text-sm text-muted-foreground">
+          <p>
+            <strong className="text-foreground">Problem: </strong>
+            {project.problem}
+          </p>
+          <p>
+            <strong className="text-foreground">Contribution: </strong>
+            {project.contribution}
+          </p>
         </div>
 
-        {/* Technologies */}
-        <div className="flex flex-wrap gap-2 mb-6">
-          {project.technologies.slice(0, 5).map((tech) => (
+        <div className="flex flex-wrap gap-1.5">
+          {project.technologies.slice(0, 6).map((tech) => (
             <span
               key={tech}
-              className="text-xs font-medium px-2.5 py-1 rounded-md bg-muted text-muted-foreground border border-border"
+              className="font-mono text-[11px] px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 text-foreground/85"
             >
               {tech}
             </span>
           ))}
-          {project.technologies.length > 5 && (
-            <span className="text-xs font-medium px-2.5 py-1 rounded-md bg-transparent text-muted-foreground">
-              +{project.technologies.length - 5} more
-            </span>
-          )}
         </div>
 
-        {/* Links */}
-        <div className="mt-auto flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-4 pt-2">
+          <Link
+            href={`/projects/${project.slug}`}
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-foreground hover:text-emerald-400 transition-colors"
+          >
+            Read Case Study
+            <ArrowRight size={15} />
+          </Link>
           <a
-            href={project.liveUrl}
+            href={project.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-sm font-medium hover:text-muted-foreground transition-colors group/link"
+            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
           >
-            View Live Project
-            <ArrowUpRight
-              size={16}
-              className="transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
-            />
+            <Code2 size={14} />
+            GitHub
           </a>
-          {project.githubUrl && (
+          {project.liveUrl && (
             <a
-              href={project.githubUrl}
+              href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+              className="inline-flex items-center gap-1.5 text-sm text-emerald-400 hover:text-emerald-300 transition-colors"
             >
-              GitHub
+              Live Demo
               <ArrowUpRight size={14} />
             </a>
           )}
         </div>
       </div>
-    </div>
+    </article>
   );
 };
