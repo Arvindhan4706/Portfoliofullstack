@@ -25,6 +25,9 @@ export type SchematicVariant =
   | "mecelfab"
   | "nrityalaya"
   | "vedaaura"
+  | "andzee"
+  | "ledgeros"
+  | "orgi"
   | "atmosyn"
   | "smartcare"
   | "youthfest"
@@ -70,7 +73,8 @@ export interface Project {
   contribution: string;
   technologies: string[];
   capabilities: string[];
-  githubUrl: string;
+  githubUrl?: string;
+  isPrivateRepo?: boolean;
   relatedRepos?: { label: string; url: string }[];
   liveUrl?: string;
   image?: string;
@@ -1709,6 +1713,263 @@ export const projects: Project[] = [
       ],
       resultsAndLimitations: [
         "Source available on GitHub; AI rewrite stage remains disabled unless a Supabase `ANTHROPIC_API_KEY` secret is provisioned.",
+      ],
+    },
+  },
+  {
+    slug: "andzee-quiz-arena",
+    title: "ANDZEE (QuizArena)",
+    tagline: "Guest-First Real-Time Multiplayer Quiz Platform",
+    featured: false,
+    categories: ["Full-Stack Development", "Web Applications"],
+    primaryCategoryLabel: "Real-Time Multiplayer Platform",
+    originType: "Personal & Research",
+    status: "In Development",
+    shortDescription:
+      "Open-source, guest-first real-time multiplayer quiz platform where hosts create quizzes, guests join via 6-character room PINs without accounts, and players compete across Speed Rush, Mystery Quest, Survival Arena, and Team Clash. (TypeScript/React 19/Fastify/Drizzle rebuild currently In Development.)",
+    problem:
+      "Educational quiz platforms often gate guest participation behind account creation or paywalls while lacking authoritative server-side multiplayer state.",
+    contribution:
+      "Built the authoritative Node.js + Socket.IO multiplayer engine, 4 game modes, guest reconnect & host-only controls, 20+ automated test suites, and ongoing TypeScript/Fastify/Drizzle rebuild.",
+    technologies: [
+      "Node.js",
+      "Socket.IO",
+      "JavaScript",
+      "HTML5 & CSS3",
+      "Zod",
+      "PostgreSQL",
+      "Supabase",
+      "Vercel",
+    ],
+    capabilities: [
+      "Host-only quiz creation, CSV import & live room management",
+      "Account-free guest joining via 6-character room PIN & reconnect support",
+      "4 real-time game modes: Speed Rush, Mystery Quest, Survival Arena, Team Clash",
+      "20+ automated test suites covering host rules, anti-cheat & multi-room load",
+      "Newer Vite + React 19 + TypeScript + Fastify + Drizzle ORM rebuild in progress",
+    ],
+    githubUrl: "https://github.com/Arvindhan4706/QuizArena",
+    liveUrl: "https://andzee.vercel.app/",
+    schematic: "andzee",
+    caseStudy: {
+      overview:
+        "ANDZEE (QuizArena) is a guest-first real-time multiplayer educational quiz platform. The current live v1 implementation runs on a zero-build Node.js HTTP + Socket.IO server with static HTML/CSS/JS arena & authoring UIs, while a modern Vite + React 19 + TypeScript + Fastify + Drizzle ORM rebuild is actively In Development.",
+      problemStatement:
+        "Classroom and community quiz sessions need instant PIN-based joining without forcing every player to register an account, backed by authoritative server timing and anti-cheat validation.",
+      objectives: [
+        "Enable account-free guest participation via 6-character room PINs with reconnect support.",
+        "Enforce host-only quiz management and authoritative server-side scoring across 4 game modes.",
+        "Evolve the codebase toward a strict TypeScript + Fastify + PostgreSQL + Drizzle ORM architecture.",
+      ],
+      solution:
+        "Implemented `server.mjs` with Socket.IO room state, atomic JSON persistence + PostgreSQL/Supabase migration scripts, and dual-theme UIs (Dark Arena + Light Authoring Studio), alongside an in-progress TypeScript/React 19/Fastify/Drizzle rebuild.",
+      architectureSummary:
+        "Current v1: Node.js + Socket.IO + Zod + static HTML/CSS/JS; In-Development Rebuild: Vite + React 19 + TypeScript + Tailwind CSS 4 + Fastify + Socket.IO + PostgreSQL + Drizzle ORM.",
+      architectureLayers: [
+        {
+          layer: "Arena & Authoring Frontend",
+          components: ["Dark Arena UI", "Light Authoring Studio (`create.html`)", "Socket.IO Client"],
+          responsibility: "Handles PIN joining, live match rooms, CSV quiz import, and host controls.",
+        },
+        {
+          layer: "Authoritative Multiplayer Engine",
+          components: ["Node.js (`server.mjs`)", "Socket.IO 4.8", "Zod Validation", "Anti-Cheat Controls"],
+          responsibility: "Manages room lifecycles, 4 game modes, guest identity linking, and rate limiting.",
+        },
+        {
+          layer: "Persistence & Rebuild Target",
+          components: ["Atomic JSON Store", "PostgreSQL / Supabase Scripts", "Drizzle ORM (In Development)"],
+          responsibility: "Persists quizzes, classrooms, and backups with SHA-256 verification.",
+        },
+      ],
+      coreFeatures: [
+        "4 multiplayer modes: Speed Rush, Mystery Quest, Survival Arena, and Team Clash.",
+        "Guest-first PIN joining with reconnect support and host-only management.",
+        "CSV import, quality checks, and optional Gemini AI quiz drafts.",
+      ],
+      roleAndContributions: [
+        "Architected and implemented the Socket.IO multiplayer server, frontend arena/studio, automated test suites, and ongoing TypeScript/Fastify rebuild.",
+      ],
+      engineeringChallenges: [
+        "Preventing client-side score tampering and handling mid-match guest reconnects cleanly.",
+      ],
+      testingAndValidation: [
+        "20+ automated test scripts in `tests/` covering host-only rules, anti-cheat, guest linking, streaks, rate limiting, and multi-room load.",
+        "Live reference site verified at `https://andzee.vercel.app/` (HTTP 200).",
+      ],
+      resultsAndLimitations: [
+        "Live v1 reference deployed at `andzee.vercel.app`.",
+        "The Vite + React 19 + TypeScript + Fastify + Drizzle ORM + Vitest/Playwright rebuild is currently In Development and not yet the active production branch.",
+      ],
+    },
+  },
+  {
+    slug: "ledgeros",
+    title: "LedgerOS",
+    tagline: "Private Freelance Operations & Tenant-Isolated Client Portal",
+    featured: false,
+    categories: ["Full-Stack Development", "Web Applications"],
+    primaryCategoryLabel: "SaaS & Financial Workflow Platform",
+    originType: "Personal & Research",
+    status: "Live",
+    shortDescription:
+      "Single-owner freelance management and tenant-isolated client collaboration platform built with Next.js 15, React 19, TypeScript, PostgreSQL/PGlite, Drizzle ORM, Decimal.js, pdf-lib, and Playwright.",
+    problem:
+      "Independent developers juggle fragmented tools for proposals, client approvals, invoices, expenses, and file sharing without strict tenant isolation.",
+    contribution:
+      "Architected the two-role Next.js 15 + Drizzle ORM platform with Owner (`/app`) and Client (`/client`) portals, Decimal.js financial math, PDF invoicing, and Vitest/Playwright tests.",
+    technologies: [
+      "Next.js 15",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS 4",
+      "PostgreSQL",
+      "Drizzle ORM",
+      "Decimal.js",
+      "Zod",
+      "pdf-lib",
+      "Nodemailer",
+      "Vitest",
+      "Playwright",
+    ],
+    capabilities: [
+      "Strict two-role isolation: Owner (`/app`) vs. invited Client Portal (`/client`)",
+      "Precision financial calculations using `decimal.js`",
+      "Invoices (PDF, email, payment link, WhatsApp share) & 1-click Estimate conversion",
+      "Project milestones, versioned file sharing, expenses & client statements",
+      "PGlite local PostgreSQL & production PostgreSQL via Drizzle ORM",
+    ],
+    githubUrl: "https://github.com/Arvindhan4706/LedgerOS",
+    liveUrl: "https://ledgeros-pi.vercel.app/",
+    schematic: "ledgeros",
+    caseStudy: {
+      overview:
+        "LedgerOS is a private, single-owner freelance management system paired with a restricted multi-client collaboration portal. Built with Next.js 15 App Router, strict TypeScript, Drizzle ORM, and Decimal.js.",
+      problemStatement:
+        "Freelancers need unified project, estimate, invoice, and expense workflows where invited clients can approve milestones and download their own invoices without ever accessing internal financial reports or other clients' data.",
+      objectives: [
+        "Enforce strict tenant isolation between the Owner workspace and invited Client portals.",
+        "Use `decimal.js` for exact monetary arithmetic across invoices, estimates, payments, and expenses.",
+        "Provide automated PDF generation, email dispatch, and Vitest/Playwright test coverage.",
+      ],
+      solution:
+        "Implemented a Next.js 15 + Drizzle ORM + PostgreSQL/PGlite architecture with `jose` JWT sessions, `otplib` 2FA support, `pdf-lib` invoice rendering, `xlsx` exports, and Nodemailer integration.",
+      architectureSummary:
+        "Next.js 15 App Router (`/app` Owner + `/client` Portal) + Drizzle ORM + PostgreSQL/PGlite + Decimal.js.",
+      architectureLayers: [
+        {
+          layer: "Two-Role App Router UI",
+          components: ["Owner Workspace (`/app/...`)", "Client Portal (`/client/...`)", "Invite Flow (`/invite/[token]`)"],
+          responsibility: "Separates owner financial/admin controls from client-scoped project and invoice views.",
+        },
+        {
+          layer: "Auth, Math & Document Engine",
+          components: ["`jose` JWT + `bcryptjs` + `otplib`", "`decimal.js`", "`pdf-lib` & `xlsx`", "Nodemailer"],
+          responsibility: "Enforces session security, exact financial math, PDF/Excel exports, and email delivery.",
+        },
+        {
+          layer: "Database Layer",
+          components: ["Drizzle ORM", "PostgreSQL (`pg`)", "PGlite (`@electric-sql/pglite`)"],
+          responsibility: "Provides typed schema migrations and local or hosted PostgreSQL persistence.",
+        },
+      ],
+      coreFeatures: [
+        "Invoices with PDF export, email dispatch, payment links, cloning, and WhatsApp sharing.",
+        "Estimates with client approval and 1-click conversion to invoices.",
+        "Client milestone approvals, versioned file sharing, and private messaging.",
+      ],
+      roleAndContributions: [
+        "Sole architect and developer across frontend, Drizzle schema, financial logic, PDF/email workflows, and test suites.",
+      ],
+      engineeringChallenges: [
+        "Guaranteeing zero cross-tenant data leakage between `/app` and `/client` routes and avoiding floating-point rounding errors in financial totals.",
+      ],
+      testingAndValidation: [
+        "Configured with Vitest (`pnpm test`) and Playwright E2E (`pnpm test:e2e`) alongside `tsc --noEmit`.",
+        "Live preview verified at `https://ledgeros-pi.vercel.app/` (HTTP 200).",
+      ],
+      resultsAndLimitations: [
+        "Live preview deployed on Vercel (`ledgeros-pi.vercel.app`).",
+        "Conditionally production-ready: full production deployment requires configuring external PostgreSQL backup/restore procedures, `SESSION_SECRET`, and SMTP environment variables.",
+      ],
+    },
+  },
+  {
+    slug: "orgi-instruments",
+    title: "ORGI Instruments & Sensors",
+    tagline: "Private Corporate Catalogue & GitHub-Backed Approval Workflow Platform",
+    featured: false,
+    categories: [
+      "Full-Stack Development",
+      "Web Applications",
+      "Client & Organizational Projects",
+    ],
+    primaryCategoryLabel: "Private Client Platform (In Development)",
+    originType: "Client & Organizational",
+    status: "In Development",
+    isPrivateRepo: true,
+    shortDescription:
+      "Private client platform for an instrumentation and calibration business, featuring a corporate website, product catalogue, role-based administrative workflows (QM, CEO, MD, staff), review/approval processes, and automated GitHub-backed content publishing.",
+    problem:
+      "An instrumentation and calibration business needed a unified corporate presence and structured internal approval workflow for catalogue updates, documents, and images without heavy database infrastructure.",
+    contribution:
+      "Architecting and developing the corporate website, product catalogue, multi-role review/approval workflows, and automated GitHub-backed publishing pipeline.",
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "GitHub-Based Content Storage",
+      "Automated Publishing Workflows",
+    ],
+    capabilities: [
+      "Corporate website & structured instrumentation/calibration product catalogue",
+      "Administrative access with QM, CEO, MD, and staff role workflows",
+      "Multi-stage review and approval processes before publishing",
+      "GitHub-based content storage with automated publishing & document/image management",
+    ],
+    schematic: "orgi",
+    caseStudy: {
+      overview:
+        "ORGI Instruments & Sensors is a private client engagement building a corporate website, product catalogue, and internal administrative workflow platform for an instrumentation and calibration business. The project is currently In Development.",
+      problemStatement:
+        "Publishing technical calibration catalogues and corporate updates requires structured sign-off across Quality Management (QM), executive leadership (CEO, MD), and staff while keeping operational hosting lean.",
+      objectives: [
+        "Deliver a clear corporate presentation and searchable instrumentation/calibration catalogue.",
+        "Implement role-scoped administrative workflows for QM, CEO, MD, and staff.",
+        "Use GitHub-based content storage and automated publishing workflows for traceable, versioned updates.",
+      ],
+      solution:
+        "Designing a Next.js + TypeScript web platform backed by GitHub-based content storage and automated publishing pipelines, with role-gated review/approval states and document/image management.",
+      architectureSummary:
+        "Next.js frontend & admin workflow UI backed by GitHub-based content storage and automated publishing workflows (confidential client details omitted).",
+      architectureLayers: [
+        {
+          layer: "Public Corporate & Catalogue UI",
+          components: ["Company Presentation", "Instrumentation & Calibration Catalogue"],
+          responsibility: "Presents verified product specifications and calibration services to clients.",
+        },
+        {
+          layer: "Approval & Publishing Workflow",
+          components: ["QM / CEO / MD / Staff Roles", "Review & Approval States", "GitHub Content Storage"],
+          responsibility: "Governs content, document, and image updates through traceable automated publishing.",
+        },
+      ],
+      coreFeatures: [
+        "Corporate catalogue and instrumentation/calibration presentation.",
+        "QM, CEO, MD, and staff administrative workflows with review and approval.",
+        "Document and image management backed by GitHub-based content storage.",
+      ],
+      roleAndContributions: [
+        "Full-stack developer building the private client platform (In Development), alongside an incoming Software Development Intern role starting 21 December 2026.",
+      ],
+      engineeringChallenges: [
+        "Designing reliable multi-role review/approval state transitions on top of GitHub-based content storage without exposing confidential client internals.",
+      ],
+      testingAndValidation: [
+        "Active development and internal client review; confidential repository and staging details are kept private.",
+      ],
+      resultsAndLimitations: [
+        "Currently In Development as a private client project; no public repository or public deployment URL is exposed.",
       ],
     },
   },

@@ -9,6 +9,8 @@ import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
 const categories: readonly ("All" | ExperienceEntry["category"])[] = [
   "All",
+  "Incoming",
+  "Independent Practice",
   "Leadership",
   "Client & Freelance",
   "Academic & Hackathon",
@@ -16,6 +18,8 @@ const categories: readonly ("All" | ExperienceEntry["category"])[] = [
 ] as const;
 
 const badgeStyles: Record<ExperienceEntry["category"], string> = {
+  Incoming: "border-purple-400/35 bg-purple-500/12 text-purple-300",
+  "Independent Practice": "border-emerald-400/35 bg-emerald-500/12 text-emerald-300",
   Leadership: "border-emerald-500/35 bg-emerald-500/12 text-emerald-300",
   "Client & Freelance": "border-amber-500/35 bg-amber-500/10 text-amber-300",
   "Academic & Hackathon": "border-sky-500/35 bg-sky-500/10 text-sky-300",

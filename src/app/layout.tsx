@@ -29,11 +29,14 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: `${siteConfig.name} — AI Engineer, Full-Stack Developer & Product Builder`,
+    default: `${siteConfig.name} | AI & Data Science Engineer | Full-Stack Developer`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.heroDescription,
   metadataBase: new URL(siteConfig.siteUrl),
+  alternates: {
+    canonical: siteConfig.siteUrl,
+  },
   keywords: [
     "Arvindhan SM",
     "AI Engineer",

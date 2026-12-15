@@ -100,16 +100,22 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
 
           {/* Primary Links (13. GitHub & 14. Live Deployment) */}
           <div className="flex flex-wrap items-center gap-3 pt-2">
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-foreground text-background px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-foreground/90 transition-colors"
-            >
-              <Code2 size={16} />
-              View GitHub Repository
-              <ArrowUpRight size={14} />
-            </a>
+            {project.githubUrl ? (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-foreground text-background px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-foreground/90 transition-colors"
+              >
+                <Code2 size={16} />
+                View GitHub Repository
+                <ArrowUpRight size={14} />
+              </a>
+            ) : (
+              <span className="font-mono text-xs px-4 py-2.5 rounded-full border border-white/12 bg-surface text-muted-foreground">
+                Private Client Repository
+              </span>
+            )}
             {project.liveUrl ? (
               <a
                 href={project.liveUrl}
@@ -378,16 +384,22 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
               </div>
             </div>
             <div className="flex flex-wrap items-center gap-3">
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 border border-white/15 bg-surface-elevated px-4 py-2 rounded-full text-xs font-medium hover:border-white/30 transition-colors"
-              >
-                <Code2 size={14} className="text-emerald-400" />
-                GitHub Repository
-                <ArrowUpRight size={13} />
-              </a>
+              {project.githubUrl ? (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 border border-white/15 bg-surface-elevated px-4 py-2 rounded-full text-xs font-medium hover:border-white/30 transition-colors"
+                >
+                  <Code2 size={14} className="text-emerald-400" />
+                  GitHub Repository
+                  <ArrowUpRight size={13} />
+                </a>
+              ) : (
+                <span className="font-mono text-xs px-4 py-2 rounded-full border border-white/12 bg-surface-elevated text-muted-foreground">
+                  Private Client Repository
+                </span>
+              )}
               {project.liveUrl && (
                 <a
                   href={project.liveUrl}

@@ -61,15 +61,17 @@ export const ProjectCard = ({ project }: ProjectCardProps) => {
             Read Case Study
             <ArrowRight size={15} />
           </Link>
-          <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
-          >
-            <Code2 size={14} />
-            GitHub
-          </a>
+          {project.githubUrl && (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
+            >
+              <Code2 size={14} />
+              GitHub
+            </a>
+          )}
           {project.liveUrl && (
             <a
               href={project.liveUrl}

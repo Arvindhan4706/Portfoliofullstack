@@ -210,15 +210,21 @@ export const ProjectsExplorer = ({
                     <ArrowRight size={13} />
                   </Link>
                   <div className="flex items-center gap-3">
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors"
-                    >
-                      <Code2 size={13} />
-                      Code
-                    </a>
+                    {project.githubUrl ? (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors"
+                      >
+                        <Code2 size={13} />
+                        Code
+                      </a>
+                    ) : (
+                      <span className="font-mono text-[10px] text-muted-foreground">
+                        Private
+                      </span>
+                    )}
                     {project.liveUrl && (
                       <a
                         href={project.liveUrl}
