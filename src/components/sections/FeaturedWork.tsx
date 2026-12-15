@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Code2, CheckCircle2 } from "lucide-react";
-import { featuredProjects, type Project } from "@/data/projects";
+import { featuredProjects, projects, type Project } from "@/data/projects";
 import { ProjectSchematic } from "@/components/visuals/ProjectSchematic";
 import { ProjectStatusBadge } from "@/components/ui/ProjectStatusBadge";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
@@ -18,15 +18,21 @@ function ProjectActions({ project }: { project: Project }) {
         Case Study
         <ArrowRight size={14} />
       </Link>
-      <a
-        href={project.githubUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="inline-flex items-center gap-1.5 border border-white/15 bg-surface-elevated px-4 py-2 rounded-full text-xs font-medium text-foreground hover:border-white/30 transition-colors"
-      >
-        <Code2 size={14} className="text-emerald-400" />
-        GitHub
-      </a>
+      {project.githubUrl ? (
+        <a
+          href={project.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 border border-white/15 bg-surface-elevated px-4 py-2 rounded-full text-xs font-medium text-foreground hover:border-white/30 transition-colors"
+        >
+          <Code2 size={14} className="text-emerald-400" />
+          GitHub
+        </a>
+      ) : (
+        <span className="font-mono text-[11px] text-muted-foreground px-2">
+          Private Repo
+        </span>
+      )}
       {project.liveUrl ? (
         <a
           href={project.liveUrl}
@@ -109,7 +115,7 @@ export const FeaturedWork = () => {
             href="/projects"
             className="inline-flex items-center gap-2 text-sm font-medium text-emerald-400 hover:text-emerald-300 transition-colors shrink-0"
           >
-            Browse all {17} verified projects
+            Browse all {projects.length} verified projects
             <ArrowRight size={15} />
           </Link>
         </div>

@@ -16,6 +16,8 @@ export interface ExperienceEntry {
   title: string;
   organization: string;
   category:
+    | "Incoming"
+    | "Independent Practice"
     | "Leadership"
     | "Client & Freelance"
     | "Academic & Hackathon"
@@ -34,20 +36,21 @@ export const siteConfig = {
   name: "Arvindhan SM",
   shortName: "Arvindhan",
   positioning: [
-    "AI Engineer",
+    "AI & ML Engineer",
     "Full-Stack Developer",
+    "Software Engineer",
     "Product Builder",
   ] as const,
   headline: "Building Intelligent Systems. Engineering Real Products.",
   heroDescription:
-    "I'm Arvindhan SM — an AI & Data Science engineering student and full-stack developer focused on building intelligent applications, scalable software systems, and meaningful digital products.",
+    "I'm Arvindhan SM — a 6th-semester B.Tech AI & Data Science engineering student and full-stack developer building practical software products, AI-powered applications, and scalable systems.",
   philosophy:
     "Don't just build interfaces. Understand the problem, engineer the system, and deliver the product.",
   education: {
-    degree: "B.Tech in Artificial Intelligence and Data Science",
+    degree: "B.Tech — Artificial Intelligence and Data Science",
     institution: "Chennai Institute of Technology",
     location: "Chennai, India",
-    status: "Undergraduate Engineering Student",
+    status: "6th Semester · Expected Graduation: November 2027",
   },
   location: "Chennai, India",
   email: "arvindhan476@gmail.com",
@@ -58,16 +61,16 @@ export const siteConfig = {
   github: "https://github.com/Arvindhan4706",
   siteUrl: "https://portfoliofullstack-weld.vercel.app",
   availabilityNote:
-    "Open to AI Engineering internships, Full-Stack product roles, research collaborations, and select client builds.",
+    "Open to software engineering, AI/ML engineering, research collaborations, and select product builds.",
   about: {
     intro:
-      "I am a B.Tech Artificial Intelligence and Data Science student at Chennai Institute of Technology, Chennai, India, working across the intersection of applied machine learning, static/graph program analysis, and full-stack product engineering.",
+      "I am Arvindhan SM, a 6th-semester B.Tech Artificial Intelligence and Data Science student at Chennai Institute of Technology (graduating November 2027). Alongside my academic work, I run NEXORA DIGITAL, an independent digital development practice focused on web applications, full-stack systems, and applied AI tools.",
     engineeringApproach:
-      "My work starts from the underlying system rather than just the surface UI: parsing code into Tree-sitter ASTs and dependency graphs in CodeMind, processing raw 16 kHz audio waveforms through PyTorch graph attention networks in VoiceGuard AI, or shipping role-based portals and transactional platforms with Prisma, FastAPI, and Next.js.",
+      "My work starts from the underlying system rather than just the surface UI: parsing code into Tree-sitter ASTs and dependency graphs in CodeMind, processing 16 kHz audio waveforms through PyTorch graph attention networks in VoiceGuard AI, or architecting tenant-isolated portals with Drizzle ORM, PostgreSQL, and Decimal.js in LedgerOS.",
     researchInterests:
       "My technical and research interests center on multi-representation code intelligence, explainable threat detection, real-time audio anti-spoofing, and reproducible MLOps pipelines that remain honest about dataset scope, evaluation bounds, and failure modes.",
     productApproach:
-      "Whether building an industrial B2B platform with NextAuth RBAC and automated PDF generation or prototyping an orbital telemetry simulator, I focus on end-to-end architecture — from data schemas, model evaluation, and API contracts to accessible, responsive interfaces.",
+      "Whether shipping an industrial B2B platform like MECELFAB, a real-time multiplayer quiz engine like ANDZEE, or a private calibration workflow platform for ORGI Instruments & Sensors, I focus on end-to-end architecture — from data schemas and API contracts to accessible, responsive interfaces.",
   },
   navLinks: [
     { name: "About", href: "/#about" },
@@ -90,39 +93,39 @@ export const siteConfig = {
         },
         {
           name: "TypeScript",
-          usedIn: ["Atmosyn", "Tamil Nadu SmartCare", "YouthFest 2026", "AegisOS", "ResQVerse AI"],
+          usedIn: ["LedgerOS", "Atmosyn", "Tamil Nadu SmartCare", "YouthFest 2026", "AegisOS"],
         },
         {
           name: "JavaScript",
-          usedIn: ["MECELFAB", "Nritya Laya", "Veda Aura", "Yazh Creations"],
+          usedIn: ["ANDZEE (QuizArena)", "MECELFAB", "Nritya Laya", "Veda Aura"],
         },
         {
           name: "SQL",
-          usedIn: ["MECELFAB", "Tamil Nadu SmartCare", "AstroHealth", "Nritya Laya"],
+          usedIn: ["LedgerOS", "MECELFAB", "Tamil Nadu SmartCare", "AstroHealth"],
         },
         {
           name: "HTML5 & CSS3",
-          usedIn: ["Yazh Creations", "Nritya Laya", "Portfolio"],
+          usedIn: ["ANDZEE (QuizArena)", "Yazh Creations", "Nritya Laya", "Portfolio"],
         },
       ],
     },
     {
       id: "frontend",
-      title: "Frontend Engineering",
+      title: "Frontend Development",
       summary:
         "Production UI architecture, state management, data visualization, and motion systems.",
       skills: [
         {
           name: "Next.js (App Router)",
-          usedIn: ["MECELFAB", "Tamil Nadu SmartCare", "Atmosyn", "Voyage AI", "VoiceGuard AI"],
+          usedIn: ["LedgerOS", "MECELFAB", "Tamil Nadu SmartCare", "Atmosyn", "Voyage AI"],
         },
         {
           name: "React 19",
-          usedIn: ["CodeMind", "MECELFAB", "ResQVerse AI", "SnapBooth", "Veda Aura"],
+          usedIn: ["LedgerOS", "CodeMind", "MECELFAB", "ResQVerse AI", "SnapBooth"],
         },
         {
           name: "Tailwind CSS",
-          usedIn: ["CodeMind", "CyberShield AI", "Voyage AI", "Atmosyn", "Tamil Nadu SmartCare"],
+          usedIn: ["LedgerOS", "CodeMind", "CyberShield AI", "Voyage AI", "Atmosyn"],
         },
         {
           name: "Framer Motion & GSAP",
@@ -136,17 +139,13 @@ export const siteConfig = {
           name: "Zustand & Radix UI",
           usedIn: ["Veda Aura", "SnapBooth", "AegisOS", "YouthFest 2026"],
         },
-        {
-          name: "Three.js / React Three Fiber",
-          usedIn: ["Voyage AI", "CIT Portal"],
-        },
       ],
     },
     {
       id: "backend",
-      title: "Backend Engineering",
+      title: "Backend Development",
       summary:
-        "API gateways, real-time WebSocket/SSE streams, authentication, and server workflows.",
+        "API gateways, real-time WebSocket/Socket.IO/SSE streams, authentication, and server workflows.",
       skills: [
         {
           name: "FastAPI & Uvicorn",
@@ -154,189 +153,201 @@ export const siteConfig = {
         },
         {
           name: "Node.js & Express",
-          usedIn: ["Veda Aura", "Nritya Laya"],
+          usedIn: ["ANDZEE (QuizArena)", "Veda Aura", "Nritya Laya"],
         },
         {
-          name: "Next.js Route Handlers",
-          usedIn: ["MECELFAB", "Tamil Nadu SmartCare", "Atmosyn", "YouthFest 2026"],
+          name: "Fastify (In Development)",
+          usedIn: ["ANDZEE Rebuild"],
+          note: "Target backend framework for QuizArena TypeScript rebuild",
         },
         {
-          name: "WebSockets & SSE",
-          usedIn: ["VoiceGuard AI", "Tamil Nadu SmartCare"],
+          name: "Socket.IO, WebSockets & SSE",
+          usedIn: ["ANDZEE (QuizArena)", "VoiceGuard AI", "Tamil Nadu SmartCare"],
         },
         {
-          name: "NextAuth.js & JWT",
-          usedIn: ["MECELFAB", "CyberShield AI", "Tamil Nadu SmartCare", "Voyage AI", "Veda Aura"],
-        },
-        {
-          name: "Nodemailer & Payment APIs",
-          usedIn: ["MECELFAB", "Veda Aura", "YouthFest 2026", "Portfolio"],
-          note: "Razorpay, Resend, Twilio integrations",
+          name: "NextAuth.js, JWT & RBAC",
+          usedIn: ["LedgerOS", "MECELFAB", "CyberShield AI", "Tamil Nadu SmartCare", "Voyage AI"],
         },
       ],
     },
     {
       id: "aiml",
-      title: "AI & Machine Learning",
+      title: "AI / Machine Learning",
       summary:
-        "Deep neural architectures, classical ensembles, AST-grounded LLM reasoning, and XAI.",
+        "Deep neural architectures, classical ensembles, AST-grounded LLM reasoning, NLP, and XAI.",
       skills: [
         {
           name: "PyTorch & torchaudio",
           usedIn: ["VoiceGuard AI", "CodeMind"],
         },
         {
-          name: "Scikit-learn",
+          name: "Scikit-learn & XGBoost",
           usedIn: ["CyberShield AI", "Voyage AI", "AstroHealth"],
         },
         {
-          name: "XGBoost",
-          usedIn: ["CyberShield AI"],
+          name: "TensorFlow",
+          usedIn: ["GEN-ai", "ML Experiments"],
         },
         {
-          name: "Tree-sitter AST Parsing",
+          name: "NLP & TF-IDF",
+          usedIn: ["NLP-LAB", "Margin (Resume Tool)", "CodeMind"],
+        },
+        {
+          name: "Tree-sitter AST & Ollama Grounding",
           usedIn: ["CodeMind"],
-          note: "TypeScript & JavaScript symbol and call-graph extraction",
         },
         {
-          name: "Ollama & Local LLM Grounding",
-          usedIn: ["CodeMind"],
-        },
-        {
-          name: "RAG & Heuristic NLP",
-          usedIn: ["CyberShield AI", "Margin (Resume Tool)"],
-        },
-      ],
-    },
-    {
-      id: "datascience",
-      title: "Data Science & Signal Processing",
-      summary:
-        "Numerical computation, acoustic DSP, experiment tracking, and statistical drift monitoring.",
-      skills: [
-        {
-          name: "NumPy, Pandas & SciPy",
-          usedIn: ["CyberShield AI", "VoiceGuard AI", "AstroHealth"],
-        },
-        {
-          name: "Librosa & Soundfile DSP",
-          usedIn: ["VoiceGuard AI"],
-          note: "16 kHz resampling, MFCC, CQCC, YIN pitch tracking",
-        },
-        {
-          name: "MLflow & DVC",
-          usedIn: ["Voyage AI"],
-        },
-        {
-          name: "SHAP & Feature Attribution",
+          name: "SHAP & RAG",
           usedIn: ["CyberShield AI"],
-        },
-        {
-          name: "TF-IDF & Cosine Similarity",
-          usedIn: ["Margin (Resume Tool)", "CodeMind"],
         },
       ],
     },
     {
       id: "databases",
-      title: "Databases & ORMs",
+      title: "Databases and Storage",
       summary:
-        "Relational, document, and BaaS persistence layers across full-stack systems.",
+        "Relational, embedded, document, and Git-backed content storage architectures.",
       skills: [
         {
-          name: "PostgreSQL",
-          usedIn: ["MECELFAB", "CyberShield AI", "AstroHealth", "CIT Portal"],
+          name: "PostgreSQL & PGlite",
+          usedIn: ["LedgerOS", "MECELFAB", "CyberShield AI", "AstroHealth", "CIT Portal"],
         },
         {
-          name: "SQLite",
-          usedIn: ["Voyage AI", "Tamil Nadu SmartCare", "Nritya Laya", "Veda Aura"],
-        },
-        {
-          name: "Supabase",
-          usedIn: ["Tamil Nadu SmartCare", "YouthFest 2026", "AegisOS", "ResQVerse AI", "Margin"],
+          name: "Drizzle ORM",
+          usedIn: ["LedgerOS", "ANDZEE Rebuild"],
         },
         {
           name: "Prisma ORM",
           usedIn: ["MECELFAB", "Tamil Nadu SmartCare", "Voyage AI", "CIT Portal"],
         },
         {
-          name: "SQLAlchemy & Sequelize / Mongoose",
-          usedIn: ["CyberShield AI", "AstroHealth", "Veda Aura"],
+          name: "Supabase",
+          usedIn: ["ANDZEE (QuizArena)", "Tamil Nadu SmartCare", "YouthFest 2026", "AegisOS"],
+        },
+        {
+          name: "SQLite & SQLAlchemy",
+          usedIn: ["Voyage AI", "Nritya Laya", "Veda Aura", "AstroHealth"],
+        },
+        {
+          name: "GitHub-Based Content Storage",
+          usedIn: ["ORGI Instruments & Sensors"],
         },
       ],
     },
     {
-      id: "devtools",
-      title: "Developer Tools & Testing",
+      id: "tools",
+      title: "Tools and Platforms",
       summary:
-        "Static validation, unit/E2E testing, schema enforcement, and code quality tooling.",
+        "Version control, experiment tracking, precision math, and schema validation.",
       skills: [
         {
           name: "Git & GitHub",
           usedIn: ["All Repositories"],
         },
         {
-          name: "Pytest",
-          usedIn: ["CodeMind", "VoiceGuard AI", "CyberShield AI", "Voyage AI"],
-        },
-        {
-          name: "Vitest & Playwright",
-          usedIn: ["CodeMind", "MECELFAB", "ResQVerse AI"],
-        },
-        {
           name: "Zod",
-          usedIn: ["Atmosyn", "Tamil Nadu SmartCare", "AegisOS", "YouthFest 2026", "Portfolio"],
+          usedIn: ["LedgerOS", "ANDZEE (QuizArena)", "Atmosyn", "Tamil Nadu SmartCare", "Portfolio"],
         },
         {
-          name: "ESLint, Ruff & Oxlint",
-          usedIn: ["CodeMind", "CyberShield AI", "Atmosyn", "ResQVerse AI"],
+          name: "Decimal.js",
+          usedIn: ["LedgerOS"],
+          note: "Precision financial arithmetic",
+        },
+        {
+          name: "MLflow & DVC",
+          usedIn: ["Voyage AI"],
+        },
+        {
+          name: "Librosa, NumPy & Pandas",
+          usedIn: ["VoiceGuard AI", "CyberShield AI", "AstroHealth"],
         },
       ],
     },
     {
-      id: "infra",
-      title: "Deployment & Infrastructure",
+      id: "testing",
+      title: "Testing and Deployment",
       summary:
-        "Containerization, CI/CD pipelines, edge hosting, and rate-limited production environments.",
+        "Unit, integration, and end-to-end testing alongside containerization and CI/CD.",
       skills: [
         {
-          name: "Vercel",
-          usedIn: ["CyberShield AI", "Voyage AI", "MECELFAB", "Atmosyn", "AstroHealth"],
+          name: "Playwright",
+          usedIn: ["LedgerOS", "MECELFAB"],
         },
         {
-          name: "Docker & Docker Compose",
+          name: "Vitest",
+          usedIn: ["LedgerOS", "CodeMind", "ResQVerse AI"],
+        },
+        {
+          name: "Pytest",
           usedIn: ["CodeMind", "VoiceGuard AI", "CyberShield AI", "Voyage AI"],
         },
         {
-          name: "GitHub Actions CI/CD",
-          usedIn: ["Atmosyn", "CyberShield AI", "Voyage AI"],
+          name: "Vercel",
+          usedIn: ["LedgerOS", "ANDZEE", "CyberShield AI", "Voyage AI", "MECELFAB"],
         },
         {
-          name: "Render & Upstash Redis",
-          usedIn: ["VoiceGuard AI", "YouthFest 2026"],
+          name: "Docker & GitHub Actions",
+          usedIn: ["CodeMind", "VoiceGuard AI", "CyberShield AI", "Voyage AI", "Atmosyn"],
+        },
+      ],
+    },
+    {
+      id: "automation",
+      title: "Automation and Integrations",
+      summary:
+        "Transactional messaging, PDF generation, payments, and automated publishing workflows.",
+      skills: [
+        {
+          name: "Nodemailer & Resend",
+          usedIn: ["LedgerOS", "MECELFAB", "YouthFest 2026", "Veda Aura", "Portfolio"],
+        },
+        {
+          name: "PDFKit & pdf-lib",
+          usedIn: ["LedgerOS", "Veda Aura", "CIT Portal", "YouthFest 2026"],
+        },
+        {
+          name: "Razorpay & Twilio",
+          usedIn: ["Veda Aura", "YouthFest 2026"],
+        },
+        {
+          name: "QRCode & GitHub Workflows",
+          usedIn: ["LedgerOS", "Tamil Nadu SmartCare", "YouthFest 2026", "ORGI Instruments"],
         },
       ],
     },
   ] satisfies SkillCategory[],
   experiences: [
     {
-      id: "atmosyn-lead",
-      title: "Head of Digital Platforms & Project Development",
-      organization: "Atmosyn",
-      category: "Leadership",
-      period: "2026 — Present",
+      id: "orgi-intern",
+      title: "Software Development Intern (Incoming)",
+      organization: "ORGI Instruments & Sensors",
+      category: "Incoming",
+      period: "Offer: 14 Dec 2026 · Starts: 21 Dec 2026",
       location: "Chennai, India",
       summary:
-        "Leading digital platform architecture, project development workflows, and exploratory research infrastructure for Atmosyn (Nature × Technology × Innovation).",
+        "Incoming Software Development Intern (stipend: ₹15,000), following ongoing work on ORGI's private corporate website, product catalogue, and GitHub-backed administrative publishing platform.",
       contributions: [
-        "Engineered and deployed the official Atmosyn Next.js 15 / React 19 / TypeScript platform with CI/CD checks (ESLint, typecheck, production build, and axe-core accessibility audits).",
-        "Authored typed data architectures for exploratory initiatives, governance milestones, and honest webhook-backed collaboration workflows.",
-        "Coordinated multidisciplinary student engineering and research workflows across climate telemetry and institutional benchmarking scopes.",
+        "Internship offer received on 14 December 2026 with scheduled start date on 21 December 2026 (not yet started as of 15 December 2026).",
+        "Separately building ORGI's private corporate & calibration catalogue platform with QM, CEO, MD, and staff review/approval workflows (In Development).",
       ],
-      technologies: ["Next.js 15", "React 19", "TypeScript", "Tailwind CSS 4", "Zod", "GitHub Actions"],
-      projectSlug: "atmosyn",
-      externalUrl: "https://atmosyn-five.vercel.app/",
-      repoUrl: "https://github.com/Arvindhan4706/ATMOSYN",
+      technologies: ["Next.js", "TypeScript", "GitHub Content Storage", "Automated Workflows"],
+      projectSlug: "orgi-instruments",
+    },
+    {
+      id: "nexora-digital",
+      title: "Founder & Independent Developer",
+      organization: "NEXORA DIGITAL",
+      category: "Independent Practice",
+      period: "2025 — Present",
+      location: "Chennai, India",
+      summary:
+        "Independent digital development practice delivering custom websites, full-stack web applications, AI-powered applications, automation systems, chatbots, UI/UX, and Python/ML solutions.",
+      contributions: [
+        "Designed and delivered production web platforms for real businesses and organizations including MECELFAB Industrial Solutions, Nritya Laya Academy, and Yazh Creations.",
+        "Built internal full-stack tooling such as LedgerOS for freelance invoicing, client collaboration, and financial workflows.",
+      ],
+      technologies: ["Next.js", "React", "TypeScript", "Python", "FastAPI", "PostgreSQL"],
+      projectSlug: "ledgeros",
     },
     {
       id: "mecelfab-dev",
@@ -358,6 +369,24 @@ export const siteConfig = {
       repoUrl: "https://github.com/Arvindhan4706/MECELFAB",
     },
     {
+      id: "atmosyn-lead",
+      title: "Head of Digital Platforms & Project Development",
+      organization: "Atmosyn",
+      category: "Leadership",
+      period: "2026 — Present",
+      location: "Chennai, India",
+      summary:
+        "Leading digital platform architecture, project development workflows, and exploratory research infrastructure for Atmosyn (Nature × Technology × Innovation).",
+      contributions: [
+        "Engineered and deployed the official Atmosyn Next.js 15 / React 19 / TypeScript platform with CI/CD checks (ESLint, typecheck, production build, and axe-core accessibility audits).",
+        "Authored typed data architectures for exploratory initiatives, governance milestones, and honest webhook-backed collaboration workflows.",
+      ],
+      technologies: ["Next.js 15", "React 19", "TypeScript", "Tailwind CSS 4", "Zod", "GitHub Actions"],
+      projectSlug: "atmosyn",
+      externalUrl: "https://atmosyn-five.vercel.app/",
+      repoUrl: "https://github.com/Arvindhan4706/ATMOSYN",
+    },
+    {
       id: "yuvenza-lead",
       title: "Promotion Head & Technical Team Developer",
       organization: "Yuvenza — The Youth Club of CIT (YouthFest 2026)",
@@ -374,24 +403,6 @@ export const siteConfig = {
       projectSlug: "youthfest-2026",
       externalUrl: "https://youthfest-2026.vercel.app/",
       repoUrl: "https://github.com/Arvindhan4706/Youthfest-2026",
-    },
-    {
-      id: "nritya-laya-dev",
-      title: "Full-Stack Developer (Academy Platform)",
-      organization: "Nritya Laya Bharatanatyam Academy",
-      category: "Client & Freelance",
-      period: "2026",
-      location: "Remote / India",
-      summary:
-        "Built a unified academy showcase and 5-role operations portal (admin, teacher, student, parent, accounts) for a classical dance institution.",
-      contributions: [
-        "Implemented public programme pages alongside authenticated workflows for timetable tracking, teacher attendance marking, fee dashboards, and live website editing.",
-        "Backed APIs with Node/Express, SQLite, and Supabase integration with automated test coverage across logins, permissions, and attendance flows.",
-      ],
-      technologies: ["Next.js", "React 19", "Node.js", "Express", "SQLite", "Supabase"],
-      projectSlug: "nritya-laya",
-      externalUrl: "https://class-rose-alpha.vercel.app/",
-      repoUrl: "https://github.com/Arvindhan4706/class",
     },
     {
       id: "sih-voiceguard",

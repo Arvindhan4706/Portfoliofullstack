@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, Compass, FileDown, Mail, GraduationCap } from "lucide-react";
 import { siteConfig } from "@/data/site";
+import { projects } from "@/data/projects";
 import { ArchitectureTopology } from "@/components/visuals/ArchitectureTopology";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
@@ -124,10 +125,10 @@ export const Hero = () => {
             >
               <div>
                 <div className="font-display text-xl font-bold text-foreground">
-                  17+
+                  {projects.length}
                 </div>
                 <div className="font-mono text-[11px] text-muted-foreground">
-                  Verified Builds &amp; Repos
+                  Verified Projects &amp; Systems
                 </div>
               </div>
               <div>

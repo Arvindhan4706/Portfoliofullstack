@@ -58,6 +58,24 @@ const schematicMeta: Record<
     nodes: ["React + Zustand", "Express + Razorpay", "PDFKit + Twilio"],
     metricLabel: "OTP · Invoices · Cloud Media",
   },
+  andzee: {
+    code: "RT // QUIZ-ARENA",
+    accent: "#34d399",
+    nodes: ["Guest PIN Lobby", "Socket.IO 4 Modes", "Fastify/Drizzle Rebuild"],
+    metricLabel: "Real-Time Multiplayer",
+  },
+  ledgeros: {
+    code: "FIN // TENANT-PORTAL",
+    accent: "#d9a05b",
+    nodes: ["Owner /app + Client", "Drizzle + PostgreSQL", "Decimal.js + pdf-lib"],
+    metricLabel: "Freelance Ops & Billing",
+  },
+  orgi: {
+    code: "PRIV // WORKFLOW-CMS",
+    accent: "#9ca3af",
+    nodes: ["Product Catalogue", "QM/CEO/MD Approvals", "GitHub Content Store"],
+    metricLabel: "Private Client · In Dev",
+  },
   atmosyn: {
     code: "ORG // CLIMATE-TECH",
     accent: "#10b981",
