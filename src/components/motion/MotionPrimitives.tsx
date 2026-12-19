@@ -421,3 +421,44 @@ export const ScrollVelocitySkew = ({
     </motion.div>
   );
 };
+
+export const AnimatedCounter = ({
+  target,
+  suffix = "",
+  durationMs = 1100,
+}: {
+  target: number;
+  suffix?: string;
+  durationMs?: number;
+}) => {
+  const ref = useRef<HTMLSpanElement>(null);
+  const shown = useRevealInView(ref);
+  const prefersReduced = usePrefersReducedMotion();
+  const [value, setValue] = useState(0);
+
+  useEffect(() => {
+    if (!shown || prefersReduced) return;
+
+    let rafId = 0;
+    const start = performance.now();
+
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / durationMs);
+      const eased = 1 - Math.pow(1 - t, 3);
+      setValue(Math.round(eased * target));
+      if (t < 1) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [shown, target, durationMs, prefersReduced]);
+
+  return (
+    <span ref={ref} className="tabular-nums">
+      {prefersReduced ? target : value}
+      {suffix}
+    </span>
+  );
+};

@@ -58,7 +58,7 @@ const services = [
   },
 ];
 
-const AUTO_ADVANCE_MS = 6500;
+const AUTO_ADVANCE_MS = 5000;
 
 const centerCardVariants = {
   enter: (dir: number) => ({
@@ -345,12 +345,12 @@ export const Services = () => {
                           </span>
                           <span className="inline-flex items-center gap-2 font-label text-[10px] leading-[14px] tracking-[0.1em] font-medium text-tertiary uppercase">
                             <span className="relative flex h-2 w-2">
-                              {!prefersReduced && (
+                              {!prefersReduced && !isPaused && (
                                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary opacity-75" />
                               )}
                               <span className="relative inline-flex rounded-full h-2 w-2 bg-tertiary" />
                             </span>
-                            ACTIVE SERVICE
+                            {isPaused ? "PAUSED" : "AUTO-PLAYING"}
                           </span>
                         </div>
                         <h3 className="font-headline text-[24px] leading-[30px] tracking-[-0.01em] font-bold text-on-surface">

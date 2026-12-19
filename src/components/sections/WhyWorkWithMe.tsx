@@ -1,8 +1,8 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { motion, useScroll, useTransform, useSpring } from "framer-motion";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 import {
   Reveal,
   StaggerGrid,
@@ -13,28 +13,28 @@ import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
 const reasons = [
   {
-    title: "Engineering-first approach",
-    desc: "Every product starts with clear system boundaries, clean data flow, and durable code.",
+    title: "Production-ready delivery",
+    desc: "Clean repositories, typed APIs, responsive UI, and real deployed builds you can verify immediately.",
   },
   {
     title: "Practical AI integration",
-    desc: "LLMs and automation applied only where they create measurable operational leverage.",
+    desc: "LLMs and automation applied only where they save real hours or improve operational accuracy.",
   },
   {
-    title: "End-to-end development",
-    desc: "Unified execution across UI/UX, frontend, backend services, and deployment.",
+    title: "Direct founder-to-engineer workflow",
+    desc: "Zero agency middlemen. Clear milestones, fast communication, and accountable execution.",
   },
   {
-    title: "Product thinking",
-    desc: "Focused on user clarity, real-world workflows, and maintainability over novelty.",
+    title: "End-to-end ownership",
+    desc: "One developer covering UI/UX, frontend, backend APIs, database modeling, testing, and launch.",
   },
   {
     title: "Maintainable architecture",
-    desc: "Modular components and typed contracts designed for long-term iteration.",
+    desc: "Modular TypeScript & Python codebases built so your team can iterate without rewrites.",
   },
   {
-    title: "Performance-oriented development",
-    desc: "Lean bundles, fast query paths, and responsive interfaces across all viewports.",
+    title: "Performance-first craft",
+    desc: "Fast load paths, clean accessibility, and sharp editorial polish across mobile and desktop.",
   },
 ];
 
@@ -78,26 +78,12 @@ const capabilities = [
 ];
 
 export const WhyWorkWithMe = () => {
-  const showcaseRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
   const [manualOffset, setManualOffset] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
   const prefersReduced = usePrefersReducedMotion();
 
-  const { scrollYProgress } = useScroll({
-    target: showcaseRef,
-    offset: ["start end", "end start"],
-  });
-
-  const scrollSlideX = useSpring(
-    useTransform(scrollYProgress, [0, 0.38, 1], [40, 0, -240]),
-    { stiffness: 140, damping: 26 }
-  );
-
   const nudgeTrack = (delta: number) => {
-    if (prefersReduced && trackRef.current) {
-      trackRef.current.scrollBy({ left: -delta, behavior: "auto" });
-      return;
-    }
+    setIsPaused(true);
     setManualOffset((prev) => Math.max(-520, Math.min(220, prev + delta)));
   };
 
@@ -106,7 +92,7 @@ export const WhyWorkWithMe = () => {
       <div className="max-w-7xl mx-auto px-6 flex flex-col gap-10">
         <Reveal>
           <span className="font-label text-[11px] tracking-[0.08em] text-tertiary uppercase">
-            ENGINEERING PRINCIPLES
+            WHY CLIENTS &amp; TEAMS CHOOSE NEXORA DIGITAL
           </span>
           <h2 className="font-display text-4xl sm:text-5xl md:text-[64px] md:leading-[64px] tracking-[0.02em] text-on-surface uppercase mt-1">
             WHY WORK WITH ME
@@ -134,11 +120,15 @@ export const WhyWorkWithMe = () => {
 
         <ScrollBeamDivider />
 
-        <div ref={showcaseRef} className="flex flex-col gap-5">
-          <Reveal className="flex items-center justify-between gap-4">
+        <div
+          className="flex flex-col gap-5"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+        >
+          <Reveal className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <span className="font-label text-[10px] tracking-[0.1em] text-on-primary-container uppercase block">
-                SCROLL-LINKED CAPABILITY TRACK
+                {isPaused ? "PAUSED" : "AUTOMATED CONTINUOUS LOOP"}
               </span>
               <h3 className="font-headline text-2xl font-bold text-on-surface">
                 Engineering Capabilities Showcase
@@ -149,8 +139,18 @@ export const WhyWorkWithMe = () => {
                 type="button"
                 whileHover={{ scale: 1.06 }}
                 whileTap={{ scale: 0.92 }}
+                onClick={() => setIsPaused((p) => !p)}
+                aria-label={isPaused ? "Resume capabilities loop" : "Pause capabilities loop"}
+                className="w-9 h-9 rounded-full bg-surface-container border border-outline text-on-surface-variant hover:text-on-surface hover:border-primary flex items-center justify-center transition-colors"
+              >
+                {isPaused ? <Play size={14} /> : <Pause size={14} />}
+              </motion.button>
+              <motion.button
+                type="button"
+                whileHover={{ scale: 1.06 }}
+                whileTap={{ scale: 0.92 }}
                 onClick={() => nudgeTrack(280)}
-                aria-label="Scroll capabilities left"
+                aria-label="Slide capabilities left"
                 className="w-9 h-9 rounded-full bg-surface-container border border-outline text-on-surface hover:border-primary flex items-center justify-center transition-colors"
               >
                 <ArrowLeft size={16} aria-hidden="true" />
@@ -160,7 +160,7 @@ export const WhyWorkWithMe = () => {
                 whileHover={{ scale: 1.06 }}
                 whileTap={{ scale: 0.92 }}
                 onClick={() => nudgeTrack(-280)}
-                aria-label="Scroll capabilities right"
+                aria-label="Slide capabilities right"
                 className="w-9 h-9 rounded-full bg-surface-container border border-outline text-on-surface hover:border-primary flex items-center justify-center transition-colors"
               >
                 <ArrowRight size={16} aria-hidden="true" />
@@ -169,10 +169,7 @@ export const WhyWorkWithMe = () => {
           </Reveal>
 
           {prefersReduced ? (
-            <div
-              ref={trackRef}
-              className="flex gap-4 overflow-x-auto pb-2"
-            >
+            <div className="flex gap-4 overflow-x-auto pb-2">
               {capabilities.map((c) => (
                 <div
                   key={c.num}
@@ -198,43 +195,39 @@ export const WhyWorkWithMe = () => {
               <div className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-surface-container-low to-transparent z-10" />
 
               <motion.div
-                style={{ x: scrollSlideX }}
-                className="will-change-transform"
+                animate={{ x: manualOffset }}
+                transition={{ type: "spring", stiffness: 200, damping: 28 }}
               >
-                <motion.div
-                  animate={{ x: manualOffset }}
-                  transition={{ type: "spring", stiffness: 220, damping: 28 }}
-                  drag="x"
-                  dragConstraints={{ left: -520, right: 220 }}
-                  dragElastic={0.12}
-                  onDragEnd={(_, info) => {
-                    setManualOffset((prev) =>
-                      Math.max(-520, Math.min(220, prev + info.offset.x))
-                    );
+                <div
+                  className="flex gap-4 w-max animate-marquee-left"
+                  style={{
+                    animationPlayState: isPaused ? "paused" : "running",
+                    animationDuration: "30s",
                   }}
-                  className="flex gap-4 cursor-grab active:cursor-grabbing"
                 >
-                  {capabilities.map((c) => (
-                    <motion.article
-                      key={c.num}
-                      whileHover={{ y: -5, borderColor: "#e50914" }}
-                      transition={{ type: "spring", stiffness: 320, damping: 24 }}
-                      className="min-w-[290px] sm:min-w-[310px] bg-surface-container border border-outline-variant rounded-lg p-6 shrink-0 transition-colors duration-300"
-                    >
-                      <span
-                        className={`font-label text-[10px] tracking-[0.1em] uppercase ${c.accent}`}
+                  {[...capabilities, ...capabilities, ...capabilities].map(
+                    (c, idx) => (
+                      <motion.article
+                        key={`${c.num}-${idx}`}
+                        whileHover={{ y: -5, borderColor: "#e50914" }}
+                        transition={{ type: "spring", stiffness: 320, damping: 24 }}
+                        className="w-[300px] sm:w-[320px] bg-surface-container border border-outline-variant rounded-lg p-6 shrink-0 transition-colors duration-300"
                       >
-                        {c.num}
-                      </span>
-                      <h4 className="font-headline text-lg font-semibold text-on-surface mt-1.5">
-                        {c.title}
-                      </h4>
-                      <p className="font-body text-[13px] leading-5 text-on-surface-variant mt-1.5">
-                        {c.desc}
-                      </p>
-                    </motion.article>
-                  ))}
-                </motion.div>
+                        <span
+                          className={`font-label text-[10px] tracking-[0.1em] uppercase ${c.accent}`}
+                        >
+                          {c.num}
+                        </span>
+                        <h4 className="font-headline text-lg font-semibold text-on-surface mt-1.5">
+                          {c.title}
+                        </h4>
+                        <p className="font-body text-[13px] leading-5 text-on-surface-variant mt-1.5">
+                          {c.desc}
+                        </p>
+                      </motion.article>
+                    )
+                  )}
+                </div>
               </motion.div>
             </div>
           )}
