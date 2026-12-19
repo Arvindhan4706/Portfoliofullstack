@@ -1,36 +1,35 @@
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { Reveal } from "@/components/motion/MotionPrimitives";
 
 export default function NotFound() {
   return (
-    <div className="min-h-[75vh] flex items-center justify-center px-6 pt-24">
-      <div className="max-w-md text-center space-y-5">
-        <div className="font-mono text-xs uppercase tracking-widest text-emerald-400">
-          404 // Route Not Found
-        </div>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight">
-          Page Not Found
+    <div className="min-h-[75vh] flex items-center justify-center px-6 py-24 bg-gradient-to-b from-primary-container/20 via-surface to-surface">
+      <Reveal className="max-w-2xl text-center flex flex-col items-center gap-6">
+        <span className="font-label text-[11px] tracking-[0.08em] text-on-primary-container bg-primary-container border border-primary px-4 py-1 rounded uppercase">
+          STATUS // ROUTE NOT FOUND
+        </span>
+        <h1 className="font-display text-5xl sm:text-7xl md:text-[96px] md:leading-[92px] text-on-surface uppercase">
+          404 — LOST IN THE SYSTEM.
         </h1>
-        <p className="text-sm text-muted-foreground leading-relaxed">
-          The requested page or case study could not be located. Return to the
-          portfolio homepage or browse all verified projects.
+        <p className="font-body text-base md:text-lg text-on-surface-variant max-w-md">
+          The requested endpoint or project route does not exist in this build.
+          Return to the main portfolio to continue exploring.
         </p>
-        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <div className="flex flex-wrap items-center justify-center gap-4">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-full bg-emerald-500 text-[#06130e] px-5 py-2.5 text-xs font-semibold hover:bg-emerald-400 transition-colors"
+            className="px-6 py-3.5 rounded bg-primary text-on-primary font-label text-xs tracking-[0.06em] font-semibold uppercase transition-transform hover:scale-[1.02]"
           >
-            <ArrowLeft size={14} />
-            Back Home
+            Return Home
           </Link>
           <Link
             href="/projects"
-            className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-xs font-medium hover:border-white/30 transition-colors"
+            className="px-6 py-3.5 rounded bg-surface-container border border-outline text-on-surface hover:border-primary font-label text-xs tracking-[0.06em] font-semibold uppercase transition-colors"
           >
-            View All Projects
+            View Projects
           </Link>
         </div>
-      </div>
+      </Reveal>
     </div>
   );
 }

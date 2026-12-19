@@ -19,9 +19,9 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px",
-          backgroundColor: "#0b0c10",
-          color: "#f3f2ee",
-          border: "1px solid rgba(255,255,255,0.12)",
+          backgroundColor: "#050505",
+          color: "#ffffff",
+          border: "1px solid #1F1F23",
         }}
       >
         <div
@@ -37,17 +37,17 @@ export default function OpenGraphImage() {
               alignItems: "center",
               gap: "12px",
               fontSize: 22,
-              color: "#34d399",
+              color: "#E50914",
               fontFamily: "monospace",
             }}
           >
-            {siteConfig.name} {"//"} PORTFOLIO
+            {siteConfig.name} {"//"} NEXORA DIGITAL
           </div>
           <div
             style={{
               display: "flex",
               fontSize: 18,
-              color: "#9ca3af",
+              color: "#A1A1AA",
               fontFamily: "monospace",
             }}
           >
@@ -65,17 +65,17 @@ export default function OpenGraphImage() {
               letterSpacing: "-0.02em",
             }}
           >
-            Building Intelligent Systems. Engineering Real Products.
+            Engineering Intelligent Digital Experiences.
           </div>
           <div
             style={{
               display: "flex",
               fontSize: 26,
-              color: "#9ca3af",
+              color: "#A1A1AA",
               lineHeight: 1.4,
             }}
           >
-            AI Engineer · Full-Stack Developer · Product Builder
+            AI &amp; ML Engineer · Full-Stack Developer · Product Builder
           </div>
         </div>
 
@@ -84,7 +84,7 @@ export default function OpenGraphImage() {
             display: "flex",
             gap: "16px",
             fontSize: 18,
-            color: "#d9a05b",
+            color: "#F59E0B",
             fontFamily: "monospace",
           }}
         >

@@ -1,171 +1,189 @@
 "use client";
 
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { ArrowRight, Compass, FileDown, Mail, GraduationCap } from "lucide-react";
+import Image from "next/image";
+import {
+  motion,
+  AnimatePresence,
+  useScroll,
+  useTransform,
+} from "framer-motion";
+import { ArrowDown, Terminal } from "lucide-react";
 import { siteConfig } from "@/data/site";
-import { projects } from "@/data/projects";
-import { ArchitectureTopology } from "@/components/visuals/ArchitectureTopology";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import { STUDIO_EASE } from "@/components/motion/MotionPrimitives";
+
+const roles = [
+  "AI ENGINEER",
+  "FULL-STACK DEVELOPER",
+  "SOFTWARE ENGINEER",
+  "PRODUCT BUILDER",
+];
 
 export const Hero = () => {
+  const [roleIndex, setRoleIndex] = useState(0);
   const prefersReduced = usePrefersReducedMotion();
+  const heroRef = useRef<HTMLElement>(null);
 
-  const fadeUp = (delay: number) =>
-    prefersReduced
-      ? {}
-      : {
-          initial: { opacity: 0, y: 20 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] as const },
-        };
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const watermarkY = useTransform(scrollYProgress, [0, 1], [0, 56]);
+  const watermarkX = useTransform(scrollYProgress, [0, 1], [0, -32]);
+  const copyY = useTransform(scrollYProgress, [0, 1], [0, 24]);
+  const portraitY = useTransform(scrollYProgress, [0, 1], [0, 42]);
+  const portraitScale = useTransform(scrollYProgress, [0, 1], [1, 0.96]);
+
+  useEffect(() => {
+    if (prefersReduced) return;
+    const timer = setInterval(() => {
+      setRoleIndex((prev) => (prev + 1) % roles.length);
+    }, 2600);
+    return () => clearInterval(timer);
+  }, [prefersReduced]);
 
   return (
-    <section className="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden border-b border-white/10">
-      {/* Subtle architectural background */}
-      <div className="absolute inset-0 bg-architectural-grid opacity-60 pointer-events-none -z-20" />
-      <div
-        className="absolute -top-32 left-1/4 w-[520px] h-[340px] rounded-full blur-[120px] pointer-events-none -z-10"
-        style={{ background: "rgba(16, 185, 129, 0.09)" }}
-      />
+    <section
+      ref={heroRef}
+      className="relative bg-grid-subtle border-b border-outline-variant overflow-hidden"
+    >
+      <div className="absolute inset-0 bg-gradient-to-br from-primary-container/25 via-surface to-surface pointer-events-none" />
+      <motion.div
+        style={prefersReduced ? undefined : { y: watermarkY, x: watermarkX }}
+        className="absolute -bottom-6 left-6 font-display text-[140px] lg:text-[220px] leading-none text-watermark select-none pointer-events-none uppercase will-change-transform"
+      >
+        ENGINEER
+      </motion.div>
 
-      <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-          {/* Left Editorial Column */}
-          <div className="lg:col-span-7">
-            {/* Identity & Education Eyebrow */}
-            <motion.div
-              {...fadeUp(0)}
-              className="inline-flex flex-wrap items-center gap-2.5 rounded-full border border-white/12 bg-surface/90 px-3.5 py-1.5 mb-7"
-            >
-              <span className="h-2 w-2 rounded-full bg-emerald-400 shrink-0" />
-              <span className="font-mono text-[11px] uppercase tracking-wider text-foreground/90">
-                {siteConfig.education.degree}
+      <div className="relative max-w-7xl mx-auto px-6 py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <motion.div
+          style={prefersReduced ? undefined : { y: copyY }}
+          className="lg:col-span-7 flex flex-col gap-6 will-change-transform"
+        >
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: STUDIO_EASE }}
+            className="inline-flex items-center self-start gap-2 px-4 py-1 rounded bg-primary-container border border-primary text-on-primary-container"
+          >
+            <Terminal size={14} aria-hidden="true" />
+            <span className="font-label text-[11px] leading-[16px] tracking-[0.08em] font-medium uppercase">
+              NEXORA DIGITAL {"//"} CHENNAI, INDIA
+            </span>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.08, ease: STUDIO_EASE }}
+            className="flex flex-col gap-2"
+          >
+            <h1 className="font-display text-[52px] leading-[52px] md:text-[96px] md:leading-[92px] tracking-[0.02em] text-on-surface uppercase">
+              {siteConfig.name}
+            </h1>
+            <p className="font-headline text-[24px] leading-[30px] md:text-[36px] md:leading-[42px] tracking-[-0.015em] font-bold text-on-primary-container text-balance">
+              ENGINEERING INTELLIGENT DIGITAL EXPERIENCES.
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.16, ease: STUDIO_EASE }}
+            className="flex items-center gap-2 min-h-[24px]"
+          >
+            <span className="font-label text-[11px] tracking-[0.08em] font-medium text-tertiary uppercase">
+              ACTIVE ROLE {"//"}
+            </span>
+            <div className="relative overflow-hidden h-5 flex items-center">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={roles[roleIndex]}
+                  initial={{ y: 12, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  exit={{ y: -12, opacity: 0 }}
+                  transition={{ duration: 0.28, ease: STUDIO_EASE }}
+                  className="font-label text-[13px] tracking-[0.06em] font-semibold text-on-surface uppercase inline-block"
+                >
+                  {roles[roleIndex]}
+                </motion.span>
+              </AnimatePresence>
+            </div>
+          </motion.div>
+
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.22, ease: STUDIO_EASE }}
+            className="font-body text-[18px] leading-[28px] text-on-surface-variant max-w-prose"
+          >
+            {siteConfig.heroDescription}
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.28, ease: STUDIO_EASE }}
+            className="flex flex-wrap items-center gap-4 pt-2"
+          >
+            <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
+              <Link
+                href="#featured-work"
+                className="group inline-flex items-center justify-center gap-2 px-6 py-4 rounded bg-gradient-to-r from-primary to-primary-container text-on-primary border border-primary"
+              >
+                <span className="font-label text-[13px] leading-[18px] tracking-[0.06em] font-semibold uppercase">
+                  Explore My Work
+                </span>
+                <ArrowDown
+                  size={18}
+                  aria-hidden="true"
+                  className="transition-transform duration-300 group-hover:translate-y-0.5"
+                />
+              </Link>
+            </motion.div>
+            <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded bg-surface-container text-on-surface border border-outline transition-colors hover:border-primary hover:bg-surface-container-high"
+              >
+                <span className="font-label text-[13px] leading-[18px] tracking-[0.06em] font-semibold uppercase">
+                  Let&apos;s Collaborate
+                </span>
+              </Link>
+            </motion.div>
+          </motion.div>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95, y: 20 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          style={prefersReduced ? undefined : { y: portraitY, scale: portraitScale }}
+          transition={{ duration: 0.65, delay: 0.14, ease: STUDIO_EASE }}
+          className="lg:col-span-5 flex justify-center lg:justify-end will-change-transform"
+        >
+          <div className="group relative w-full max-w-sm rounded-lg overflow-hidden border border-outline bg-surface-container hover:border-primary/70 transition-colors duration-300 shadow-[0_24px_70px_-30px_rgba(229,9,20,0.45)]">
+            <div className="relative aspect-[3/4] overflow-hidden">
+              <Image
+                src="/stitch/arvindhan_portrait.jpg"
+                alt={`Studio editorial portrait of ${siteConfig.name}`}
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 384px"
+                className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              />
+            </div>
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-surface via-surface/80 to-transparent p-6 flex flex-col gap-1">
+              <span className="font-label text-[11px] leading-[16px] tracking-[0.08em] font-medium text-tertiary uppercase">
+                B.TECH AI &amp; DATA SCIENCE
               </span>
-              <span className="text-white/25 hidden sm:inline">|</span>
-              <span className="inline-flex items-center gap-1 font-mono text-[11px] text-muted-foreground">
-                <GraduationCap size={13} className="text-emerald-400" />
+              <span className="font-headline text-[18px] leading-[24px] font-semibold text-on-surface">
                 {siteConfig.education.institution}
               </span>
-            </motion.div>
-
-            {/* Positioning Strip */}
-            <motion.div
-              {...fadeUp(0.05)}
-              className="flex flex-wrap items-center gap-2 mb-5"
-            >
-              {siteConfig.positioning.map((role) => (
-                <span
-                  key={role}
-                  className="font-mono text-xs px-3 py-1 rounded-md border border-emerald-500/25 bg-emerald-500/10 text-emerald-300"
-                >
-                  {role}
-                </span>
-              ))}
-            </motion.div>
-
-            {/* Main Headline */}
-            <motion.h1
-              {...fadeUp(0.1)}
-              className="font-display text-4xl sm:text-5xl xl:text-6xl font-bold tracking-tight leading-[1.06] text-foreground mb-6"
-            >
-              Building Intelligent Systems.{" "}
-              <span className="text-emerald-400">
-                Engineering Real Products.
-              </span>
-            </motion.h1>
-
-            {/* Supporting Description */}
-            <motion.p
-              {...fadeUp(0.16)}
-              className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl mb-8"
-            >
-              {siteConfig.heroDescription}
-            </motion.p>
-
-            {/* Action Buttons */}
-            <motion.div
-              {...fadeUp(0.22)}
-              className="flex flex-wrap items-center gap-3 mb-10"
-            >
-              <Link
-                href="/#featured-work"
-                className="inline-flex items-center justify-center gap-2 bg-emerald-500 text-[#06130e] px-6 py-3.5 rounded-full text-sm font-semibold hover:bg-emerald-400 transition-colors"
-              >
-                View Projects
-                <ArrowRight size={16} />
-              </Link>
-              <Link
-                href="/projects"
-                className="inline-flex items-center justify-center gap-2 bg-surface-elevated text-foreground border border-white/15 px-6 py-3.5 rounded-full text-sm font-medium hover:border-white/30 transition-colors"
-              >
-                <Compass size={16} className="text-emerald-400" />
-                Explore My Work
-              </Link>
-              <Link
-                href="/resume"
-                className="inline-flex items-center justify-center gap-2 bg-transparent text-foreground border border-white/15 px-5 py-3.5 rounded-full text-sm font-medium hover:bg-white/5 transition-colors"
-              >
-                <FileDown size={16} />
-                Download Resume
-              </Link>
-              <Link
-                href="/#contact"
-                className="inline-flex items-center justify-center gap-2 text-muted-foreground hover:text-foreground px-4 py-3.5 text-sm font-medium transition-colors"
-              >
-                <Mail size={15} />
-                Contact Me
-              </Link>
-            </motion.div>
-
-            {/* Grounded Engineering Highlights */}
-            <motion.div
-              {...fadeUp(0.28)}
-              className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-white/10"
-            >
-              <div>
-                <div className="font-display text-xl font-bold text-foreground">
-                  {projects.length}
-                </div>
-                <div className="font-mono text-[11px] text-muted-foreground">
-                  Verified Projects &amp; Systems
-                </div>
-              </div>
-              <div>
-                <div className="font-display text-xl font-bold text-foreground">
-                  AI + ML
-                </div>
-                <div className="font-mono text-[11px] text-muted-foreground">
-                  PyTorch · AST · XAI · MLOps
-                </div>
-              </div>
-              <div>
-                <div className="font-display text-xl font-bold text-foreground">
-                  Full-Stack
-                </div>
-                <div className="font-mono text-[11px] text-muted-foreground">
-                  Next.js · FastAPI · Prisma
-                </div>
-              </div>
-              <div>
-                <div className="font-display text-xl font-bold text-foreground">
-                  Chennai
-                </div>
-                <div className="font-mono text-[11px] text-muted-foreground">
-                  B.Tech AI &amp; Data Science
-                </div>
-              </div>
-            </motion.div>
+            </div>
           </div>
-
-          {/* Right Interactive System Visual */}
-          <motion.div
-            {...fadeUp(0.18)}
-            className="lg:col-span-5"
-          >
-            <ArchitectureTopology />
-          </motion.div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

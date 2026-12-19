@@ -31,8 +31,8 @@ export default async function ProjectOgImage({
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px",
-          backgroundColor: "#0b0c10",
-          color: "#f3f2ee",
+          backgroundColor: "#050505",
+          color: "#ffffff",
         }}
       >
         <div
@@ -41,7 +41,7 @@ export default async function ProjectOgImage({
             justifyContent: "space-between",
             alignItems: "center",
             fontSize: 20,
-            color: "#34d399",
+            color: "#E50914",
             fontFamily: "monospace",
           }}
         >
@@ -64,7 +64,7 @@ export default async function ProjectOgImage({
             style={{
               display: "flex",
               fontSize: 28,
-              color: "#9ca3af",
+              color: "#A1A1AA",
               lineHeight: 1.35,
             }}
           >
@@ -77,7 +77,7 @@ export default async function ProjectOgImage({
             display: "flex",
             gap: "14px",
             fontSize: 18,
-            color: "#d9a05b",
+            color: "#F59E0B",
             fontFamily: "monospace",
           }}
         >

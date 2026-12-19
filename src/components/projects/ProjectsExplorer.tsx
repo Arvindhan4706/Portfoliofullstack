@@ -3,7 +3,7 @@
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Code2, Search } from "lucide-react";
+import { ArrowUpRight, Code2, Search } from "lucide-react";
 import {
   projects,
   projectCategories,
@@ -11,24 +11,25 @@ import {
 } from "@/data/projects";
 import { ProjectStatusBadge } from "@/components/ui/ProjectStatusBadge";
 import { ProjectSchematic } from "@/components/visuals/ProjectSchematic";
-import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import {
+  Reveal,
+  ScrollBeamDivider,
+  STUDIO_EASE,
+} from "@/components/motion/MotionPrimitives";
 
 interface ProjectsExplorerProps {
   title?: string;
   subtitle?: string;
-  compactMode?: boolean;
 }
 
 export const ProjectsExplorer = ({
-  title = "Complete Project Archive",
+  title = "PROJECTS PORTFOLIO",
   subtitle = "Filter across AI systems, full-stack platforms, research prototypes, and client builds — every entry backed by verified repository code.",
-  compactMode = false,
 }: ProjectsExplorerProps) => {
   const [selectedCategory, setSelectedCategory] = useState<
     "All Projects" | ProjectCategory
   >("All Projects");
   const [searchQuery, setSearchQuery] = useState("");
-  const prefersReduced = usePrefersReducedMotion();
 
   const filteredProjects = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -49,16 +50,16 @@ export const ProjectsExplorer = ({
 
   return (
     <div className="space-y-10">
-      {/* Header + Search */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-        <div className="max-w-2xl">
-          <div className="font-mono text-xs uppercase tracking-widest text-emerald-400 mb-3">
-            {compactMode ? "03 / Project Catalogue & Filtering" : "Portfolio Index"}
-          </div>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight mb-3">
+      {/* Stitch Projects Header */}
+      <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-outline-variant pb-8">
+        <div className="max-w-2xl space-y-2">
+          <span className="font-label text-[11px] tracking-[0.08em] text-tertiary uppercase">
+            PORTFOLIO INDEX {"//"} {projects.length} VERIFIED BUILDS
+          </span>
+          <h1 className="font-display text-5xl sm:text-6xl md:text-[72px] md:leading-[70px] tracking-[0.02em] text-on-surface uppercase">
             {title}
-          </h2>
-          <p className="text-sm sm:text-base text-muted-foreground">
+          </h1>
+          <p className="font-body text-base text-on-surface-variant">
             {subtitle}
           </p>
         </div>
@@ -66,7 +67,7 @@ export const ProjectsExplorer = ({
         <div className="relative w-full lg:w-72 shrink-0">
           <Search
             size={15}
-            className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none"
+            className="absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none"
           />
           <input
             type="search"
@@ -74,12 +75,12 @@ export const ProjectsExplorer = ({
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Filter by name or stack..."
             aria-label="Filter projects by name or technology"
-            className="w-full rounded-full border border-white/12 bg-surface pl-10 pr-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-emerald-500/60 focus:outline-none"
+            className="w-full rounded-full border border-outline bg-surface-container pl-10 pr-4 py-2.5 text-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none transition-colors"
           />
         </div>
-      </div>
+      </Reveal>
 
-      {/* Category Filter Pills (Zero Reload) */}
+      {/* Category Filter Pills */}
       <div
         role="tablist"
         aria-label="Project Categories"
@@ -99,16 +100,25 @@ export const ProjectsExplorer = ({
               role="tab"
               aria-selected={active}
               onClick={() => setSelectedCategory(category)}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium border transition-colors ${
+              className={`relative inline-flex items-center gap-2 px-4 py-2 rounded-full font-label text-[11px] tracking-[0.08em] uppercase border transition-colors ${
                 active
-                  ? "bg-emerald-500 text-[#06130e] border-emerald-500 font-semibold"
-                  : "bg-surface text-muted-foreground border-white/10 hover:border-white/25 hover:text-foreground"
+                  ? "text-on-primary border-primary"
+                  : "bg-surface-container text-on-surface-variant border-outline-variant hover:border-primary hover:text-on-surface"
               }`}
             >
-              <span>{category}</span>
+              {active && (
+                <motion.span
+                  layoutId="explorer-filter-pill"
+                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                  className="absolute inset-0 rounded-full bg-primary -z-0"
+                />
+              )}
+              <span className="relative z-10">{category}</span>
               <span
-                className={`font-mono text-[10px] px-1.5 py-0.5 rounded-full ${
-                  active ? "bg-black/15 text-[#06130e]" : "bg-white/5 text-muted-foreground"
+                className={`relative z-10 font-label text-[10px] px-1.5 py-0.5 rounded-full ${
+                  active
+                    ? "bg-black/25 text-on-primary"
+                    : "bg-surface-container-high text-on-surface-variant"
                 }`}
               >
                 {count}
@@ -118,30 +128,17 @@ export const ProjectsExplorer = ({
         })}
       </div>
 
-      {/* Results Count */}
-      <div className="flex items-center justify-between text-xs font-mono text-muted-foreground border-b border-white/10 pb-3">
-        <span>
-          Showing {filteredProjects.length} of {projects.length} projects
-        </span>
-        {searchQuery && (
-          <button
-            type="button"
-            onClick={() => setSearchQuery("")}
-            className="text-emerald-400 hover:underline"
-          >
-            Clear search
-          </button>
-        )}
-      </div>
+      <ScrollBeamDivider />
 
-      {/* Project Rows / Cards */}
+      {/* Results */}
       {filteredProjects.length === 0 ? (
-        <div className="rounded-2xl border border-white/10 bg-surface p-10 text-center space-y-3">
-          <p className="font-display text-lg font-medium">
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="rounded-lg border border-outline-variant bg-surface-container p-10 text-center space-y-3"
+        >
+          <p className="font-headline text-lg font-semibold text-on-surface">
             No matching projects found.
-          </p>
-          <p className="text-sm text-muted-foreground">
-            Try clearing your search filter or switching back to All Projects.
           </p>
           <button
             type="button"
@@ -149,99 +146,90 @@ export const ProjectsExplorer = ({
               setSelectedCategory("All Projects");
               setSearchQuery("");
             }}
-            className="inline-flex items-center gap-1.5 rounded-full bg-foreground text-background px-4 py-2 text-xs font-semibold"
+            className="inline-flex items-center gap-1.5 rounded bg-primary text-on-primary px-5 py-2.5 font-label text-xs uppercase hover:bg-secondary transition-colors"
           >
             Reset Filters
           </button>
-        </div>
+        </motion.div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+        <motion.div
+          layout
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch"
+        >
           <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project) => (
+            {filteredProjects.map((project, idx) => (
               <motion.article
                 key={project.slug}
-                layout={!prefersReduced}
-                initial={prefersReduced ? false : { opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={prefersReduced ? undefined : { opacity: 0, scale: 0.98 }}
-                transition={{ duration: 0.22 }}
-                className="rounded-2xl border border-white/12 bg-surface p-5 flex flex-col justify-between gap-5 hover:border-white/25 transition-colors"
+                layout
+                initial={{ opacity: 0.4, y: 14, scale: 0.99 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{
+                  duration: 0.28,
+                  delay: Math.min((idx % 3) * 0.03, 0.09),
+                  ease: STUDIO_EASE,
+                }}
+                whileHover={{ y: -4 }}
+                className={`${
+                  idx === 0 && selectedCategory === "All Projects" && !searchQuery
+                    ? "lg:col-span-2 border-primary/50"
+                    : "border-outline-variant hover:border-primary"
+                } group bg-surface-container border rounded-lg overflow-hidden flex flex-col justify-between transition-colors`}
               >
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground truncate">
-                      {project.originType}
-                    </span>
-                    <ProjectStatusBadge status={project.status} />
-                  </div>
-
-                  {!compactMode && <ProjectSchematic project={project} compact />}
-
-                  <div>
-                    <div className="font-mono text-[11px] text-emerald-400 mb-1">
-                      {project.primaryCategoryLabel}
+                <div>
+                  <ProjectSchematic project={project} compact />
+                  <div className="p-6 flex flex-col gap-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-label text-[11px] tracking-[0.08em] text-tertiary uppercase">
+                        {project.primaryCategoryLabel}
+                      </span>
+                      <ProjectStatusBadge status={project.status} />
                     </div>
-                    <h3 className="font-display text-xl font-bold tracking-tight mb-2">
+                    <h2 className="font-headline text-2xl font-bold text-on-surface">
                       {project.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed line-clamp-3">
+                    </h2>
+                    <p className="font-body text-[15px] leading-6 text-on-surface-variant line-clamp-3">
                       {project.shortDescription}
                     </p>
                   </div>
-
-                  <div className="flex flex-wrap gap-1.5">
-                    {project.technologies.slice(0, 5).map((tech) => (
-                      <span
-                        key={tech}
-                        className="font-mono text-[10px] px-2 py-0.5 rounded bg-white/[0.04] border border-white/10 text-foreground/80"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
                 </div>
 
-                <div className="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
-                  <Link
-                    href={`/projects/${project.slug}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-foreground hover:text-emerald-400 transition-colors"
-                  >
-                    Case Study
-                    <ArrowRight size={13} />
-                  </Link>
-                  <div className="flex items-center gap-3">
+                <footer className="px-6 py-4 border-t border-outline-variant flex items-center justify-between gap-3">
+                  <span className="font-label text-[11px] text-on-surface-variant truncate">
+                    {project.technologies.slice(0, 3).join(" · ")}
+                  </span>
+                  <div className="flex items-center gap-3 shrink-0">
                     {project.githubUrl ? (
                       <a
                         href={project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors"
+                        className="inline-flex items-center gap-1 font-label text-[11px] text-on-surface-variant hover:text-on-surface uppercase transition-colors"
                       >
                         <Code2 size={13} />
                         Code
                       </a>
                     ) : (
-                      <span className="font-mono text-[10px] text-muted-foreground">
+                      <span className="font-label text-[10px] text-on-surface-variant uppercase">
                         Private
                       </span>
                     )}
-                    {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs text-emerald-400 hover:text-emerald-300 transition-colors"
-                      >
-                        Live
-                        <ArrowUpRight size={13} />
-                      </a>
-                    )}
+                    <Link
+                      href={`/projects/${project.slug}`}
+                      className="group/link inline-flex items-center gap-1 font-label text-[12px] tracking-[0.06em] font-semibold text-on-surface uppercase hover:text-tertiary transition-colors"
+                    >
+                      Case Study
+                      <ArrowUpRight
+                        size={14}
+                        className="transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+                      />
+                    </Link>
                   </div>
-                </div>
+                </footer>
               </motion.article>
             ))}
           </AnimatePresence>
-        </div>
+        </motion.div>
       )}
     </div>
   );

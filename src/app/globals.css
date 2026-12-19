@@ -1,85 +1,112 @@
 @import "tailwindcss";
 
 @theme inline {
+  --font-display: var(--font-bebas-neue), ui-sans-serif, system-ui, sans-serif;
+  --font-headline: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-label: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-surface: var(--surface);
-  --color-surface-elevated: var(--surface-elevated);
-  --color-border: var(--border);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-brass: var(--brass);
+  --color-primary-bg: #050505;
+  --color-secondary-bg: #0b0b0b;
+  --color-card-bg: #141414;
+  --color-elevated-bg: #1c1c1c;
+  --color-primary-text: #ffffff;
+  --color-secondary-text: #a1a1aa;
+  --color-netflix-red: #e50914;
+  --color-rose-accent: #e11d48;
+  --color-gold: #eab308;
+  --color-amber: #f59e0b;
+  --color-success: #22c55e;
+
+  --color-primary: #e50914;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #410001;
+  --color-on-primary-container: #ffdad5;
+  --color-secondary: #e11d48;
+  --color-on-secondary: #ffffff;
+  --color-tertiary: #f59e0b;
+  --color-on-tertiary: #050505;
+
+  --color-surface: #050505;
+  --color-on-surface: #ffffff;
+  --color-surface-container-low: #0b0b0b;
+  --color-surface-container: #141414;
+  --color-surface-container-high: #1c1c1c;
+  --color-on-surface-variant: #a1a1aa;
+  --color-outline: #313030;
+  --color-outline-variant: #1f1f23;
+
+  --color-background: #050505;
+  --color-foreground: #ffffff;
+  --color-muted: #141414;
+  --color-muted-foreground: #a1a1aa;
+  --color-border: #1f1f23;
+  --color-accent: #e50914;
+  --color-brass: #f59e0b;
 }
 
 :root {
-  --background: #0b0c10;
-  --foreground: #f3f2ee;
-  --surface: #111318;
-  --surface-elevated: #171a22;
-  --border: rgba(243, 242, 238, 0.1);
-  --muted: #161922;
-  --muted-foreground: #9ca3af;
-  --accent: #10b981;
-  --accent-foreground: #06130e;
-  --brass: #d9a05b;
   color-scheme: dark;
 }
 
 html {
-  scroll-behavior: smooth;
-  background-color: var(--background);
-  color: var(--foreground);
+  background-color: #050505;
+  color: #ffffff;
 }
 
 body {
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans);
+  background-color: #050505;
+  color: #ffffff;
+  font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
-h1, h2, h3, h4, .font-display {
-  font-family: var(--font-display);
+.font-display {
+  font-family: var(--font-bebas-neue), ui-sans-serif, system-ui, sans-serif;
 }
 
-code, pre, .font-mono {
-  font-family: var(--font-mono);
+.font-headline {
+  font-family: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
 }
 
-/* Subtle architectural grid background utility */
-.bg-architectural-grid {
+.font-label,
+code,
+pre,
+.font-mono {
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+.bg-grid-subtle {
   background-image:
-    linear-gradient(to right, rgba(243, 242, 238, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(243, 242, 238, 0.035) 1px, transparent 1px);
-  background-size: 64px 64px;
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
-/* Accessible focus outlines */
+.text-watermark {
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.07);
+  color: transparent;
+}
+
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid #e50914;
   outline-offset: 3px;
 }
 
-/* Form select styling */
 select {
-  color: var(--foreground);
-  background-color: var(--muted);
+  color: #ffffff;
+  background-color: #141414;
 }
 
 select option {
-  background-color: #111318;
-  color: #f3f2ee;
+  background-color: #0b0b0b;
+  color: #ffffff;
 }
 
-/* Marquee animation */
 @keyframes marquee {
   0% {
     transform: translateX(0%);
@@ -90,46 +117,67 @@ select option {
 }
 
 .animate-marquee {
-  animation: marquee 34s linear infinite;
+  animation: marquee 28s linear infinite;
+}
+
+@keyframes marqueeLeft {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-33.3333%);
+  }
+}
+
+@keyframes marqueeRight {
+  0% {
+    transform: translateX(-33.3333%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee-left {
+  animation: marqueeLeft 22s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marqueeRight 22s linear infinite;
+}
+
+.perspective-stage {
+  perspective: 1400px;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .animate-marquee {
+  .animate-marquee,
+  .animate-marquee-left,
+  .animate-marquee-right {
     animation: none;
   }
 }
 
-/* Clean print layout for /resume */
 @media print {
-  :root {
-    --background: #ffffff;
-    --foreground: #111827;
-    --surface: #ffffff;
-    --surface-elevated: #f9fafb;
-    --border: #e5e7eb;
-    --muted: #f3f4f6;
-    --muted-foreground: #4b5563;
-    --accent: #047857;
-    color-scheme: light;
-  }
-
   body {
     background: #ffffff !important;
     color: #111827 !important;
   }
-
   header,
   footer,
   .no-print {
     display: none !important;
   }
-
   main {
     padding: 0 !important;
     margin: 0 !important;
+  }
+  * {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 

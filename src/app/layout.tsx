@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import {
+  Bebas_Neue,
   Space_Grotesk,
   Plus_Jakarta_Sans,
   JetBrains_Mono,
@@ -7,7 +8,15 @@ import {
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { MotionProvider } from "@/components/motion/MotionPrimitives";
 import { siteConfig } from "@/data/site";
+
+const bebasNeue = Bebas_Neue({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-bebas-neue",
+  display: "swap",
+});
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -39,6 +48,7 @@ export const metadata: Metadata = {
   },
   keywords: [
     "Arvindhan SM",
+    "NEXORA DIGITAL",
     "AI Engineer",
     "Full-Stack Developer",
     "Product Builder",
@@ -46,13 +56,12 @@ export const metadata: Metadata = {
     "CodeMind",
     "VoiceGuard AI",
     "CyberShield AI",
-    "Next.js",
-    "FastAPI",
-    "PyTorch",
+    "LedgerOS",
+    "ANDZEE",
   ],
   authors: [{ name: siteConfig.name, url: siteConfig.github }],
   openGraph: {
-    title: `${siteConfig.name} — AI Engineer, Full-Stack Developer & Product Builder`,
+    title: `${siteConfig.name} | AI & Data Science Engineer | Full-Stack Developer`,
     description: siteConfig.heroDescription,
     url: siteConfig.siteUrl,
     siteName: siteConfig.name,
@@ -61,7 +70,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} — AI Engineer, Full-Stack Developer & Product Builder`,
+    title: `${siteConfig.name} | AI & Data Science Engineer | Full-Stack Developer`,
     description: siteConfig.heroDescription,
   },
   robots: {
@@ -79,7 +88,7 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "Person",
     name: siteConfig.name,
-    jobTitle: "AI Engineer, Full-Stack Developer & Product Builder",
+    jobTitle: "AI & ML Engineer, Full-Stack Developer, Product Builder",
     url: siteConfig.siteUrl,
     email: siteConfig.email,
     address: {
@@ -92,36 +101,27 @@ export default function RootLayout({
       name: siteConfig.education.institution,
     },
     sameAs: [siteConfig.github, siteConfig.linkedin],
-    knowsAbout: [
-      "Artificial Intelligence",
-      "Machine Learning",
-      "Full-Stack Development",
-      "Next.js",
-      "TypeScript",
-      "Python",
-      "FastAPI",
-      "PyTorch",
-      "MLOps",
-    ],
   };
 
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} scroll-smooth`}
+      className={`dark ${bebasNeue.variable} ${spaceGrotesk.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="bg-background text-foreground antialiased selection:bg-emerald-500/30 selection:text-emerald-100">
+      <body className="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(personJsonLd),
           }}
         />
-        <div className="relative min-h-screen flex flex-col">
-          <Navbar />
-          <main className="flex-grow">{children}</main>
-          <Footer />
-        </div>
+        <MotionProvider>
+          <div className="min-h-screen flex flex-col bg-surface text-on-surface overflow-x-clip">
+            <Navbar />
+            <main className="flex-1">{children}</main>
+            <Footer />
+          </div>
+        </MotionProvider>
       </body>
     </html>
   );
