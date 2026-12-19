@@ -1,53 +1,67 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Brain, Layers, Bot, Factory } from "lucide-react";
+import { Layers, Globe, Cpu, GraduationCap } from "lucide-react";
+import { projects } from "@/data/projects";
+import { siteConfig } from "@/data/site";
 import {
   StaggerGrid,
   StaggerItem,
   ScrollBeamDivider,
+  AnimatedCounter,
 } from "@/components/motion/MotionPrimitives";
 
-const highlights = [
-  {
-    num: "01",
-    title: "AI & Data Science Engineering",
-    desc: "Applied machine learning, LLM workflows, and data-driven intelligence.",
-    accent: "text-primary",
-    numColor: "text-on-primary-container",
-    icon: <Brain size={22} aria-hidden="true" />,
-  },
-  {
-    num: "02",
-    title: "Full-Stack Product Development",
-    desc: "End-to-end web architectures from database modeling to responsive UI.",
-    accent: "text-primary",
-    numColor: "text-on-primary-container",
-    icon: <Layers size={22} aria-hidden="true" />,
-  },
-  {
-    num: "03",
-    title: "AI-Powered Applications",
-    desc: "Codebase intelligence, autonomous agents, and contextual assistants.",
-    accent: "text-tertiary",
-    numColor: "text-tertiary",
-    icon: <Bot size={22} aria-hidden="true" />,
-  },
-  {
-    num: "04",
-    title: "Real-World Client Projects",
-    desc: "Production systems for industrial, event, and technology teams.",
-    accent: "text-tertiary",
-    numColor: "text-tertiary",
-    icon: <Factory size={22} aria-hidden="true" />,
-  },
-];
-
 export const Highlights = () => {
+  const totalBuilds = projects.length;
+  const liveCount = projects.filter((p) => p.status === "Live").length;
+  const totalSkills = siteConfig.skillCategories.reduce(
+    (sum, cat) => sum + cat.skills.length,
+    0
+  );
+
+  const metrics = [
+    {
+      num: "01",
+      value: <AnimatedCounter target={totalBuilds} suffix="+" />,
+      title: "Verified Engineering Builds",
+      desc: "AI systems, full-stack web platforms, and real client deliverables audited from source.",
+      accent: "text-primary",
+      numColor: "text-on-primary-container",
+      icon: <Layers size={20} aria-hidden="true" />,
+    },
+    {
+      num: "02",
+      value: <AnimatedCounter target={liveCount} />,
+      title: "Live Deployments",
+      desc: "Hosted web apps and production sites running right now with verifiable URLs.",
+      accent: "text-tertiary",
+      numColor: "text-tertiary",
+      icon: <Globe size={20} aria-hidden="true" />,
+    },
+    {
+      num: "03",
+      value: <AnimatedCounter target={totalSkills} suffix="+" />,
+      title: "Verified Stack Items",
+      desc: "Languages, frameworks, databases, and MLOps tools used inside real repositories.",
+      accent: "text-primary",
+      numColor: "text-on-primary-container",
+      icon: <Cpu size={20} aria-hidden="true" />,
+    },
+    {
+      num: "04",
+      value: siteConfig.education.graduation,
+      title: "B.Tech AI & Data Science",
+      desc: "Chennai Institute of Technology · Building independently via NEXORA DIGITAL.",
+      accent: "text-tertiary",
+      numColor: "text-tertiary",
+      icon: <GraduationCap size={20} aria-hidden="true" />,
+    },
+  ];
+
   return (
     <section className="bg-surface-container-low border-b border-outline-variant py-12">
       <StaggerGrid className="max-w-7xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
-        {highlights.map((item) => (
+        {metrics.map((item) => (
           <StaggerItem key={item.num} className="h-full">
             <motion.article
               whileHover={{ y: -4 }}
@@ -67,7 +81,10 @@ export const Highlights = () => {
                 </span>
               </header>
               <div className="flex flex-col gap-1.5">
-                <h2 className="font-headline text-lg font-semibold text-on-surface">
+                <div className="font-display text-4xl leading-none tracking-[0.02em] text-on-surface uppercase">
+                  {item.value}
+                </div>
+                <h2 className="font-headline text-base font-semibold text-on-surface">
                   {item.title}
                 </h2>
                 <p className="font-body text-[13px] leading-5 text-on-surface-variant">

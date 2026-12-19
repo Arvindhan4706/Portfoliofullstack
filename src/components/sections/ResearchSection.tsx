@@ -1,15 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, ArrowUpRight, FlaskConical, AlertTriangle } from "lucide-react";
+import { ArrowRight, ArrowUpRight, FlaskConical, AlertTriangle, Pause, Play } from "lucide-react";
 import { researchWorks } from "@/data/research";
 import {
   Reveal,
   ScrollBeamDivider,
   STUDIO_EASE,
 } from "@/components/motion/MotionPrimitives";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
 interface ResearchSectionProps {
   standalone?: boolean;
@@ -17,12 +18,27 @@ interface ResearchSectionProps {
 
 export const ResearchSection = ({ standalone = false }: ResearchSectionProps) => {
   const [selectedId, setSelectedId] = useState<string>(researchWorks[0].id);
+  const [isPaused, setIsPaused] = useState(false);
+  const prefersReduced = usePrefersReducedMotion();
   const active =
     researchWorks.find((r) => r.id === selectedId) ?? researchWorks[0];
+
+  useEffect(() => {
+    if (prefersReduced || isPaused) return;
+    const timer = setInterval(() => {
+      setSelectedId((curr) => {
+        const idx = researchWorks.findIndex((r) => r.id === curr);
+        return researchWorks[(idx + 1) % researchWorks.length].id;
+      });
+    }, 9000);
+    return () => clearInterval(timer);
+  }, [prefersReduced, isPaused]);
 
   return (
     <section
       id="research"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
       className={
         standalone
           ? "py-20 lg:py-24 bg-surface"
@@ -59,6 +75,15 @@ export const ResearchSection = ({ standalone = false }: ResearchSectionProps) =>
               />
             </Link>
           )}
+          <button
+            type="button"
+            onClick={() => setIsPaused((p) => !p)}
+            aria-label={isPaused ? "Resume research rotation" : "Pause research rotation"}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container border border-outline font-label text-[10px] tracking-[0.08em] text-on-surface-variant hover:text-on-surface hover:border-primary uppercase transition-colors shrink-0"
+          >
+            {isPaused ? <Play size={12} /> : <Pause size={12} />}
+            <span>{isPaused ? "Paused" : "Auto-Cycling"}</span>
+          </button>
         </Reveal>
 
         <ScrollBeamDivider className="mb-8" />
