@@ -259,6 +259,7 @@ export const projects: Project[] = [
       },
     ],
     liveUrl: "https://aics-extension.vercel.app/",
+    image: "/projects/cybershield.png",
     schematic: "cybershield",
     caseStudy: {
       overview:
@@ -784,6 +785,7 @@ export const projects: Project[] = [
     ],
     githubUrl: "https://github.com/Arvindhan4706/class",
     liveUrl: "https://class-rose-alpha.vercel.app/",
+    image: "/projects/nritya-laya.png",
     schematic: "nrityalaya",
     caseStudy: {
       overview:
@@ -975,6 +977,7 @@ export const projects: Project[] = [
     ],
     githubUrl: "https://github.com/Arvindhan4706/ATMOSYN",
     liveUrl: "https://atmosyn-five.vercel.app/",
+    image: "/projects/atmosyn.png",
     schematic: "atmosyn",
     caseStudy: {
       overview:
@@ -1445,6 +1448,7 @@ export const projects: Project[] = [
       },
     ],
     liveUrl: "https://resqverse-ai-36xx.vercel.app/",
+    image: "/projects/resqverse.png",
     schematic: "resqverse",
     caseStudy: {
       overview:
@@ -1530,6 +1534,7 @@ export const projects: Project[] = [
     ],
     githubUrl: "https://github.com/Arvindhan4706/AegisOS",
     liveUrl: "https://aegisos-blush.vercel.app/",
+    image: "/projects/aegisos.png",
     schematic: "aegisos",
     caseStudy: {
       overview:
@@ -1597,6 +1602,7 @@ export const projects: Project[] = [
     ],
     githubUrl: "https://github.com/Arvindhan4706/Yazh_Creations",
     liveUrl: "https://yazh-creations.vercel.app/",
+    image: "/projects/yazh.png",
     schematic: "yazh",
     caseStudy: {
       overview:
@@ -1750,6 +1756,7 @@ export const projects: Project[] = [
     ],
     githubUrl: "https://github.com/Arvindhan4706/QuizArena",
     liveUrl: "https://andzee.vercel.app/",
+    image: "/projects/andzee.png",
     schematic: "andzee",
     caseStudy: {
       overview:
@@ -1841,6 +1848,7 @@ export const projects: Project[] = [
     ],
     githubUrl: "https://github.com/Arvindhan4706/LedgerOS",
     liveUrl: "https://ledgeros-pi.vercel.app/",
+    image: "/projects/ledgeros.png",
     schematic: "ledgeros",
     caseStudy: {
       overview:

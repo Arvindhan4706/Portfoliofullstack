@@ -1,126 +1,92 @@
 "use client";
 
-import { useState } from "react";
-import { motion } from "framer-motion";
-import { siteConfig } from "@/data/site";
-import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import {
+  Reveal,
+  ScrollBeamDivider,
+  ScrollVelocitySkew,
+} from "@/components/motion/MotionPrimitives";
+
+const row1Skills = [
+  { cat: "LANGUAGES", name: "Python & TypeScript" },
+  { cat: "FRONTEND", name: "React 19 & Next.js" },
+  { cat: "BACKEND", name: "Node.js & FastAPI" },
+  { cat: "AI & ML", name: "PyTorch, Scikit-learn & LLMs" },
+  { cat: "DATABASES", name: "PostgreSQL, Drizzle & Prisma" },
+];
+
+const row2Deliverables = [
+  { num: "DELIVERABLE // 01", name: "AST & Graph Code Intelligence" },
+  { num: "DELIVERABLE // 02", name: "REST, WebSocket & Socket.IO APIs" },
+  { num: "DELIVERABLE // 03", name: "MLOps & Drift Pipelines" },
+  { num: "DELIVERABLE // 04", name: "Tenant-Isolated Product Systems" },
+];
 
 export const Skills = () => {
-  const [activeCategoryId, setActiveCategoryId] = useState<string>("all");
-  const prefersReduced = usePrefersReducedMotion();
-
-  const visibleCategories =
-    activeCategoryId === "all"
-      ? siteConfig.skillCategories
-      : siteConfig.skillCategories.filter((c) => c.id === activeCategoryId);
-
   return (
-    <section id="skills" className="py-24 lg:py-32 border-b border-white/10">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
-          <div className="max-w-2xl">
-            <div className="font-mono text-xs uppercase tracking-widest text-emerald-400 mb-3">
-              04 / Technical Stack
-            </div>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-4">
-              Verified Technical Skills
-            </h2>
-            <p className="text-sm sm:text-base text-muted-foreground">
-              Every language, framework, ML library, and infrastructure tool
-              listed below is verified directly against implemented repositories
-              — mapped to the actual projects where it ships.
-            </p>
-          </div>
-          <div className="font-mono text-xs text-muted-foreground border border-white/10 rounded-full px-4 py-2 bg-surface w-fit">
-            8 Categories · No Artificial Percentages
+    <section
+      id="skills"
+      className="py-24 bg-surface-container-low border-b border-outline-variant overflow-hidden"
+    >
+      <Reveal className="max-w-7xl mx-auto px-6 mb-8">
+        <span className="font-label text-[11px] tracking-[0.08em] text-on-primary-container uppercase">
+          PRODUCTION STACK {"//"} 22S CONTINUOUS LOOP
+        </span>
+        <h2 className="font-display text-4xl sm:text-5xl md:text-[64px] md:leading-[64px] tracking-[0.02em] text-on-surface uppercase mt-1">
+          VERIFIED TECHNICAL SKILLS
+        </h2>
+        <p className="font-body text-base md:text-lg text-on-surface-variant max-w-prose mt-2">
+          Technologies, frameworks and engineering capabilities verified across
+          implemented repositories.
+        </p>
+      </Reveal>
+
+      <Reveal delay={0.1} className="marquee-wrap relative flex flex-col gap-6">
+        <div className="max-w-7xl mx-auto px-6 w-full mb-2">
+          <ScrollBeamDivider />
+        </div>
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-surface-container-low to-transparent z-10" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-surface-container-low to-transparent z-10" />
+
+        <ScrollVelocitySkew className="flex flex-col gap-6">
+          <div className="flex overflow-hidden">
+          <div className="flex gap-4 animate-marquee-right hover:[animation-play-state:paused] shrink-0">
+            {[...row1Skills, ...row1Skills, ...row1Skills].map((item, i) => (
+              <div
+                key={`r1-${i}`}
+                className="w-60 bg-surface-container border border-primary/40 hover:border-primary rounded-lg p-4 flex flex-col gap-1 hover:-translate-y-1 transition-all duration-300"
+              >
+                <span className="font-label text-[10px] tracking-[0.1em] text-on-primary-container uppercase">
+                  {item.cat}
+                </span>
+                <span className="font-headline text-base font-semibold text-on-surface">
+                  {item.name}
+                </span>
+              </div>
+            ))}
           </div>
         </div>
 
-        {/* Category Tabs */}
-        <div className="flex flex-wrap gap-2 mb-10">
-          <button
-            type="button"
-            onClick={() => setActiveCategoryId("all")}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors ${
-              activeCategoryId === "all"
-                ? "bg-foreground text-background border-foreground"
-                : "bg-surface text-muted-foreground border-white/10 hover:text-foreground"
-            }`}
-          >
-            All Categories (8)
-          </button>
-          {siteConfig.skillCategories.map((cat) => (
-            <button
-              key={cat.id}
-              type="button"
-              onClick={() => setActiveCategoryId(cat.id)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors ${
-                activeCategoryId === cat.id
-                  ? "bg-emerald-500 text-[#06130e] border-emerald-500 font-semibold"
-                  : "bg-surface text-muted-foreground border-white/10 hover:text-foreground"
-              }`}
-            >
-              {cat.title}
-            </button>
-          ))}
-        </div>
-
-        {/* Architectural Category Matrix */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {visibleCategories.map((category, idx) => (
-            <motion.div
-              key={category.id}
-              initial={prefersReduced ? false : { opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.35, delay: Math.min(idx * 0.04, 0.2) }}
-              className="rounded-2xl border border-white/12 bg-surface p-6 space-y-5"
-            >
-              <div className="border-b border-white/10 pb-4">
-                <div className="flex items-center justify-between gap-2 mb-1.5">
-                  <h3 className="font-display text-lg font-bold tracking-tight">
-                    {category.title}
-                  </h3>
-                  <span className="font-mono text-[11px] text-emerald-400">
-                    {category.skills.length} items
+        <div className="flex overflow-hidden">
+          <div className="flex gap-4 animate-marquee-left hover:[animation-play-state:paused] shrink-0">
+            {[...row2Deliverables, ...row2Deliverables, ...row2Deliverables].map(
+              (item, i) => (
+                <div
+                  key={`r2-${i}`}
+                  className="w-72 bg-surface-container border border-tertiary/40 hover:border-tertiary rounded-lg p-4 flex flex-col gap-1 hover:-translate-y-1 transition-all duration-300"
+                >
+                  <span className="font-label text-[10px] tracking-[0.1em] text-tertiary uppercase">
+                    {item.num}
+                  </span>
+                  <span className="font-headline text-base font-semibold text-on-surface">
+                    {item.name}
                   </span>
                 </div>
-                <p className="text-xs text-muted-foreground leading-relaxed">
-                  {category.summary}
-                </p>
-              </div>
-
-              <div className="space-y-3">
-                {category.skills.map((skill) => (
-                  <div
-                    key={skill.name}
-                    className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 py-1.5 border-b border-white/[0.06] last:border-b-0"
-                  >
-                    <div className="font-medium text-sm text-foreground">
-                      {skill.name}
-                      {skill.note && (
-                        <span className="block text-[11px] font-normal text-muted-foreground mt-0.5">
-                          {skill.note}
-                        </span>
-                      )}
-                    </div>
-                    <div className="flex flex-wrap sm:justify-end gap-1">
-                      {skill.usedIn.map((repo) => (
-                        <span
-                          key={repo}
-                          className="font-mono text-[10px] px-2 py-0.5 rounded bg-[#0b0c10] border border-white/10 text-muted-foreground"
-                        >
-                          {repo}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </div>
+              )
+            )}
+          </div>
+          </div>
+        </ScrollVelocitySkew>
+      </Reveal>
     </section>
   );
 };

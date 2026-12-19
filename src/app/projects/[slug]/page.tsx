@@ -17,6 +17,13 @@ import {
 import { getProjectBySlug, projects } from "@/data/projects";
 import { ProjectStatusBadge } from "@/components/ui/ProjectStatusBadge";
 import { ProjectSchematic } from "@/components/visuals/ProjectSchematic";
+import {
+  Reveal,
+  StaggerGrid,
+  StaggerItem,
+  ScrollScaleFrame,
+  ScrollBeamDivider,
+} from "@/components/motion/MotionPrimitives";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -60,59 +67,57 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
   const { caseStudy } = project;
 
   return (
-    <article className="pt-28 pb-24 lg:pt-36 lg:pb-32">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-16">
-        {/* Top Breadcrumb */}
+    <article className="py-16 lg:py-24 bg-surface">
+      <div className="max-w-6xl mx-auto px-6 space-y-16">
         <div>
           <Link
             href="/projects"
-            className="inline-flex items-center gap-2 font-mono text-xs text-muted-foreground hover:text-foreground transition-colors"
+            className="inline-flex items-center gap-2 font-label text-xs uppercase tracking-[0.08em] text-on-surface-variant hover:text-on-surface transition-colors"
           >
             <ArrowLeft size={14} />
             Back to All Projects
           </Link>
         </div>
 
-        {/* Hero Header */}
-        <header className="space-y-8 border-b border-white/10 pb-12">
+        <Reveal>
+          <header className="space-y-6 border-b border-outline-variant pb-12">
           <div className="flex flex-wrap items-center gap-3">
             <ProjectStatusBadge status={project.status} />
-            <span className="font-mono text-xs text-emerald-400">
+            <span className="font-label text-[11px] tracking-[0.08em] text-tertiary uppercase">
               {project.primaryCategoryLabel}
             </span>
-            <span className="text-white/20">·</span>
-            <span className="font-mono text-xs text-muted-foreground">
+            <span className="text-outline">·</span>
+            <span className="font-label text-[11px] tracking-[0.08em] text-on-surface-variant uppercase">
               {project.originType}
             </span>
           </div>
 
           <div className="space-y-4 max-w-4xl">
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight">
+            <h1 className="font-display text-5xl sm:text-6xl md:text-[72px] md:leading-[70px] tracking-[0.02em] text-on-surface uppercase">
               {project.title}
             </h1>
-            <p className="text-lg sm:text-xl text-foreground/90 font-medium">
+            <p className="font-headline text-xl sm:text-2xl text-on-primary-container font-semibold">
               {project.tagline}
             </p>
-            <p className="text-base text-muted-foreground leading-relaxed">
+            <p className="font-body text-base text-on-surface-variant leading-relaxed">
               {project.shortDescription}
             </p>
           </div>
 
-          {/* Primary Links (13. GitHub & 14. Live Deployment) */}
           <div className="flex flex-wrap items-center gap-3 pt-2">
             {project.githubUrl ? (
               <a
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-foreground text-background px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-foreground/90 transition-colors"
+                className="inline-flex items-center gap-2 bg-gradient-to-r from-primary to-primary-container text-on-primary border border-primary px-5 py-3 rounded font-label text-xs uppercase tracking-[0.06em] font-semibold hover:scale-[1.02] transition-transform"
               >
-                <Code2 size={16} />
+                <Code2 size={15} />
                 View GitHub Repository
                 <ArrowUpRight size={14} />
               </a>
             ) : (
-              <span className="font-mono text-xs px-4 py-2.5 rounded-full border border-white/12 bg-surface text-muted-foreground">
+              <span className="font-label text-xs px-4 py-3 rounded border border-outline bg-surface-container text-on-surface-variant uppercase">
                 Private Client Repository
               </span>
             )}
@@ -121,13 +126,13 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 border border-emerald-500/40 bg-emerald-500/12 text-emerald-300 px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-emerald-500/20 transition-colors"
+                className="inline-flex items-center gap-2 border border-outline bg-surface-container text-on-surface px-5 py-3 rounded font-label text-xs uppercase tracking-[0.06em] font-semibold hover:border-primary transition-colors"
               >
                 Open Live Deployment
-                <ArrowUpRight size={15} />
+                <ArrowUpRight size={14} />
               </a>
             ) : (
-              <span className="font-mono text-xs px-4 py-2.5 rounded-full border border-white/12 bg-surface text-muted-foreground">
+              <span className="font-label text-xs px-4 py-3 rounded border border-outline-variant bg-surface-container-low text-on-surface-variant uppercase">
                 Status: {project.status} (No hosted demo URL)
               </span>
             )}
@@ -135,7 +140,7 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
 
           {project.relatedRepos && project.relatedRepos.length > 0 && (
             <div className="flex flex-wrap items-center gap-2 pt-2 text-xs">
-              <span className="font-mono text-muted-foreground">
+              <span className="font-label text-on-surface-variant uppercase">
                 Consolidated Repositories:
               </span>
               {project.relatedRepos.map((repo) => (
@@ -144,7 +149,7 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
                   href={repo.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-mono px-3 py-1 rounded-md border border-white/12 bg-surface text-foreground/85 hover:border-emerald-500/40 transition-colors"
+                  className="inline-flex items-center gap-1 font-label px-3 py-1 rounded border border-outline-variant bg-surface-container text-on-surface hover:border-primary transition-colors"
                 >
                   {repo.label}
                   <ArrowUpRight size={12} />
@@ -152,122 +157,130 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
               ))}
             </div>
           )}
-        </header>
+          </header>
+        </Reveal>
 
-        {/* 12. Screenshots or Architectural Demonstrations */}
-        <section aria-labelledby="visual-demo" className="space-y-4">
-          <h2
-            id="visual-demo"
-            className="font-mono text-xs uppercase tracking-widest text-emerald-400"
-          >
-            Visual &amp; System Demonstration
-          </h2>
-          <ProjectSchematic project={project} priority />
-        </section>
+        <Reveal delay={0.08}>
+          <ScrollScaleFrame>
+            <section aria-labelledby="visual-demo" className="space-y-4">
+              <h2
+                id="visual-demo"
+                className="font-label text-[11px] uppercase tracking-[0.08em] text-tertiary"
+              >
+                VISUAL &amp; SYSTEM DEMONSTRATION
+              </h2>
+              <div className="group rounded-lg overflow-hidden border border-outline">
+                <ProjectSchematic project={project} priority />
+              </div>
+            </section>
+          </ScrollScaleFrame>
+        </Reveal>
 
-        {/* 1. Overview & 2. Problem Statement */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 border-t border-white/10 pt-12">
-          <div className="lg:col-span-6 space-y-4">
-            <h2 className="font-display text-2xl font-bold tracking-tight">
+        <ScrollBeamDivider />
+
+        <Reveal>
+          <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 border-t border-outline-variant pt-12">
+          <div className="lg:col-span-6 space-y-3">
+            <h2 className="font-headline text-2xl font-bold text-on-surface">
               1. Overview
             </h2>
-            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+            <p className="font-body text-sm sm:text-base text-on-surface-variant leading-relaxed">
               {caseStudy.overview}
             </p>
           </div>
-          <div className="lg:col-span-6 space-y-4">
-            <h2 className="font-display text-2xl font-bold tracking-tight">
+          <div className="lg:col-span-6 space-y-3">
+            <h2 className="font-headline text-2xl font-bold text-on-surface">
               2. Problem Statement
             </h2>
-            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+            <p className="font-body text-sm sm:text-base text-on-surface-variant leading-relaxed">
               {caseStudy.problemStatement}
             </p>
           </div>
-        </section>
+          </section>
+        </Reveal>
 
-        {/* 3. Objectives & 4. Solution */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 border-t border-white/10 pt-12">
+        <Reveal>
+          <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 border-t border-outline-variant pt-12">
           <div className="lg:col-span-5 space-y-4">
-            <h2 className="font-display text-2xl font-bold tracking-tight flex items-center gap-2">
-              <Target size={20} className="text-emerald-400" />
+            <h2 className="font-headline text-2xl font-bold text-on-surface flex items-center gap-2">
+              <Target size={20} className="text-primary" />
               3. Objectives
             </h2>
             <ul className="space-y-3">
               {caseStudy.objectives.map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-2.5 text-sm text-muted-foreground leading-relaxed"
+                  className="flex items-start gap-2.5 font-body text-sm text-on-surface-variant leading-relaxed"
                 >
                   <CheckCircle2
                     size={15}
-                    className="text-emerald-400 shrink-0 mt-1"
+                    className="text-tertiary shrink-0 mt-1"
                   />
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
           </div>
-          <div className="lg:col-span-7 space-y-4 rounded-2xl border border-white/12 bg-surface p-6 sm:p-8">
-            <h2 className="font-display text-2xl font-bold tracking-tight">
+          <div className="lg:col-span-7 space-y-4 rounded-lg border border-outline-variant bg-surface-container p-6 sm:p-8">
+            <h2 className="font-headline text-2xl font-bold text-on-surface">
               4. Solution
             </h2>
-            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+            <p className="font-body text-sm sm:text-base text-on-surface-variant leading-relaxed">
               {caseStudy.solution}
             </p>
           </div>
-        </section>
+          </section>
+        </Reveal>
 
-        {/* 5. Architecture & 6. Technology Stack */}
-        <section className="space-y-8 border-t border-white/10 pt-12">
-          <div className="space-y-3 max-w-3xl">
-            <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight flex items-center gap-2.5">
-              <Layers size={22} className="text-emerald-400" />
+        <section className="space-y-8 border-t border-outline-variant pt-12">
+          <Reveal className="space-y-3 max-w-3xl">
+            <h2 className="font-headline text-2xl sm:text-3xl font-bold text-on-surface flex items-center gap-2.5">
+              <Layers size={22} className="text-primary" />
               5. System Architecture
             </h2>
-            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+            <p className="font-body text-sm sm:text-base text-on-surface-variant leading-relaxed">
               {caseStudy.architectureSummary}
             </p>
-          </div>
+          </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {caseStudy.architectureLayers.map((layer, index) => (
-              <div
-                key={layer.layer}
-                className="rounded-xl border border-white/12 bg-surface p-5 space-y-3"
-              >
-                <div className="font-mono text-[11px] text-emerald-400">
-                  LAYER 0{index + 1}
+              <StaggerItem key={layer.layer} className="h-full">
+                <div className="h-full rounded-lg border border-outline-variant hover:border-primary/60 bg-surface-container p-5 space-y-3 transition-colors">
+                  <div className="font-label text-[11px] text-tertiary uppercase">
+                    LAYER 0{index + 1}
+                  </div>
+                  <h3 className="font-headline text-lg font-semibold text-on-surface">
+                    {layer.layer}
+                  </h3>
+                  <p className="font-body text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+                    {layer.responsibility}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {layer.components.map((comp) => (
+                      <span
+                        key={comp}
+                        className="font-label text-[11px] px-2.5 py-1 rounded bg-surface-container-low border border-outline-variant text-on-surface"
+                      >
+                        {comp}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-                <h3 className="font-display text-lg font-semibold">
-                  {layer.layer}
-                </h3>
-                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                  {layer.responsibility}
-                </p>
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {layer.components.map((comp) => (
-                    <span
-                      key={comp}
-                      className="font-mono text-[11px] px-2.5 py-1 rounded bg-[#0b0c10] border border-white/10 text-foreground/85"
-                    >
-                      {comp}
-                    </span>
-                  ))}
-                </div>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
 
           <div className="space-y-3 pt-2">
-            <h3 className="font-display text-xl font-bold tracking-tight flex items-center gap-2">
-              <Cpu size={18} className="text-brass" />
+            <h3 className="font-headline text-xl font-bold text-on-surface flex items-center gap-2">
+              <Cpu size={18} className="text-tertiary" />
               6. Verified Technology Stack
             </h3>
             <div className="flex flex-wrap gap-2">
               {project.technologies.map((tech) => (
                 <span
                   key={tech}
-                  className="font-mono text-xs px-3 py-1.5 rounded-lg border border-white/12 bg-surface text-foreground"
+                  className="font-label text-xs px-3 py-1.5 rounded border border-outline-variant bg-surface-container text-on-surface"
                 >
                   {tech}
                 </span>
@@ -276,58 +289,59 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
           </div>
         </section>
 
-        {/* 7. Core Features & 8. My Role and Contributions */}
-        <section className="grid grid-cols-1 lg:grid-cols-2 gap-8 border-t border-white/10 pt-12">
-          <div className="rounded-2xl border border-white/12 bg-surface p-6 sm:p-8 space-y-4">
-            <h2 className="font-display text-2xl font-bold tracking-tight">
-              7. Core Implemented Features
-            </h2>
-            <ul className="space-y-3">
-              {caseStudy.coreFeatures.map((feat) => (
-                <li
-                  key={feat}
-                  className="flex items-start gap-2.5 text-sm text-muted-foreground leading-relaxed"
-                >
-                  <CheckCircle2
-                    size={15}
-                    className="text-emerald-400 shrink-0 mt-1"
-                  />
-                  <span>{feat}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <Reveal>
+          <section className="grid grid-cols-1 lg:grid-cols-2 gap-8 border-t border-outline-variant pt-12">
+            <div className="rounded-lg border border-outline-variant bg-surface-container p-6 sm:p-8 space-y-4">
+              <h2 className="font-headline text-2xl font-bold text-on-surface">
+                7. Core Implemented Features
+              </h2>
+              <ul className="space-y-3">
+                {caseStudy.coreFeatures.map((feat) => (
+                  <li
+                    key={feat}
+                    className="flex items-start gap-2.5 font-body text-sm text-on-surface-variant leading-relaxed"
+                  >
+                    <CheckCircle2
+                      size={15}
+                      className="text-primary shrink-0 mt-1"
+                    />
+                    <span>{feat}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-          <div className="rounded-2xl border border-white/12 bg-surface p-6 sm:p-8 space-y-4">
-            <h2 className="font-display text-2xl font-bold tracking-tight">
-              8. My Role &amp; Contributions
-            </h2>
-            <ul className="space-y-3">
-              {caseStudy.roleAndContributions.map((role) => (
-                <li
-                  key={role}
-                  className="flex items-start gap-2.5 text-sm text-muted-foreground leading-relaxed"
-                >
-                  <span className="h-1.5 w-1.5 rounded-full bg-brass shrink-0 mt-2" />
-                  <span>{role}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+            <div className="rounded-lg border border-outline-variant bg-surface-container p-6 sm:p-8 space-y-4">
+              <h2 className="font-headline text-2xl font-bold text-on-surface">
+                8. Role &amp; Contributions
+              </h2>
+              <ul className="space-y-3">
+                {caseStudy.roleAndContributions.map((role) => (
+                  <li
+                    key={role}
+                    className="flex items-start gap-2.5 font-body text-sm text-on-surface-variant leading-relaxed"
+                  >
+                    <span className="h-1.5 w-1.5 rounded-full bg-tertiary shrink-0 mt-2" />
+                    <span>{role}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        </Reveal>
 
-        {/* 9. Engineering Challenges & 10. Testing and Validation */}
-        <section className="grid grid-cols-1 lg:grid-cols-2 gap-8 border-t border-white/10 pt-12">
+        <Reveal>
+          <section className="grid grid-cols-1 lg:grid-cols-2 gap-8 border-t border-outline-variant pt-12">
           <div className="space-y-4">
-            <h2 className="font-display text-2xl font-bold tracking-tight flex items-center gap-2">
-              <Wrench size={19} className="text-brass" />
+            <h2 className="font-headline text-2xl font-bold text-on-surface flex items-center gap-2">
+              <Wrench size={19} className="text-tertiary" />
               9. Engineering Challenges
             </h2>
             <ul className="space-y-3">
               {caseStudy.engineeringChallenges.map((item) => (
                 <li
                   key={item}
-                  className="border-l-2 border-white/15 pl-4 text-sm text-muted-foreground leading-relaxed"
+                  className="border-l-2 border-outline pl-4 font-body text-sm text-on-surface-variant leading-relaxed"
                 >
                   {item}
                 </li>
@@ -336,50 +350,52 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
           </div>
 
           <div className="space-y-4">
-            <h2 className="font-display text-2xl font-bold tracking-tight flex items-center gap-2">
-              <FlaskConical size={19} className="text-emerald-400" />
+            <h2 className="font-headline text-2xl font-bold text-on-surface flex items-center gap-2">
+              <FlaskConical size={19} className="text-primary" />
               10. Testing &amp; Validation
             </h2>
             <ul className="space-y-3">
               {caseStudy.testingAndValidation.map((item) => (
                 <li
                   key={item}
-                  className="border-l-2 border-emerald-500/40 pl-4 text-sm text-muted-foreground leading-relaxed"
+                  className="border-l-2 border-primary pl-4 font-body text-sm text-on-surface-variant leading-relaxed"
                 >
                   {item}
                 </li>
               ))}
             </ul>
           </div>
-        </section>
+          </section>
+        </Reveal>
 
-        {/* 11. Results & Limitations */}
-        <section className="rounded-2xl border border-amber-500/25 bg-amber-500/[0.04] p-6 sm:p-8 space-y-4">
-          <h2 className="font-display text-2xl font-bold tracking-tight flex items-center gap-2.5">
-            <ShieldAlert size={20} className="text-brass" />
+        <Reveal>
+          <section className="rounded-lg border border-primary/40 bg-primary-container/25 p-6 sm:p-8 space-y-4">
+          <h2 className="font-headline text-2xl font-bold text-on-surface flex items-center gap-2.5">
+            <ShieldAlert size={20} className="text-tertiary" />
             11. Results &amp; Honest Limitations
           </h2>
           <ul className="space-y-2.5">
             {caseStudy.resultsAndLimitations.map((item) => (
               <li
                 key={item}
-                className="flex items-start gap-2.5 text-sm text-foreground/85 leading-relaxed"
+                className="flex items-start gap-2.5 font-body text-sm text-on-surface/90 leading-relaxed"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-brass shrink-0 mt-2" />
+                <span className="h-1.5 w-1.5 rounded-full bg-tertiary shrink-0 mt-2" />
                 <span>{item}</span>
               </li>
             ))}
           </ul>
-        </section>
+          </section>
+        </Reveal>
 
-        {/* Bottom Repo / Live Footer Bar + Case Study Pagination */}
-        <footer className="border-t border-white/10 pt-10 space-y-10">
-          <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/12 bg-surface p-6">
+        <Reveal>
+          <footer className="border-t border-outline-variant pt-10 space-y-8">
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-outline-variant bg-surface-container p-6">
             <div>
-              <div className="font-mono text-xs text-muted-foreground mb-1">
-                Verify Source &amp; Deployment
+              <div className="font-label text-[10px] uppercase tracking-[0.1em] text-on-surface-variant mb-1">
+                VERIFY SOURCE &amp; DEPLOYMENT
               </div>
-              <div className="font-display text-lg font-semibold">
+              <div className="font-headline text-lg font-semibold text-on-surface">
                 {project.title}
               </div>
             </div>
@@ -389,14 +405,14 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
                   href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 border border-white/15 bg-surface-elevated px-4 py-2 rounded-full text-xs font-medium hover:border-white/30 transition-colors"
+                  className="inline-flex items-center gap-2 border border-outline bg-surface-container-low px-4 py-2 rounded font-label text-xs uppercase text-on-surface hover:border-primary transition-colors"
                 >
-                  <Code2 size={14} className="text-emerald-400" />
+                  <Code2 size={14} className="text-primary" />
                   GitHub Repository
                   <ArrowUpRight size={13} />
                 </a>
               ) : (
-                <span className="font-mono text-xs px-4 py-2 rounded-full border border-white/12 bg-surface-elevated text-muted-foreground">
+                <span className="font-label text-xs px-4 py-2 rounded border border-outline-variant bg-surface-container-low text-on-surface-variant uppercase">
                   Private Client Repository
                 </span>
               )}
@@ -405,7 +421,7 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-emerald-500 text-[#06130e] px-4 py-2 rounded-full text-xs font-semibold hover:bg-emerald-400 transition-colors"
+                  className="inline-flex items-center gap-2 bg-primary text-on-primary px-4 py-2 rounded font-label text-xs font-semibold uppercase hover:bg-secondary transition-colors"
                 >
                   Live Deployment
                   <ArrowUpRight size={13} />
@@ -418,12 +434,12 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
             {prevProject ? (
               <Link
                 href={`/projects/${prevProject.slug}`}
-                className="rounded-xl border border-white/10 bg-surface p-5 hover:border-white/25 transition-colors flex flex-col gap-1"
+                className="rounded-lg border border-outline-variant bg-surface-container p-5 hover:border-primary transition-colors flex flex-col gap-1"
               >
-                <span className="font-mono text-[11px] text-muted-foreground inline-flex items-center gap-1">
+                <span className="font-label text-[10px] uppercase tracking-[0.1em] text-on-surface-variant inline-flex items-center gap-1">
                   <ArrowLeft size={12} /> Previous Case Study
                 </span>
-                <span className="font-display text-base font-semibold">
+                <span className="font-headline text-base font-semibold text-on-surface">
                   {prevProject.title}
                 </span>
               </Link>
@@ -433,18 +449,19 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
             {nextProject && (
               <Link
                 href={`/projects/${nextProject.slug}`}
-                className="rounded-xl border border-white/10 bg-surface p-5 hover:border-white/25 transition-colors flex flex-col items-end text-right gap-1"
+                className="rounded-lg border border-outline-variant bg-surface-container p-5 hover:border-primary transition-colors flex flex-col items-end text-right gap-1"
               >
-                <span className="font-mono text-[11px] text-muted-foreground inline-flex items-center gap-1">
+                <span className="font-label text-[10px] uppercase tracking-[0.1em] text-on-surface-variant inline-flex items-center gap-1">
                   Next Case Study <ArrowRight size={12} />
                 </span>
-                <span className="font-display text-base font-semibold">
+                <span className="font-headline text-base font-semibold text-on-surface">
                   {nextProject.title}
                 </span>
               </Link>
             )}
           </div>
-        </footer>
+          </footer>
+        </Reveal>
       </div>
     </article>
   );

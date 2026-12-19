@@ -9,12 +9,9 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   return (
-    <div className="pt-28 pb-24 lg:pt-36 lg:pb-32">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        <ProjectsExplorer
-          title="All Engineered Projects & Systems"
-          subtitle="Filter by AI & Machine Learning, Full-Stack Development, Web Applications, Research & Innovation, or Client & Organizational Projects."
-        />
+    <div className="py-16 lg:py-24 bg-surface">
+      <div className="max-w-7xl mx-auto px-6">
+        <ProjectsExplorer />
       </div>
     </div>
   );

@@ -1,25 +1,25 @@
 import { Hero } from "@/components/sections/Hero";
-import { ValueStrip } from "@/components/sections/ValueStrip";
+import { Highlights } from "@/components/sections/Highlights";
 import { About } from "@/components/sections/About";
+import { Services } from "@/components/sections/Services";
 import { FeaturedWork } from "@/components/sections/FeaturedWork";
-import { ProjectArchiveSection } from "@/components/sections/ProjectArchiveSection";
 import { Skills } from "@/components/sections/Skills";
-import { Experience } from "@/components/sections/Experience";
-import { ResearchSection } from "@/components/sections/ResearchSection";
-import { Contact } from "@/components/sections/Contact";
+import { Process } from "@/components/sections/Process";
+import { WhyWorkWithMe } from "@/components/sections/WhyWorkWithMe";
+import { HomeContactSection } from "@/components/sections/HomeContactSection";
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <ValueStrip />
+      <Highlights />
       <About />
+      <Services />
       <FeaturedWork />
-      <ProjectArchiveSection />
       <Skills />
-      <Experience />
-      <ResearchSection />
-      <Contact />
+      <Process />
+      <WhyWorkWithMe />
+      <HomeContactSection />
     </>
   );
 }

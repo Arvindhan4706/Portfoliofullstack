@@ -2,8 +2,14 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, ArrowUpRight, FlaskConical, AlertTriangle } from "lucide-react";
 import { researchWorks } from "@/data/research";
+import {
+  Reveal,
+  ScrollBeamDivider,
+  STUDIO_EASE,
+} from "@/components/motion/MotionPrimitives";
 
 interface ResearchSectionProps {
   standalone?: boolean;
@@ -19,184 +25,210 @@ export const ResearchSection = ({ standalone = false }: ResearchSectionProps) =>
       id="research"
       className={
         standalone
-          ? "pt-28 pb-24 lg:pt-36 lg:pb-32"
-          : "py-24 lg:py-32 border-b border-white/10"
+          ? "py-20 lg:py-24 bg-surface"
+          : "py-24 border-b border-outline-variant bg-surface"
       }
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+      <div className="max-w-7xl mx-auto px-6">
+        <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div className="max-w-3xl">
-            <div className="font-mono text-xs uppercase tracking-widest text-emerald-400 mb-3">
+            <span className="font-label text-[11px] uppercase tracking-[0.08em] text-tertiary block mb-2">
               {standalone
-                ? "Research & Innovation Deep-Dive"
-                : "06 / Research & Innovation"}
-            </div>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-4">
-              Methodology, Empirical Evaluation &amp; Honest Bounds
-            </h2>
-            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                ? "RESEARCH & INNOVATION // DEEP-DIVE"
+                : "RESEARCH & INNOVATION"}
+            </span>
+            <h1 className="font-display text-4xl sm:text-5xl md:text-[64px] md:leading-[64px] tracking-[0.02em] text-on-surface uppercase mb-4">
+              METHODOLOGY &amp; EMPIRICAL BOUNDS
+            </h1>
+            <p className="font-body text-base text-on-surface-variant leading-relaxed">
               Structured technical investigations across static/graph code
               intelligence, audio anti-spoofing, explainable phishing detection,
-              and simulated bio-telemetry. All technical reports are internal
-              project deliverables unless explicitly noted otherwise.
+              and simulated bio-telemetry. All reports reflect internal project
+              deliverables unless explicitly noted.
             </p>
           </div>
           {!standalone && (
             <Link
               href="/research"
-              className="inline-flex items-center gap-2 text-sm font-medium text-emerald-400 hover:text-emerald-300 transition-colors shrink-0"
+              className="group inline-flex items-center gap-2 font-label text-xs uppercase text-on-primary-container hover:text-primary transition-colors shrink-0"
             >
               Open Full Research View
-              <ArrowRight size={15} />
+              <ArrowRight
+                size={15}
+                className="transition-transform duration-200 group-hover:translate-x-1"
+              />
             </Link>
           )}
-        </div>
+        </Reveal>
 
-        {/* Selector + Detail Workbench */}
+        <ScrollBeamDivider className="mb-8" />
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Selector List */}
-          <div className="lg:col-span-4 space-y-2.5">
+          <Reveal
+            direction="right"
+            className="lg:col-span-4 space-y-2.5 lg:sticky lg:top-24"
+          >
             {researchWorks.map((item, idx) => {
               const selected = item.id === active.id;
               return (
-                <button
+                <motion.button
                   key={item.id}
                   type="button"
+                  whileHover={{ x: 3 }}
+                  whileTap={{ scale: 0.99 }}
                   onClick={() => setSelectedId(item.id)}
-                  className={`w-full text-left rounded-xl p-4 border transition-all ${
+                  className={`relative w-full text-left rounded-lg p-4 border transition-colors overflow-hidden ${
                     selected
-                      ? "bg-surface-elevated border-emerald-500/50 text-foreground"
-                      : "bg-surface border-white/10 text-muted-foreground hover:border-white/25 hover:text-foreground"
+                      ? "bg-surface-container-high border-primary text-on-surface"
+                      : "bg-surface-container border-outline-variant text-on-surface-variant hover:border-outline hover:text-on-surface"
                   }`}
                 >
-                  <div className="font-mono text-[10px] uppercase tracking-wider text-emerald-400 mb-1">
+                  {selected && (
+                    <motion.span
+                      layoutId="research-selector-bar"
+                      transition={{ type: "spring", stiffness: 360, damping: 28 }}
+                      className="absolute inset-y-0 left-0 w-1 bg-primary"
+                    />
+                  )}
+                  <div className="font-label text-[10px] uppercase tracking-[0.08em] text-tertiary mb-1">
                     0{idx + 1} {"//"} {item.domain}
                   </div>
-                  <div className="font-display text-sm sm:text-base font-semibold leading-snug">
+                  <div className="font-headline text-sm sm:text-base font-semibold leading-snug">
                     {item.title}
                   </div>
-                </button>
+                </motion.button>
               );
             })}
-          </div>
+          </Reveal>
 
           {/* Right Research Specification Sheet */}
-          <div className="lg:col-span-8 rounded-2xl border border-white/12 bg-surface p-6 sm:p-8 space-y-6">
-            <div className="border-b border-white/10 pb-5 space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-emerald-400">
-                  <FlaskConical size={14} />
-                  {active.domain}
-                </span>
-                <div className="flex items-center gap-3 text-xs">
-                  <Link
-                    href={`/projects/${active.projectSlug}`}
-                    className="inline-flex items-center gap-1 font-medium text-foreground hover:text-emerald-400 transition-colors"
-                  >
-                    Case Study
-                    <ArrowRight size={13} />
-                  </Link>
-                  <a
-                    href={active.repoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-medium text-muted-foreground hover:text-foreground transition-colors"
-                  >
-                    GitHub
-                    <ArrowUpRight size={13} />
-                  </a>
+          <div className="lg:col-span-8">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={active.id}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.28, ease: STUDIO_EASE }}
+                className="rounded-lg border border-outline-variant bg-surface-container p-6 sm:p-8 space-y-6"
+              >
+                <div className="border-b border-outline-variant pb-5 space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <span className="inline-flex items-center gap-1.5 font-label text-[11px] text-tertiary uppercase">
+                      <FlaskConical size={14} />
+                      {active.domain}
+                    </span>
+                    <div className="flex items-center gap-4 font-label text-xs uppercase">
+                      <Link
+                        href={`/projects/${active.projectSlug}`}
+                        className="inline-flex items-center gap-1 text-on-surface hover:text-tertiary transition-colors"
+                      >
+                        Case Study
+                        <ArrowRight size={13} />
+                      </Link>
+                      <a
+                        href={active.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-on-surface-variant hover:text-on-surface transition-colors"
+                      >
+                        GitHub
+                        <ArrowUpRight size={13} />
+                      </a>
+                    </div>
+                  </div>
+                  <h2 className="font-headline text-2xl sm:text-3xl font-bold text-on-surface">
+                    {active.title}
+                  </h2>
+                  <p className="font-label text-[11px] text-on-primary-container">
+                    Status: {active.publicationStatus}
+                  </p>
                 </div>
-              </div>
-              <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight">
-                {active.title}
-              </h3>
-              <p className="font-mono text-[11px] text-brass">
-                Status: {active.publicationStatus}
-              </p>
-            </div>
 
-            {/* Structured 8-Part Research Breakdown */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
-              <div className="space-y-1.5">
-                <h4 className="font-mono text-[11px] uppercase tracking-wider text-emerald-400">
-                  1. Research Problem
-                </h4>
-                <p className="text-muted-foreground leading-relaxed">
-                  {active.researchProblem}
-                </p>
-              </div>
-              <div className="space-y-1.5">
-                <h4 className="font-mono text-[11px] uppercase tracking-wider text-emerald-400">
-                  2. Existing Gap
-                </h4>
-                <p className="text-muted-foreground leading-relaxed">
-                  {active.existingGap}
-                </p>
-              </div>
-              <div className="space-y-1.5">
-                <h4 className="font-mono text-[11px] uppercase tracking-wider text-emerald-400">
-                  3. Proposed Methodology
-                </h4>
-                <p className="text-muted-foreground leading-relaxed">
-                  {active.proposedMethodology}
-                </p>
-              </div>
-              <div className="space-y-1.5">
-                <h4 className="font-mono text-[11px] uppercase tracking-wider text-emerald-400">
-                  4. System Architecture
-                </h4>
-                <p className="text-muted-foreground leading-relaxed font-mono text-xs bg-[#0b0c10] p-3 rounded-lg border border-white/10">
-                  {active.architecture}
-                </p>
-              </div>
-              <div className="space-y-1.5">
-                <h4 className="font-mono text-[11px] uppercase tracking-wider text-emerald-400">
-                  5. Experiments
-                </h4>
-                <p className="text-muted-foreground leading-relaxed">
-                  {active.experiments}
-                </p>
-              </div>
-              <div className="space-y-1.5">
-                <h4 className="font-mono text-[11px] uppercase tracking-wider text-emerald-400">
-                  6. Evaluation Results
-                </h4>
-                <p className="text-muted-foreground leading-relaxed">
-                  {active.evaluation}
-                </p>
-              </div>
-            </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+                  <div className="space-y-1.5">
+                    <h3 className="font-label text-[11px] uppercase tracking-[0.08em] text-tertiary">
+                      1. Research Problem
+                    </h3>
+                    <p className="font-body text-on-surface-variant leading-relaxed">
+                      {active.researchProblem}
+                    </p>
+                  </div>
+                  <div className="space-y-1.5">
+                    <h3 className="font-label text-[11px] uppercase tracking-[0.08em] text-tertiary">
+                      2. Existing Gap
+                    </h3>
+                    <p className="font-body text-on-surface-variant leading-relaxed">
+                      {active.existingGap}
+                    </p>
+                  </div>
+                  <div className="space-y-1.5">
+                    <h3 className="font-label text-[11px] uppercase tracking-[0.08em] text-tertiary">
+                      3. Proposed Methodology
+                    </h3>
+                    <p className="font-body text-on-surface-variant leading-relaxed">
+                      {active.proposedMethodology}
+                    </p>
+                  </div>
+                  <div className="space-y-1.5">
+                    <h3 className="font-label text-[11px] uppercase tracking-[0.08em] text-tertiary">
+                      4. System Architecture
+                    </h3>
+                    <p className="text-on-surface-variant leading-relaxed font-label text-xs bg-surface-container-low p-3 rounded border border-outline-variant">
+                      {active.architecture}
+                    </p>
+                  </div>
+                  <div className="space-y-1.5">
+                    <h3 className="font-label text-[11px] uppercase tracking-[0.08em] text-tertiary">
+                      5. Experiments
+                    </h3>
+                    <p className="font-body text-on-surface-variant leading-relaxed">
+                      {active.experiments}
+                    </p>
+                  </div>
+                  <div className="space-y-1.5">
+                    <h3 className="font-label text-[11px] uppercase tracking-[0.08em] text-tertiary">
+                      6. Evaluation Results
+                    </h3>
+                    <p className="font-body text-on-surface-variant leading-relaxed">
+                      {active.evaluation}
+                    </p>
+                  </div>
+                </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-white/10 text-xs sm:text-sm">
-              <div className="rounded-xl border border-amber-500/20 bg-amber-500/[0.04] p-4 space-y-2">
-                <h4 className="font-mono text-[11px] uppercase tracking-wider text-brass flex items-center gap-1.5">
-                  <AlertTriangle size={13} />
-                  7. Known Limitations
-                </h4>
-                <ul className="space-y-1.5 text-muted-foreground">
-                  {active.limitations.map((lim) => (
-                    <li key={lim} className="flex items-start gap-2">
-                      <span className="h-1 w-1 rounded-full bg-brass shrink-0 mt-2" />
-                      <span>{lim}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-outline-variant text-xs sm:text-sm">
+                  <div className="rounded border border-primary/40 bg-primary-container/25 p-4 space-y-2">
+                    <h3 className="font-label text-[11px] uppercase tracking-[0.08em] text-tertiary flex items-center gap-1.5">
+                      <AlertTriangle size={13} />
+                      7. Known Limitations
+                    </h3>
+                    <ul className="space-y-1.5 text-on-surface-variant">
+                      {active.limitations.map((lim) => (
+                        <li key={lim} className="flex items-start gap-2">
+                          <span className="h-1 w-1 rounded-full bg-tertiary shrink-0 mt-2" />
+                          <span>{lim}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
 
-              <div className="rounded-xl border border-white/10 bg-[#0b0c10] p-4 space-y-2">
-                <h4 className="font-mono text-[11px] uppercase tracking-wider text-emerald-400">
-                  8. Future Work
-                </h4>
-                <ul className="space-y-1.5 text-muted-foreground">
-                  {active.futureWork.map((fw) => (
-                    <li key={fw} className="flex items-start gap-2">
-                      <span className="h-1 w-1 rounded-full bg-emerald-400 shrink-0 mt-2" />
-                      <span>{fw}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
+                  <div className="rounded border border-outline-variant bg-surface-container-low p-4 space-y-2">
+                    <h3 className="font-label text-[11px] uppercase tracking-[0.08em] text-on-primary-container">
+                      8. Future Work
+                    </h3>
+                    <ul className="space-y-1.5 text-on-surface-variant">
+                      {active.futureWork.map((fw) => (
+                        <li key={fw} className="flex items-start gap-2">
+                          <span className="h-1 w-1 rounded-full bg-primary shrink-0 mt-2" />
+                          <span>{fw}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
       </div>
