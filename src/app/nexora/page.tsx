@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function NexoraPage() {
   return (
-    <div className="flex-1">
+    <div className="flex-1 pt-20 bg-black">
       <section className="py-20 lg:py-24 border-b border-outline-variant bg-gradient-to-br from-primary-container/25 via-surface to-surface">
         <ScrollParallax yOffset={[18, -18]}>
           <Reveal className="max-w-7xl mx-auto px-6 flex flex-col gap-4">

@@ -8,5 +8,9 @@ export const metadata: Metadata = {
 };
 
 export default function ResearchPage() {
-  return <ResearchSection standalone />;
+  return (
+    <div className="pt-20 bg-black">
+      <ResearchSection standalone />
+    </div>
+  );
 }

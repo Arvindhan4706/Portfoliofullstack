@@ -1,32 +1,16 @@
 import type { Metadata } from "next";
-import {
-  Bebas_Neue,
-  Space_Grotesk,
-  Plus_Jakarta_Sans,
-  JetBrains_Mono,
-} from "next/font/google";
+import { Inter_Tight, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { MotionProvider } from "@/components/motion/MotionPrimitives";
 import { siteConfig } from "@/data/site";
 
-const bebasNeue = Bebas_Neue({
-  weight: "400",
+const interTight = Inter_Tight({
   subsets: ["latin"],
-  variable: "--font-bebas-neue",
-  display: "swap",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-space-grotesk",
-  display: "swap",
-});
-
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-plus-jakarta",
+  weight: ["200", "300", "400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-inter-tight",
   display: "swap",
 });
 
@@ -38,10 +22,11 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: `${siteConfig.name} | AI & Data Science Engineer | Full-Stack Developer`,
+    default: `${siteConfig.name} | NEXORA DIGITAL — Creative Website Design & AI Studio`,
     template: `%s | ${siteConfig.name}`,
   },
-  description: siteConfig.heroDescription,
+  description:
+    "We don’t build ordinary websites. Interactive, thoughtful, and tailor-made web platforms and AI-powered digital experiences by Arvindhan SM — NEXORA DIGITAL.",
   metadataBase: new URL(siteConfig.siteUrl),
   alternates: {
     canonical: siteConfig.siteUrl,
@@ -49,9 +34,9 @@ export const metadata: Metadata = {
   keywords: [
     "Arvindhan SM",
     "NEXORA DIGITAL",
-    "AI Engineer",
+    "Website Design Studio",
     "Full-Stack Developer",
-    "Product Builder",
+    "AI Engineer",
     "Chennai Institute of Technology",
     "CodeMind",
     "VoiceGuard AI",
@@ -61,17 +46,19 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: siteConfig.name, url: siteConfig.github }],
   openGraph: {
-    title: `${siteConfig.name} | AI & Data Science Engineer | Full-Stack Developer`,
-    description: siteConfig.heroDescription,
+    title: `${siteConfig.name} | NEXORA DIGITAL — Creative Website Design & AI Studio`,
+    description:
+      "We create interactive, thoughtful and tailor-made digital experiences for businesses that want to be different.",
     url: siteConfig.siteUrl,
-    siteName: siteConfig.name,
+    siteName: `${siteConfig.name} — NEXORA DIGITAL`,
     type: "website",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} | AI & Data Science Engineer | Full-Stack Developer`,
-    description: siteConfig.heroDescription,
+    title: `${siteConfig.name} | NEXORA DIGITAL`,
+    description:
+      "We create interactive, thoughtful and tailor-made digital experiences for businesses that want to be different.",
   },
   robots: {
     index: true,
@@ -88,7 +75,7 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "Person",
     name: siteConfig.name,
-    jobTitle: "AI & ML Engineer, Full-Stack Developer, Product Builder",
+    jobTitle: "Founder, AI & ML Engineer, Full-Stack Developer",
     url: siteConfig.siteUrl,
     email: siteConfig.email,
     address: {
@@ -106,9 +93,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${bebasNeue.variable} ${spaceGrotesk.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
+      className={`dark ${interTight.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+      <body className="bg-transparent text-[#f4f4f2] font-sans antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -116,7 +103,7 @@ export default function RootLayout({
           }}
         />
         <MotionProvider>
-          <div className="min-h-screen flex flex-col bg-surface text-on-surface overflow-x-clip">
+          <div className="min-h-screen flex flex-col bg-transparent text-[#f4f4f2] overflow-x-clip">
             <Navbar />
             <main className="flex-1">{children}</main>
             <Footer />

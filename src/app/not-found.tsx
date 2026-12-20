@@ -3,30 +3,28 @@ import { Reveal } from "@/components/motion/MotionPrimitives";
 
 export default function NotFound() {
   return (
-    <div className="min-h-[75vh] flex items-center justify-center px-6 py-24 bg-gradient-to-b from-primary-container/20 via-surface to-surface">
+    <div className="min-h-[80vh] flex items-center justify-center px-6 pt-28 pb-24 bg-black">
       <Reveal className="max-w-2xl text-center flex flex-col items-center gap-6">
-        <span className="font-label text-[11px] tracking-[0.08em] text-on-primary-container bg-primary-container border border-primary px-4 py-1 rounded uppercase">
-          STATUS // ROUTE NOT FOUND
-        </span>
-        <h1 className="font-display text-5xl sm:text-7xl md:text-[96px] md:leading-[92px] text-on-surface uppercase">
-          404 — LOST IN THE SYSTEM.
+        <span className="pill-label">Status · Route Not Found</span>
+        <h1 className="text-[64px] sm:text-[96px] font-light leading-[0.95] tracking-[-0.05em] text-[#f4f4f2]">
+          404.
         </h1>
-        <p className="font-body text-base md:text-lg text-on-surface-variant max-w-md">
-          The requested endpoint or project route does not exist in this build.
-          Return to the main portfolio to continue exploring.
+        <p className="text-[17px] font-light leading-[1.6] text-[#f4f4f2]/65 max-w-md">
+          The page or project route you requested does not exist. Return home or
+          explore the work.
         </p>
-        <div className="flex flex-wrap items-center justify-center gap-4">
+        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
           <Link
             href="/"
-            className="px-6 py-3.5 rounded bg-primary text-on-primary font-label text-xs tracking-[0.06em] font-semibold uppercase transition-transform hover:scale-[1.02]"
+            className="px-7 py-3.5 rounded-[16px] bg-[#f4f4f2] text-black text-[14px] font-medium hover:bg-white transition-colors"
           >
             Return Home
           </Link>
           <Link
             href="/projects"
-            className="px-6 py-3.5 rounded bg-surface-container border border-outline text-on-surface hover:border-primary font-label text-xs tracking-[0.06em] font-semibold uppercase transition-colors"
+            className="px-7 py-3.5 rounded-[16px] border border-white/[0.16] bg-white/[0.04] text-[#f4f4f2] text-[14px] hover:bg-white/[0.09] transition-colors"
           >
-            View Projects
+            Explore Our Work
           </Link>
         </div>
       </Reveal>

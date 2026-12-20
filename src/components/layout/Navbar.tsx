@@ -4,32 +4,51 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { siteConfig } from "@/data/site";
-import { STUDIO_EASE } from "@/components/motion/MotionPrimitives";
+import { RollText, STUDIO_EASE } from "@/components/motion/MotionPrimitives";
 
 const navItems = [
   { name: "Home", href: "/" },
-  { name: "About", href: "/about" },
-  { name: "Services", href: "/services" },
-  { name: "Projects", href: "/projects" },
-  { name: "Tech Stack", href: "/tech-stack" },
+  { name: "Who We Are", href: "/about" },
+  { name: "What We Create", href: "/services" },
+  { name: "Our Approach", href: "/experience" },
+  { name: "The Work", href: "/projects" },
+  { name: "Research", href: "/research" },
 ];
 
 const drawerLinks = [
   { name: "Home", href: "/" },
-  { name: "About", href: "/about" },
-  { name: "Services", href: "/services" },
-  { name: "Projects", href: "/projects" },
-  { name: "Tech Stack", href: "/tech-stack" },
-  { name: "Experience", href: "/experience" },
+  { name: "Who We Are", href: "/about" },
+  { name: "What We Create", href: "/services" },
+  { name: "Our Approach", href: "/experience" },
+  { name: "The Work", href: "/projects" },
   { name: "Research", href: "/research" },
+  { name: "Tech Stack", href: "/tech-stack" },
   { name: "NEXORA DIGITAL", href: "/nexora" },
   { name: "Resume", href: "/resume" },
 ];
 
+export const BrandMark = ({ className = "w-6 h-6" }: { className?: string }) => (
+  <svg
+    viewBox="0 0 32 32"
+    fill="none"
+    aria-hidden="true"
+    className={className}
+  >
+    <polygon
+      points="16,2 29,9.5 29,22.5 16,30 3,22.5 3,9.5"
+      stroke="currentColor"
+      strokeWidth="1.75"
+    />
+    <polygon points="16,8 23,19.5 9,19.5" fill="currentColor" />
+    <line x1="16" y1="2" x2="16" y2="8" stroke="currentColor" strokeWidth="1.4" />
+    <line x1="29" y1="22.5" x2="23" y2="19.5" stroke="currentColor" strokeWidth="1.4" />
+    <line x1="3" y1="22.5" x2="9" y2="19.5" stroke="currentColor" strokeWidth="1.4" />
+  </svg>
+);
+
 export const Navbar = () => {
-  const [bannerVisible, setBannerVisible] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
 
@@ -54,174 +73,150 @@ export const Navbar = () => {
   };
 
   return (
-    <>
-      {/* 01. Netflix-Inspired Preloader Concept Banner (Dismissible) */}
-      <AnimatePresence initial={false}>
-        {bannerVisible && (
-          <motion.div
-            initial={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0, paddingTop: 0, paddingBottom: 0 }}
-            transition={{ duration: 0.28, ease: STUDIO_EASE }}
-            className="bg-surface-container-low border-b border-outline-variant px-6 py-1.5 flex items-center justify-between overflow-hidden no-print"
+    <header className="fixed top-0 inset-x-0 z-50 h-20 bg-transparent no-print">
+      <div className="max-w-[1440px] mx-auto h-full px-6 md:px-12 flex items-center justify-between gap-6">
+        {/* Left — Brand Mark & Stacked Wordmark (inverts automatically on light chapters!) */}
+        <Link
+          href="/"
+          onClick={() => setMobileMenuOpen(false)}
+          className="ts-header-brand group flex items-center gap-2.5 shrink-0"
+        >
+          <BrandMark className="w-7 h-7 transition-transform duration-500 ease-out group-hover:rotate-60" />
+          <div className="flex flex-col leading-none">
+            <span className="text-[13px] font-medium tracking-[0.22em] uppercase">
+              {siteConfig.name}
+            </span>
+            <span className="text-[9px] font-normal tracking-[0.26em] opacity-65 uppercase mt-1">
+              NEXORA DIGITAL
+            </span>
+          </div>
+        </Link>
+
+        {/* Center — Floating Capsule Navigation (inverts on light chapters!) */}
+        <nav
+          aria-label="Primary Navigation"
+          className="ts-nav-capsule hidden lg:flex items-center gap-1 rounded-full backdrop-blur-xl p-1.5"
+        >
+          {navItems.map((item) => {
+            const active = isActive(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={`relative px-4 py-1.5 rounded-full text-[13px] tracking-[-0.01em] transition-colors duration-200 whitespace-nowrap ${
+                  active ? "ts-nav-link-active font-medium" : "ts-nav-link"
+                }`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="ts-nav-active-pill"
+                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                    className="ts-nav-pill-bg absolute inset-0 rounded-full -z-0"
+                  />
+                )}
+                <span className="relative z-10">{item.name}</span>
+              </Link>
+            );
+          })}
+        </nav>
+
+        {/* Right — Adaptive Pill Contact CTA with text roll */}
+        <div className="flex items-center gap-3 shrink-0">
+          <Link
+            href="/contact"
+            className="ts-header-cta group hidden sm:inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-[13px] font-medium tracking-[-0.01em] hover:scale-[1.03] active:scale-[0.98]"
           >
-            <div className="flex items-center gap-2">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-primary" />
-              </span>
-              <span className="font-label text-[10px] leading-[14px] tracking-[0.1em] text-on-surface-variant uppercase">
-                SYSTEM READY {"//"} NEXORA DIGITAL STUDIO EDITION
-              </span>
+            <RollText>Contact</RollText>
+            <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
+          </Link>
+
+          <button
+            type="button"
+            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileMenuOpen}
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            className="ts-nav-burger lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border backdrop-blur-md"
+          >
+            {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
+          </button>
+        </div>
+      </div>
+
+      {/* Full-Screen Overlay Mobile Navigation */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile Navigation"
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.28, ease: STUDIO_EASE }}
+            className="lg:hidden fixed inset-0 z-50 bg-black/98 backdrop-blur-xl px-6 py-6 flex flex-col overflow-y-auto"
+          >
+            <div className="flex items-center justify-between mb-12">
+              <Link
+                href="/"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-2.5 text-[#f4f4f2]"
+              >
+                <BrandMark className="w-6 h-6" />
+                <span className="text-[12px] font-medium tracking-[0.22em] uppercase">
+                  {siteConfig.name}
+                </span>
+              </Link>
+              <button
+                type="button"
+                aria-label="Close menu"
+                onClick={() => setMobileMenuOpen(false)}
+                className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-white/15 text-[#f4f4f2]"
+              >
+                <X size={18} />
+              </button>
             </div>
-            <button
-              type="button"
-              onClick={() => setBannerVisible(false)}
-              className="font-label text-[10px] leading-[14px] tracking-[0.1em] text-on-surface-variant hover:text-on-surface uppercase transition-colors"
-            >
-              Dismiss
-            </button>
+
+            <nav className="flex flex-col gap-3 flex-1">
+              {drawerLinks.map((link, idx) => (
+                <motion.div
+                  key={link.href}
+                  initial={{ opacity: 0, x: -16 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{
+                    duration: 0.28,
+                    delay: 0.03 + idx * 0.03,
+                    ease: STUDIO_EASE,
+                  }}
+                >
+                  <Link
+                    href={link.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`block py-2 text-[32px] font-light tracking-[-0.04em] leading-tight transition-colors ${
+                      isActive(link.href)
+                        ? "text-[#f4f4f2]"
+                        : "text-[#f4f4f2]/50 hover:text-[#f4f4f2]"
+                    }`}
+                  >
+                    {link.name}
+                  </Link>
+                </motion.div>
+              ))}
+            </nav>
+
+            <div className="pt-8 border-t border-white/10 mt-8">
+              <Link
+                href="/contact"
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-[16px] bg-[#f4f4f2] text-black text-[15px] font-medium"
+              >
+                <span>Start a Project</span>
+                <ArrowUpRight size={16} />
+              </Link>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
-
-      {/* 02. Floating Navigation (Shared Shell) */}
-      <header className="sticky top-0 z-50 bg-surface-container-low/95 backdrop-blur-md border-b border-outline-variant no-print">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between gap-6">
-          <Link
-            href="/"
-            onClick={() => setMobileMenuOpen(false)}
-            className="group flex items-center gap-2 shrink-0"
-          >
-            <span className="w-2.5 h-6 bg-primary rounded-sm transition-transform duration-300 group-hover:scale-y-110" />
-            <span className="font-headline text-[18px] leading-[24px] font-semibold tracking-[-0.01em] text-on-surface uppercase">
-              {siteConfig.name}
-            </span>
-          </Link>
-
-          <nav
-            className="hidden md:flex items-center gap-8"
-            aria-label="Primary Navigation"
-          >
-            {navItems.map((item) => {
-              const active = isActive(item.href);
-              return (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  className={`relative py-1 font-label text-[11px] leading-[16px] tracking-[0.08em] font-medium uppercase transition-colors ${
-                    active
-                      ? "text-on-surface"
-                      : "text-on-surface-variant hover:text-on-surface"
-                  }`}
-                >
-                  {item.name}
-                  {active && (
-                    <motion.span
-                      layoutId="navbar-active-underline"
-                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      className="absolute inset-x-0 -bottom-0.5 h-[2px] bg-primary rounded-full"
-                    />
-                  )}
-                </Link>
-              );
-            })}
-          </nav>
-
-          <div className="flex items-center gap-4">
-            <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
-              <Link
-                href="/contact"
-                className="hidden sm:inline-flex items-center justify-center gap-1 px-6 py-2 rounded bg-gradient-to-r from-primary to-primary-container text-on-primary border border-primary font-label text-[13px] leading-[18px] tracking-[0.06em] font-semibold uppercase"
-              >
-                Contact
-              </Link>
-            </motion.div>
-            <button
-              type="button"
-              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-              aria-expanded={mobileMenuOpen}
-              onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container border border-outline text-on-surface hover:border-primary transition-colors"
-            >
-              {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile Navigation Drawer */}
-        <AnimatePresence>
-          {mobileMenuOpen && (
-            <>
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.2 }}
-                onClick={() => setMobileMenuOpen(false)}
-                aria-hidden="true"
-                className="md:hidden fixed inset-0 z-40 bg-black/70 backdrop-blur-xs"
-              />
-              <motion.div
-                role="dialog"
-                aria-modal="true"
-                aria-label="Mobile Navigation"
-                initial={{ x: "100%" }}
-                animate={{ x: 0 }}
-                exit={{ x: "100%" }}
-                transition={{ duration: 0.32, ease: STUDIO_EASE }}
-                className="md:hidden fixed inset-y-0 right-0 z-50 bg-surface-container border-l border-outline p-8 text-on-surface w-full max-w-xs min-h-screen flex flex-col overflow-y-auto shadow-2xl"
-              >
-                <div className="flex items-center justify-between mb-8">
-                  <span className="font-headline text-[18px] font-semibold text-on-surface uppercase">
-                    MENU
-                  </span>
-                  <button
-                    type="button"
-                    aria-label="Close menu"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="p-1 text-on-surface-variant hover:text-on-surface"
-                  >
-                    <X size={22} />
-                  </button>
-                </div>
-                <nav className="flex flex-col gap-4">
-                  {drawerLinks.map((link, idx) => (
-                    <motion.div
-                      key={link.href}
-                      initial={{ opacity: 0, x: 14 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{
-                        duration: 0.25,
-                        delay: 0.04 + idx * 0.03,
-                        ease: STUDIO_EASE,
-                      }}
-                    >
-                      <Link
-                        href={link.href}
-                        onClick={() => setMobileMenuOpen(false)}
-                        className={`block font-headline text-[24px] leading-[30px] font-bold transition-colors ${
-                          isActive(link.href)
-                            ? "text-primary"
-                            : "text-on-surface-variant hover:text-on-surface"
-                        }`}
-                      >
-                        {link.name}
-                      </Link>
-                    </motion.div>
-                  ))}
-                  <Link
-                    href="/contact"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="mt-4 px-6 py-4 rounded bg-primary text-on-primary font-label text-[13px] tracking-[0.06em] font-semibold uppercase text-center"
-                  >
-                    Contact
-                  </Link>
-                </nav>
-              </motion.div>
-            </>
-          )}
-        </AnimatePresence>
-      </header>
-    </>
+    </header>
   );
 };

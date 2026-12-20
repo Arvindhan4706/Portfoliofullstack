@@ -11,10 +11,10 @@ export const metadata: Metadata = {
 
 export default function TechStackPage() {
   return (
-    <>
+    <div className="pt-20 bg-black">
       <Skills />
       <TechStackMatrix />
       <WhyWorkWithMe />
-    </>
+    </div>
   );
 }

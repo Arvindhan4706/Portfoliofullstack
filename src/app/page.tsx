@@ -1,25 +1,21 @@
 import { Hero } from "@/components/sections/Hero";
-import { Highlights } from "@/components/sections/Highlights";
-import { About } from "@/components/sections/About";
+import { IdeaSection } from "@/components/sections/IdeaSection";
 import { Services } from "@/components/sections/Services";
-import { FeaturedWork } from "@/components/sections/FeaturedWork";
-import { Skills } from "@/components/sections/Skills";
-import { Process } from "@/components/sections/Process";
-import { WhyWorkWithMe } from "@/components/sections/WhyWorkWithMe";
-import { HomeContactSection } from "@/components/sections/HomeContactSection";
+import { BelieveSection } from "@/components/sections/BelieveSection";
+import { FounderTeaser } from "@/components/sections/FounderTeaser";
+import { AgencySection } from "@/components/sections/AgencySection";
+import { FaqSection } from "@/components/sections/FaqSection";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <>
+    <div className="flex-1 bg-black">
       <Hero />
-      <Highlights />
-      <About />
+      <IdeaSection />
       <Services />
-      <FeaturedWork />
-      <Skills />
-      <Process />
-      <WhyWorkWithMe />
-      <HomeContactSection />
-    </>
+      <BelieveSection />
+      <FounderTeaser />
+      <AgencySection />
+      <FaqSection />
+    </div>
   );
 }

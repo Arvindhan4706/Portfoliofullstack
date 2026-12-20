@@ -67,7 +67,7 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
   const { caseStudy } = project;
 
   return (
-    <article className="py-16 lg:py-24 bg-surface">
+    <article className="pt-32 pb-24 bg-black">
       <div className="max-w-6xl mx-auto px-6 space-y-16">
         <div>
           <Link

@@ -2,120 +2,82 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { siteConfig } from "@/data/site";
-import {
-  Reveal,
-  ScrollScaleFrame,
-  ScrollParallax,
-  ScrollBeamDivider,
-} from "@/components/motion/MotionPrimitives";
-import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import { Reveal, ScrollScaleFrame } from "@/components/motion/MotionPrimitives";
 
 export const About = () => {
-  const prefersReduced = usePrefersReducedMotion();
-
   return (
-    <section id="about" className="py-24 border-b border-outline-variant">
-      <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        <Reveal direction="right" className="lg:col-span-5 relative">
+    <section
+      id="about"
+      className="py-20 md:py-28 border-b border-white/[0.06] bg-black"
+    >
+      <div className="max-w-[1344px] mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <Reveal direction="right" className="lg:col-span-5 space-y-4">
           <ScrollScaleFrame>
-            <motion.div
-              animate={prefersReduced ? undefined : { y: [0, -5, 0] }}
-              transition={
-                prefersReduced
-                  ? undefined
-                  : { duration: 6.2, repeat: Infinity, ease: "easeInOut" }
-              }
-              className="group rounded-lg overflow-hidden border border-outline hover:border-primary/70 bg-gradient-to-b from-[#f5f3ee] via-[#eae6dd] to-[#dcd5c9] transition-colors duration-300 shadow-[0_24px_60px_-28px_rgba(0,0,0,0.9)]"
-            >
-              <div className="relative aspect-square overflow-hidden pt-4">
+            <div className="group rounded-[32px] overflow-hidden border border-white/[0.12] bg-gradient-to-b from-[#f5f3ee] via-[#eae6dd] to-[#dcd5c9]">
+              <div className="relative aspect-[4/5] overflow-hidden pt-4">
                 <Image
                   src="/profile/arvindhan-profile.png"
-                  alt={`${siteConfig.name} — AI & Full-Stack Engineer`}
+                  alt={`${siteConfig.name} — Founder of NEXORA DIGITAL`}
                   fill
                   sizes="(max-width: 1024px) 100vw, 480px"
-                  className="object-contain object-top scale-[1.08] transition-transform duration-700 ease-out group-hover:scale-[1.12]"
+                  className="object-contain object-bottom scale-[1.03] transition-transform duration-700 ease-out group-hover:scale-[1.07]"
                 />
               </div>
-            </motion.div>
+            </div>
           </ScrollScaleFrame>
-          <div className="mt-4 inline-flex items-center gap-2 px-4 py-1.5 rounded bg-surface-container border border-outline-variant">
-            <span className="relative flex w-2 h-2">
-              {!prefersReduced && (
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75" />
-              )}
-              <span className="relative inline-flex w-2 h-2 rounded-full bg-success" />
-            </span>
-            <span className="font-label text-[11px] leading-[16px] tracking-[0.08em] font-medium text-on-surface-variant uppercase">
-              EXPECTED GRADUATION: {siteConfig.education.graduation.toUpperCase()}
-            </span>
+          <div className="pill-label">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#22c55e]" />
+            <span>Expected Graduation: {siteConfig.education.graduation}</span>
           </div>
         </Reveal>
 
-        <ScrollParallax yOffset={[20, -20]} className="lg:col-span-7">
-          <Reveal direction="left" delay={0.08} className="flex flex-col gap-6">
-            <span className="font-label text-[11px] leading-[16px] tracking-[0.08em] font-medium text-on-primary-container uppercase">
-              EPISODE SYNOPSIS {"//"} PROFILE
-            </span>
-            <h2 className="font-display text-[36px] leading-[38px] md:text-[64px] md:leading-[64px] tracking-[0.02em] text-on-surface uppercase">
-              ABOUT THE ENGINEER.
-            </h2>
-            <p className="font-body text-[18px] leading-[28px] text-on-surface-variant max-w-prose">
-              {siteConfig.about.intro}
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <motion.div
-                whileHover={{ y: -3 }}
-                transition={{ type: "spring", stiffness: 360, damping: 24 }}
-                className="bg-surface-container border border-outline-variant hover:border-tertiary/60 rounded p-4 transition-colors"
-              >
-                <span className="font-label text-[10px] leading-[14px] tracking-[0.1em] font-medium text-tertiary uppercase block mb-1">
-                  TECHNICAL INTERESTS
-                </span>
-                <p className="font-body text-[13px] leading-[20px] text-on-surface">
-                  LLM systems, AST codebase intelligence, real-time web apps, and
-                  workflow automation.
-                </p>
-              </motion.div>
-              <motion.div
-                whileHover={{ y: -3 }}
-                transition={{ type: "spring", stiffness: 360, damping: 24 }}
-                className="bg-surface-container border border-outline-variant hover:border-primary/60 rounded p-4 transition-colors"
-              >
-                <span className="font-label text-[10px] leading-[14px] tracking-[0.1em] font-medium text-on-primary-container uppercase block mb-1">
-                  PHILOSOPHY
-                </span>
-                <p className="font-body text-[13px] leading-[20px] text-on-surface">
-                  {siteConfig.philosophy}
-                </p>
-              </motion.div>
+        <Reveal direction="left" delay={0.08} className="lg:col-span-7 flex flex-col gap-6">
+          <span className="pill-label self-start">Who We Are · Founder</span>
+          <h1 className="text-[44px] sm:text-[60px] md:text-[72px] font-light leading-[0.98] tracking-[-0.045em] text-[#f4f4f2]">
+            {siteConfig.name}
+          </h1>
+          <p className="text-[17px] md:text-[19px] font-light leading-[1.6] text-[#f4f4f2]/75 max-w-prose">
+            {siteConfig.about.intro}
+          </p>
+          <p className="text-[15px] md:text-[16px] font-light leading-[1.65] text-[#f4f4f2]/60 max-w-prose">
+            {siteConfig.about.engineeringApproach}
+          </p>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <div className="rounded-[20px] border border-white/[0.1] bg-[#0b0b0b] p-6 space-y-2">
+              <span className="text-[11px] tracking-[0.16em] uppercase text-[#f4f4f2]/45 block">
+                Technical Focus
+              </span>
+              <p className="text-[14px] font-light leading-[1.6] text-[#f4f4f2]/85">
+                Custom web platforms, LLM systems, AST codebase intelligence,
+                real-time applications, and workflow automation.
+              </p>
             </div>
-            <div>
-              <ScrollBeamDivider className="mb-6" />
-              <motion.div
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="inline-block"
-              >
-                <Link
-                  href="/about"
-                  className="group inline-flex items-center gap-2 px-6 py-4 rounded bg-surface-container text-on-surface border border-outline hover:border-primary transition-colors"
-                >
-                  <span className="font-label text-[13px] leading-[18px] tracking-[0.06em] font-semibold uppercase">
-                    Explore About
-                  </span>
-                  <ArrowRight
-                    size={18}
-                    aria-hidden="true"
-                    className="transition-transform duration-200 group-hover:translate-x-1"
-                  />
-                </Link>
-              </motion.div>
+            <div className="rounded-[20px] border border-white/[0.1] bg-[#0b0b0b] p-6 space-y-2">
+              <span className="text-[11px] tracking-[0.16em] uppercase text-[#f4f4f2]/45 block">
+                Philosophy
+              </span>
+              <p className="text-[14px] font-light leading-[1.6] text-[#f4f4f2]/85">
+                {siteConfig.philosophy}
+              </p>
             </div>
-          </Reveal>
-        </ScrollParallax>
+          </div>
+
+          <div className="pt-2">
+            <Link
+              href="/projects"
+              className="group inline-flex items-center gap-2 rounded-[16px] bg-[#f4f4f2] text-black px-7 py-4 text-[15px] font-medium hover:bg-white transition-transform duration-200 hover:scale-[1.02]"
+            >
+              <span>Explore The Work</span>
+              <ArrowRight
+                size={16}
+                className="transition-transform duration-200 group-hover:translate-x-1"
+              />
+            </Link>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

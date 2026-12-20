@@ -11,11 +11,7 @@ import {
 } from "@/data/projects";
 import { ProjectStatusBadge } from "@/components/ui/ProjectStatusBadge";
 import { ProjectSchematic } from "@/components/visuals/ProjectSchematic";
-import {
-  Reveal,
-  ScrollBeamDivider,
-  STUDIO_EASE,
-} from "@/components/motion/MotionPrimitives";
+import { Reveal, STUDIO_EASE } from "@/components/motion/MotionPrimitives";
 
 interface ProjectsExplorerProps {
   title?: string;
@@ -23,8 +19,8 @@ interface ProjectsExplorerProps {
 }
 
 export const ProjectsExplorer = ({
-  title = "PROJECTS PORTFOLIO",
-  subtitle = "Filter across AI systems, full-stack platforms, research prototypes, and client builds — every entry backed by verified repository code.",
+  title = "The Work.",
+  subtitle = "Interactive websites, AI systems, full-stack platforms, research prototypes, and real client builds — every entry backed by verified repository code.",
 }: ProjectsExplorerProps) => {
   const [selectedCategory, setSelectedCategory] = useState<
     "All Projects" | ProjectCategory
@@ -49,38 +45,38 @@ export const ProjectsExplorer = ({
   }, [selectedCategory, searchQuery]);
 
   return (
-    <div className="space-y-10">
-      {/* Stitch Projects Header */}
-      <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-outline-variant pb-8">
-        <div className="max-w-2xl space-y-2">
-          <span className="font-label text-[11px] tracking-[0.08em] text-tertiary uppercase">
-            PORTFOLIO INDEX {"//"} {projects.length} VERIFIED BUILDS
+    <div className="space-y-12">
+      {/* Header matching teseract.in */}
+      <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 border-b border-white/[0.08] pb-10">
+        <div className="max-w-2xl space-y-4">
+          <span className="pill-label">
+            Selected Work · {projects.length} Builds
           </span>
-          <h1 className="font-display text-5xl sm:text-6xl md:text-[72px] md:leading-[70px] tracking-[0.02em] text-on-surface uppercase">
+          <h1 className="text-[48px] sm:text-[64px] md:text-[80px] font-light leading-[0.95] tracking-[-0.048em] text-[#f4f4f2]">
             {title}
           </h1>
-          <p className="font-body text-base text-on-surface-variant">
+          <p className="text-[16px] md:text-[18px] font-light leading-[1.6] text-[#f4f4f2]/65">
             {subtitle}
           </p>
         </div>
 
-        <div className="relative w-full lg:w-72 shrink-0">
+        <div className="relative w-full lg:w-80 shrink-0">
           <Search
             size={15}
-            className="absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none"
+            className="absolute left-4 top-1/2 -translate-y-1/2 text-[#f4f4f2]/45 pointer-events-none"
           />
           <input
             type="search"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Filter by name or stack..."
+            placeholder="Search projects or stack..."
             aria-label="Filter projects by name or technology"
-            className="w-full rounded-full border border-outline bg-surface-container pl-10 pr-4 py-2.5 text-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none transition-colors"
+            className="w-full rounded-full border border-white/[0.14] bg-[#0e0e0e] pl-11 pr-5 py-3 text-[14px] text-[#f4f4f2] placeholder:text-[#f4f4f2]/40 focus:border-white/40 focus:outline-none transition-colors"
           />
         </div>
       </Reveal>
 
-      {/* Category Filter Pills */}
+      {/* Filter Pills */}
       <div
         role="tablist"
         aria-label="Project Categories"
@@ -100,25 +96,25 @@ export const ProjectsExplorer = ({
               role="tab"
               aria-selected={active}
               onClick={() => setSelectedCategory(category)}
-              className={`relative inline-flex items-center gap-2 px-4 py-2 rounded-full font-label text-[11px] tracking-[0.08em] uppercase border transition-colors ${
+              className={`relative inline-flex items-center gap-2 px-4 py-2 rounded-full text-[12px] tracking-[0.02em] border transition-colors ${
                 active
-                  ? "text-on-primary border-primary"
-                  : "bg-surface-container text-on-surface-variant border-outline-variant hover:border-primary hover:text-on-surface"
+                  ? "text-black border-[#f4f4f2] font-medium"
+                  : "bg-[#0e0e0e] text-[#f4f4f2]/70 border-white/[0.12] hover:border-white/30 hover:text-[#f4f4f2]"
               }`}
             >
               {active && (
                 <motion.span
-                  layoutId="explorer-filter-pill"
-                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                  className="absolute inset-0 rounded-full bg-primary -z-0"
+                  layoutId="ts-explorer-pill"
+                  transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                  className="absolute inset-0 rounded-full bg-[#f4f4f2] -z-0"
                 />
               )}
               <span className="relative z-10">{category}</span>
               <span
-                className={`relative z-10 font-label text-[10px] px-1.5 py-0.5 rounded-full ${
+                className={`relative z-10 text-[10px] tabular-nums px-1.5 py-0.5 rounded-full ${
                   active
-                    ? "bg-black/25 text-on-primary"
-                    : "bg-surface-container-high text-on-surface-variant"
+                    ? "bg-black/15 text-black"
+                    : "bg-white/[0.08] text-[#f4f4f2]/60"
                 }`}
               >
                 {count}
@@ -128,16 +124,10 @@ export const ProjectsExplorer = ({
         })}
       </div>
 
-      <ScrollBeamDivider />
-
-      {/* Results */}
+      {/* Results Grid */}
       {filteredProjects.length === 0 ? (
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="rounded-lg border border-outline-variant bg-surface-container p-10 text-center space-y-3"
-        >
-          <p className="font-headline text-lg font-semibold text-on-surface">
+        <div className="rounded-[24px] border border-white/[0.1] bg-[#0b0b0b] p-12 text-center space-y-4">
+          <p className="text-[20px] font-light text-[#f4f4f2]">
             No matching projects found.
           </p>
           <button
@@ -146,11 +136,11 @@ export const ProjectsExplorer = ({
               setSelectedCategory("All Projects");
               setSearchQuery("");
             }}
-            className="inline-flex items-center gap-1.5 rounded bg-primary text-on-primary px-5 py-2.5 font-label text-xs uppercase hover:bg-secondary transition-colors"
+            className="inline-flex items-center rounded-full bg-[#f4f4f2] text-black px-6 py-2.5 text-[13px] font-medium hover:bg-white transition-colors"
           >
             Reset Filters
           </button>
-        </motion.div>
+        </div>
       ) : (
         <motion.div
           layout
@@ -163,39 +153,38 @@ export const ProjectsExplorer = ({
                 layout
                 initial={{ opacity: 0.4, y: 14, scale: 0.99 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
+                exit={{ opacity: 0, scale: 0.96 }}
                 transition={{
-                  duration: 0.28,
+                  duration: 0.3,
                   delay: Math.min((idx % 3) * 0.03, 0.09),
                   ease: STUDIO_EASE,
                 }}
-                whileHover={{ y: -4 }}
                 className={`${
                   idx === 0 && selectedCategory === "All Projects" && !searchQuery
-                    ? "lg:col-span-2 border-primary/50"
-                    : "border-outline-variant hover:border-primary"
-                } group bg-surface-container border rounded-lg overflow-hidden flex flex-col justify-between transition-colors`}
+                    ? "lg:col-span-2"
+                    : ""
+                } group bg-[#0b0b0b] border border-white/[0.09] hover:border-white/25 rounded-[24px] overflow-hidden flex flex-col justify-between transition-colors`}
               >
                 <div>
                   <ProjectSchematic project={project} compact />
-                  <div className="p-6 flex flex-col gap-2.5">
+                  <div className="p-6 flex flex-col gap-3">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-label text-[11px] tracking-[0.08em] text-tertiary uppercase">
+                      <span className="text-[11px] tracking-[0.12em] uppercase text-[#f4f4f2]/50">
                         {project.primaryCategoryLabel}
                       </span>
                       <ProjectStatusBadge status={project.status} />
                     </div>
-                    <h2 className="font-headline text-2xl font-bold text-on-surface">
+                    <h2 className="text-[24px] font-light tracking-[-0.03em] text-[#f4f4f2]">
                       {project.title}
                     </h2>
-                    <p className="font-body text-[15px] leading-6 text-on-surface-variant line-clamp-3">
+                    <p className="text-[14px] font-light leading-[1.6] text-[#f4f4f2]/65 line-clamp-3">
                       {project.shortDescription}
                     </p>
                   </div>
                 </div>
 
-                <footer className="px-6 py-4 border-t border-outline-variant flex items-center justify-between gap-3">
-                  <span className="font-label text-[11px] text-on-surface-variant truncate">
+                <footer className="px-6 py-4 border-t border-white/[0.07] flex items-center justify-between gap-3">
+                  <span className="text-[11px] text-[#f4f4f2]/45 truncate">
                     {project.technologies.slice(0, 3).join(" · ")}
                   </span>
                   <div className="flex items-center gap-3 shrink-0">
@@ -204,19 +193,19 @@ export const ProjectsExplorer = ({
                         href={project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 font-label text-[11px] text-on-surface-variant hover:text-on-surface uppercase transition-colors"
+                        className="inline-flex items-center gap-1 text-[11px] tracking-[0.06em] uppercase text-[#f4f4f2]/55 hover:text-[#f4f4f2] transition-colors"
                       >
                         <Code2 size={13} />
                         Code
                       </a>
                     ) : (
-                      <span className="font-label text-[10px] text-on-surface-variant uppercase">
+                      <span className="text-[10px] tracking-[0.08em] uppercase text-[#f4f4f2]/40">
                         Private
                       </span>
                     )}
                     <Link
                       href={`/projects/${project.slug}`}
-                      className="group/link inline-flex items-center gap-1 font-label text-[12px] tracking-[0.06em] font-semibold text-on-surface uppercase hover:text-tertiary transition-colors"
+                      className="group/link inline-flex items-center gap-1 text-[12px] font-medium text-[#f4f4f2] hover:text-white transition-colors"
                     >
                       Case Study
                       <ArrowUpRight

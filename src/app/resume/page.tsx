@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function ResumePage() {
   return (
-    <div className="py-16 lg:py-24 bg-surface">
+    <div className="pt-32 pb-24 bg-black">
       <div className="max-w-4xl mx-auto px-6 space-y-8">
         <div className="flex flex-wrap items-center justify-between gap-4 no-print">
           <Link

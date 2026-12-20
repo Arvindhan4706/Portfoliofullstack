@@ -1,12 +1,18 @@
 import type { Metadata } from "next";
 import { Contact } from "@/components/sections/Contact";
+import { FaqSection } from "@/components/sections/FaqSection";
 import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: `Contact ${siteConfig.name} for AI engineering, full-stack product builds, and collaborations.`,
+  description: `Start a project with ${siteConfig.name} and NEXORA DIGITAL.`,
 };
 
 export default function ContactPage() {
-  return <Contact />;
+  return (
+    <div className="pt-20 bg-black">
+      <Contact />
+      <FaqSection />
+    </div>
+  );
 }

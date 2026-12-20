@@ -1,405 +1,234 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
-import {
-  motion,
-  AnimatePresence,
-  useScroll,
-  useTransform,
-} from "framer-motion";
-import { ArrowDown, ArrowUpRight, Terminal, Layers, Cpu, Globe } from "lucide-react";
-import { siteConfig } from "@/data/site";
+import { motion, AnimatePresence } from "framer-motion";
+import { Pause, Play } from "lucide-react";
 import { projects } from "@/data/projects";
+import { ProjectSchematic } from "@/components/visuals/ProjectSchematic";
+import { BrandMark } from "@/components/layout/Navbar";
+import { RollText, STUDIO_EASE } from "@/components/motion/MotionPrimitives";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
-import { STUDIO_EASE } from "@/components/motion/MotionPrimitives";
 
-const roles = [
-  "AI ENGINEER",
-  "FULL-STACK DEVELOPER",
-  "SOFTWARE ENGINEER",
-  "PRODUCT BUILDER",
+const rotatingTaglines = [
+  "Creativity meets functionality.",
+  "We make complex things feel simple.",
+  "Simple for people. Powerful for business.",
+  "Digital experiences, built around you.",
 ];
 
-const heroSystems = [
-  {
-    num: "01",
-    name: "CodeMind",
-    slug: "codemind",
-    tag: "AST & CODE INTELLIGENCE",
-    status: "Source Available",
-    pipeline: ["TS/JS Repo", "Tree-sitter Graph", "Grounded Ollama"],
-    stack: "Python · FastAPI · Tree-sitter",
-    accent: "text-primary",
-  },
-  {
-    num: "02",
-    name: "CyberShield AI",
-    slug: "cybershield-ai",
-    tag: "EXPLAINABLE THREAT ENGINE",
-    status: "Live",
-    pipeline: ["URL / EML / QR", "ML + SHAP Score", "SOC + Extension"],
-    stack: "FastAPI · Scikit-learn · Next.js",
-    accent: "text-tertiary",
-  },
-  {
-    num: "03",
-    name: "MECELFAB",
-    slug: "mecelfab",
-    tag: "ENTERPRISE CLIENT PLATFORM",
-    status: "Live",
-    pipeline: ["Public Showcase", "NextAuth RBAC", "Prisma + PDF Quotes"],
-    stack: "Next.js 16 · Prisma · Playwright",
-    accent: "text-primary",
-  },
-  {
-    num: "04",
-    name: "LedgerOS",
-    slug: "ledgeros",
-    tag: "CLIENT PORTAL & LEDGER",
-    status: "Live",
-    pipeline: ["Owner Workspace", "Decimal.js Math", "Isolated Client Portal"],
-    stack: "Next.js 15 · Drizzle · PostgreSQL",
-    accent: "text-tertiary",
-  },
+const marqueeWords = [
+  "Web Design",
+  "Development",
+  "E-commerce",
+  "Interactive",
+  "Branding",
+  "Apps",
+  "AI",
 ];
 
-const CYCLE_MS = 4200;
+// Split all 20 projects cleanly across 4 staggered vertical gallery columns
+const galleryColumns = [
+  projects.filter((_, i) => i % 4 === 0),
+  projects.filter((_, i) => i % 4 === 1),
+  projects.filter((_, i) => i % 4 === 2),
+  projects.filter((_, i) => i % 4 === 3),
+];
 
 export const Hero = () => {
-  const [roleIndex, setRoleIndex] = useState(0);
-  const [sysIndex, setSysIndex] = useState(0);
-  const [sysPaused, setSysPaused] = useState(false);
+  const [taglineIdx, setTaglineIdx] = useState(0);
+  const [motionPaused, setMotionPaused] = useState(false);
   const prefersReduced = usePrefersReducedMotion();
-  const heroRef = useRef<HTMLElement>(null);
-
-  const liveCount = projects.filter((p) => p.status === "Live").length;
-  const activeSys = heroSystems[sysIndex];
-
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
-  const watermarkY = useTransform(scrollYProgress, [0, 1], [0, 56]);
-  const watermarkX = useTransform(scrollYProgress, [0, 1], [0, -32]);
-  const copyY = useTransform(scrollYProgress, [0, 1], [0, 24]);
-  const cardY = useTransform(scrollYProgress, [0, 1], [0, 36]);
 
   useEffect(() => {
-    if (prefersReduced) return;
-    const timer = setInterval(() => {
-      setRoleIndex((prev) => (prev + 1) % roles.length);
-    }, 2600);
-    return () => clearInterval(timer);
-  }, [prefersReduced]);
+    if (prefersReduced || motionPaused) return;
+    const id = setInterval(() => {
+      setTaglineIdx((prev) => (prev + 1) % rotatingTaglines.length);
+    }, 3200);
+    return () => clearInterval(id);
+  }, [prefersReduced, motionPaused]);
 
-  useEffect(() => {
-    if (prefersReduced || sysPaused) return;
-    const timer = setInterval(() => {
-      setSysIndex((prev) => (prev + 1) % heroSystems.length);
-    }, CYCLE_MS);
-    return () => clearInterval(timer);
-  }, [prefersReduced, sysPaused]);
+  const paused = prefersReduced || motionPaused;
 
   return (
     <section
-      ref={heroRef}
-      className="relative bg-grid-subtle border-b border-outline-variant overflow-hidden"
+      id="hero"
+      data-chapter="dark"
+      data-tone="dark"
+      className="relative bg-black pt-28 md:pt-36 overflow-hidden"
     >
-      <div className="absolute inset-0 bg-gradient-to-br from-primary-container/25 via-surface to-surface pointer-events-none" />
-      <motion.div
-        style={prefersReduced ? undefined : { y: watermarkY, x: watermarkX }}
-        className="absolute -bottom-6 left-6 font-display text-[140px] lg:text-[220px] leading-none text-watermark select-none pointer-events-none uppercase will-change-transform"
-      >
-        ENGINEER
-      </motion.div>
+      {/* Subtle radial studio vignette */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[1150px] h-[680px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.068)_0%,rgba(255,255,255,0.015)_42%,transparent_72%)]"
+      />
 
-      <div className="relative max-w-7xl mx-auto px-6 py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        <motion.div
-          style={prefersReduced ? undefined : { y: copyY }}
-          className="lg:col-span-7 flex flex-col gap-6 will-change-transform"
-        >
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: STUDIO_EASE }}
-            className="flex flex-wrap items-center gap-3"
-          >
-            <div className="inline-flex items-center gap-2 px-4 py-1 rounded bg-primary-container border border-primary text-on-primary-container">
-              <Terminal size={14} aria-hidden="true" />
-              <span className="font-label text-[11px] leading-[16px] tracking-[0.08em] font-medium uppercase">
-                NEXORA DIGITAL {"//"} CHENNAI, INDIA
-              </span>
-            </div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-surface-container border border-outline-variant">
-              <span className="relative flex w-2 h-2">
-                {!prefersReduced && (
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75" />
-                )}
-                <span className="relative inline-flex w-2 h-2 rounded-full bg-success" />
-              </span>
-              <span className="font-label text-[10px] leading-[14px] tracking-[0.08em] text-on-surface-variant uppercase">
-                Available for Client Builds
-              </span>
-            </div>
-          </motion.div>
+      <div className="relative max-w-[1100px] mx-auto px-6 flex flex-col items-center text-center pb-16 md:pb-24">
+        {/* Top-center rotating glass pill */}
+        <div className="inline-flex items-center gap-2.5 mb-8">
+          <span className="w-8 h-8 rounded-full bg-[#141414] border border-white/[0.14] flex items-center justify-center text-[#f4f4f2] shrink-0">
+            <BrandMark className="w-4 h-4" />
+          </span>
+          <div className="relative rounded-full border border-white/[0.14] bg-white/[0.04] backdrop-blur-md px-4 py-1.5 min-w-[248px] h-8 flex items-center justify-center overflow-hidden">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={rotatingTaglines[taglineIdx]}
+                initial={{ y: 10, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                exit={{ y: -10, opacity: 0 }}
+                transition={{ duration: 0.32, ease: STUDIO_EASE }}
+                className="text-[13px] italic font-light text-[#f4f4f2]/85 tracking-[-0.01em] whitespace-nowrap"
+              >
+                {rotatingTaglines[taglineIdx]}
+              </motion.span>
+            </AnimatePresence>
+          </div>
+        </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.08, ease: STUDIO_EASE }}
-            className="flex flex-col gap-2"
-          >
-            <h1 className="font-display text-[52px] leading-[52px] md:text-[96px] md:leading-[92px] tracking-[0.02em] text-on-surface uppercase">
-              {siteConfig.name}
-            </h1>
-            <p className="font-headline text-[24px] leading-[30px] md:text-[36px] md:leading-[42px] tracking-[-0.015em] font-bold text-on-primary-container text-balance">
-              SHIPPING PRODUCTION WEB PLATFORMS &amp; APPLIED AI SYSTEMS.
-            </p>
-          </motion.div>
+        {/* Kicker */}
+        <span className="text-[11px] md:text-[12px] tracking-[0.22em] font-normal uppercase text-[#f4f4f2]/55 mb-5">
+          Website Design &amp; Development Studio
+        </span>
 
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.16, ease: STUDIO_EASE }}
-            className="flex items-center gap-2 min-h-[24px]"
+        {/* Main H1 — Inter Tight Light 300 */}
+        <h1 className="text-[46px] sm:text-[64px] md:text-[82px] lg:text-[92px] font-light leading-[0.96] tracking-[-0.05em] text-[#f4f4f2] max-w-[14ch] text-balance">
+          We don&apos;t build ordinary websites.
+        </h1>
+
+        <p className="mt-7 text-[17px] md:text-[20px] font-light leading-[1.45] tracking-[-0.015em] text-[#f4f4f2]/90 max-w-xl">
+          We create interactive, thoughtful and tailor-made digital experiences
+          for businesses that want to be different.
+        </p>
+
+        <p className="mt-3 text-[14px] md:text-[15px] font-light leading-[1.6] text-[#f4f4f2]/55 max-w-lg">
+          From the first idea to the final interaction, we design and build your
+          digital presence around your business, your audience and your vision.
+        </p>
+
+        {/* CTA Buttons with vertical text roll */}
+        <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+          <Link
+            href="/contact"
+            className="group inline-flex items-center gap-3 rounded-[16px] bg-[#f4f4f2] text-black px-6 py-3.5 text-[15px] font-medium tracking-[-0.01em] hover:bg-white transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98]"
           >
-            <span className="font-label text-[11px] tracking-[0.08em] font-medium text-tertiary uppercase">
-              ACTIVE ROLE {"//"}
+            <span className="w-6 h-6 rounded-full bg-black text-[#f4f4f2] flex items-center justify-center transition-transform duration-300 group-hover:rotate-45">
+              <BrandMark className="w-3.5 h-3.5" />
             </span>
-            <div className="relative overflow-hidden h-5 flex items-center">
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.span
-                  key={roles[roleIndex]}
-                  initial={{ y: 12, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  exit={{ y: -12, opacity: 0 }}
-                  transition={{ duration: 0.28, ease: STUDIO_EASE }}
-                  className="font-label text-[13px] tracking-[0.06em] font-semibold text-on-surface uppercase inline-block"
-                >
-                  {roles[roleIndex]}
-                </motion.span>
-              </AnimatePresence>
-            </div>
-          </motion.div>
-
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.22, ease: STUDIO_EASE }}
-            className="font-body text-[18px] leading-[28px] text-on-surface-variant max-w-prose"
+            <RollText>Start a Project</RollText>
+          </Link>
+          <Link
+            href="/projects"
+            className="group inline-flex items-center justify-center rounded-[16px] border border-white/[0.16] bg-white/[0.04] text-[#f4f4f2] px-6 py-3.5 text-[15px] font-normal tracking-[-0.01em] hover:bg-white/[0.09] hover:border-white/30 transition-all duration-200"
           >
-            {siteConfig.heroDescription}
-          </motion.p>
+            <RollText>Explore Our Work</RollText>
+          </Link>
+        </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.28, ease: STUDIO_EASE }}
-            className="flex flex-wrap items-center gap-4 pt-2"
-          >
-            <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
-              <Link
-                href="/contact"
-                className="group inline-flex items-center justify-center gap-2 px-6 py-4 rounded bg-gradient-to-r from-primary to-primary-container text-on-primary border border-primary"
-              >
-                <span className="font-label text-[13px] leading-[18px] tracking-[0.06em] font-semibold uppercase">
-                  Start a Project
-                </span>
-                <ArrowUpRight
-                  size={18}
-                  aria-hidden="true"
-                  className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
-              </Link>
-            </motion.div>
-            <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
-              <Link
-                href="#featured-work"
-                className="group inline-flex items-center justify-center gap-2 px-6 py-4 rounded bg-surface-container text-on-surface border border-outline transition-colors hover:border-primary hover:bg-surface-container-high"
-              >
-                <span className="font-label text-[13px] leading-[18px] tracking-[0.06em] font-semibold uppercase">
-                  View {projects.length} Builds ({liveCount} Live)
-                </span>
-                <ArrowDown
-                  size={16}
-                  aria-hidden="true"
-                  className="transition-transform duration-300 group-hover:translate-y-0.5"
-                />
-              </Link>
-            </motion.div>
-          </motion.div>
-        </motion.div>
+        {/* Badge below buttons */}
+        <div className="mt-6 inline-flex items-center gap-2 text-[11px] tracking-[0.2em] uppercase text-[#f4f4f2]/45">
+          <span className="relative flex w-1.5 h-1.5">
+            {!paused && (
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#ff3b3b] opacity-75" />
+            )}
+            <span className="relative inline-flex w-1.5 h-1.5 rounded-full bg-[#ff3b3b]" />
+          </span>
+          <span>Build beyond the ordinary</span>
+        </div>
+      </div>
 
-        {/* Right Column: Automated Live Architecture Blueprint Console */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          style={prefersReduced ? undefined : { y: cardY }}
-          transition={{ duration: 0.6, delay: 0.14, ease: STUDIO_EASE }}
-          className="lg:col-span-5 will-change-transform"
-          onMouseEnter={() => setSysPaused(true)}
-          onMouseLeave={() => setSysPaused(false)}
+      {/* Horizontal Marquee Strip */}
+      <div className="relative border-t border-b border-white/[0.08] py-4 overflow-hidden bg-black">
+        <div
+          className="flex w-max animate-marquee-left items-center"
+          style={{
+            animationPlayState: paused ? "paused" : "running",
+            animationDuration: "25s",
+          }}
         >
-          <div className="rounded-lg border border-outline bg-surface-container overflow-hidden shadow-[0_28px_80px_-28px_rgba(229,9,20,0.42)]">
-            {/* Console Header */}
-            <div className="flex items-center justify-between px-5 py-3.5 bg-surface-container-low border-b border-outline-variant">
-              <div className="flex items-center gap-2">
-                <span className="relative flex h-2 w-2">
-                  {!prefersReduced && !sysPaused && (
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
-                  )}
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
+          {[...marqueeWords, ...marqueeWords, ...marqueeWords, ...marqueeWords].map(
+            (word, idx) => (
+              <div key={`${word}-${idx}`} className="flex items-center">
+                <span className="text-[13px] md:text-[14px] font-light tracking-[0.06em] uppercase text-[#f4f4f2]/65 px-6 md:px-10 whitespace-nowrap">
+                  {word}
                 </span>
-                <span className="font-label text-[10px] tracking-[0.1em] text-on-surface uppercase">
-                  SYSTEM BLUEPRINT // {activeSys.num} OF 04
-                </span>
+                <BrandMark className="w-3.5 h-3.5 text-[#f4f4f2]/30 shrink-0" />
               </div>
-              <span className="font-label text-[10px] tracking-[0.08em] text-tertiary uppercase">
-                {sysPaused ? "PAUSED" : "AUTO-CYCLE"}
-              </span>
-            </div>
+            )
+          )}
+        </div>
+      </div>
 
-            {/* Active System Body */}
-            <div className="p-6 flex flex-col gap-5 min-h-[260px]">
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                  key={activeSys.slug}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.25, ease: STUDIO_EASE }}
-                  className="flex flex-col gap-5"
+      {/* Full-Bleed 4-Column Staggered Work Gallery Wall (All 20 Projects) */}
+      <div className="relative bg-black">
+        <button
+          type="button"
+          onClick={() => setMotionPaused((p) => !p)}
+          className="absolute top-4 right-4 md:right-6 z-20 inline-flex items-center gap-2 rounded-[10px] border border-white/[0.16] bg-[#0e0e0e]/80 backdrop-blur-md px-3.5 py-2 text-[10px] font-medium tracking-[0.12em] uppercase text-[#f4f4f2]/85 hover:text-[#f4f4f2] hover:border-white/35 transition-colors"
+        >
+          {paused ? <Play size={11} /> : <Pause size={11} />}
+          <span>{paused ? "Play Motion" : "Pause Motion"}</span>
+        </button>
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black/70 to-transparent z-10"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0b0b0b] to-transparent z-10"
+        />
+
+        <div className="h-[560px] md:h-[760px] lg:h-[860px] overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 md:gap-3 px-2 md:px-3">
+          {galleryColumns.map((col, colIdx) => {
+            const goingUp = colIdx % 2 === 0;
+            const durationSec =
+              colIdx === 0 ? 44 : colIdx === 1 ? 50 : colIdx === 2 ? 40 : 48;
+            return (
+              <div
+                key={`col-${colIdx}`}
+                className={`relative h-full overflow-hidden ${
+                  colIdx >= 2
+                    ? "hidden lg:block"
+                    : colIdx === 1
+                    ? "hidden sm:block"
+                    : ""
+                }`}
+              >
+                <div
+                  className={`flex flex-col gap-2 md:gap-3 ${
+                    goingUp ? "animate-marquee-up" : "animate-marquee-down"
+                  }`}
+                  style={{
+                    animationPlayState: paused ? "paused" : "running",
+                    animationDuration: `${durationSec}s`,
+                  }}
                 >
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <span
-                        className={`font-label text-[10px] tracking-[0.1em] uppercase ${activeSys.accent}`}
-                      >
-                        {activeSys.tag}
-                      </span>
-                      <h2 className="font-headline text-2xl font-bold text-on-surface mt-1">
-                        {activeSys.name}
-                      </h2>
-                    </div>
-                    <span className="font-label text-[10px] px-2.5 py-1 rounded border border-outline bg-surface-container-low text-on-surface-variant uppercase shrink-0">
-                      {activeSys.status}
-                    </span>
-                  </div>
-
-                  {/* 3-Node Architecture Pipeline */}
-                  <div className="grid grid-cols-3 gap-2.5">
-                    {activeSys.pipeline.map((node, i) => (
-                      <div
-                        key={node}
-                        className="rounded border border-outline-variant bg-surface-container-low p-3 flex flex-col gap-1.5"
-                      >
-                        <span className="font-label text-[9px] text-on-surface-variant uppercase flex items-center gap-1">
-                          {i === 0 ? (
-                            <Layers size={10} className="text-primary" />
-                          ) : i === 1 ? (
-                            <Cpu size={10} className="text-tertiary" />
-                          ) : (
-                            <Globe size={10} className="text-success" />
-                          )}
-                          0{i + 1}
+                  {[...col, ...col].map((project, itemIdx) => (
+                    <Link
+                      key={`${project.slug}-${itemIdx}`}
+                      href={`/projects/${project.slug}`}
+                      data-cursor="View Project"
+                      className="group relative block w-full bg-[#141414] overflow-hidden"
+                    >
+                      <ProjectSchematic
+                        project={project}
+                        heightClass="h-[230px] md:h-[260px]"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/88 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+                        <span className="text-[11px] font-medium tracking-[0.14em] uppercase text-[#f4f4f2]">
+                          {project.title}
                         </span>
-                        <span className="font-headline text-xs font-semibold text-on-surface leading-snug">
-                          {node}
+                        <span className="text-[10px] tracking-[0.1em] uppercase text-[#f4f4f2]/65 mt-0.5">
+                          {project.primaryCategoryLabel}
                         </span>
                       </div>
-                    ))}
-                  </div>
-
-                  <div className="flex items-center justify-between gap-3 pt-2 border-t border-outline-variant">
-                    <span className="font-label text-[11px] text-on-surface-variant truncate">
-                      {activeSys.stack}
-                    </span>
-                    <Link
-                      href={`/projects/${activeSys.slug}`}
-                      className="inline-flex items-center gap-1 font-label text-[11px] tracking-[0.06em] font-semibold text-on-surface uppercase hover:text-tertiary shrink-0 transition-colors"
-                    >
-                      Inspect
-                      <ArrowUpRight size={13} />
                     </Link>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
-            </div>
-
-            {/* Selector Tabs */}
-            <div className="grid grid-cols-4 border-t border-outline-variant bg-surface-container-low">
-              {heroSystems.map((sys, idx) => {
-                const isActive = idx === sysIndex;
-                return (
-                  <button
-                    key={sys.slug}
-                    type="button"
-                    onClick={() => setSysIndex(idx)}
-                    className={`relative py-3 px-2 font-label text-[10px] tracking-[0.08em] uppercase transition-colors border-r border-outline-variant last:border-r-0 ${
-                      isActive
-                        ? "text-on-surface bg-surface-container"
-                        : "text-on-surface-variant hover:text-on-surface"
-                    }`}
-                  >
-                    {isActive && (
-                      <motion.span
-                        layoutId="hero-console-tab"
-                        className="absolute inset-x-0 top-0 h-[2px] bg-primary"
-                      />
-                    )}
-                    {sys.num}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Compact Studio Stats Footer */}
-            <div className="grid grid-cols-3 divide-x divide-outline-variant border-t border-outline-variant bg-surface">
-              <div className="p-3.5 text-center">
-                <div className="font-display text-2xl text-on-surface leading-none">
-                  {projects.length}
-                </div>
-                <div className="font-label text-[9px] tracking-[0.08em] text-on-surface-variant uppercase mt-1">
-                  Builds
+                  ))}
                 </div>
               </div>
-              <div className="p-3.5 text-center">
-                <div className="font-display text-2xl text-tertiary leading-none">
-                  {liveCount}
-                </div>
-                <div className="font-label text-[9px] tracking-[0.08em] text-on-surface-variant uppercase mt-1">
-                  Live
-                </div>
-              </div>
-              <div className="p-3.5 text-center">
-                <div className="font-display text-2xl text-on-primary-container leading-none">
-                  2028
-                </div>
-                <div className="font-label text-[9px] tracking-[0.08em] text-on-surface-variant uppercase mt-1">
-                  Grad Year
-                </div>
-              </div>
-            </div>
-
-            {/* Auto-Cycle Progress Line */}
-            {!prefersReduced && (
-              <div className="h-[2px] w-full bg-outline-variant overflow-hidden">
-                <motion.div
-                  key={`${sysIndex}-${sysPaused ? "paused" : "play"}`}
-                  initial={{ scaleX: 0 }}
-                  animate={{ scaleX: sysPaused ? 0 : 1 }}
-                  transition={{
-                    duration: sysPaused ? 0.15 : CYCLE_MS / 1000,
-                    ease: "linear",
-                  }}
-                  style={{ transformOrigin: "0% 50%" }}
-                  className="h-full bg-gradient-to-r from-primary to-tertiary"
-                />
-              </div>
-            )}
-          </div>
-        </motion.div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
