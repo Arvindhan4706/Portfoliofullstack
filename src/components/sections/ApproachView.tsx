@@ -96,13 +96,31 @@ function FlowchartBlock({ step, dark }: { step: FlowStep; dark: boolean }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: "some" }}
       transition={{ duration: 0.42, ease: STUDIO_EASE }}
-      className={`relative grid grid-cols-1 lg:grid-cols-12 gap-6 items-start py-12 border-b ${
+      className={`relative grid grid-cols-1 lg:grid-cols-12 gap-6 items-start py-12 border-b pl-7 lg:pl-0 ${
         dark ? "border-white/[0.08]" : "border-black/[0.08]"
       }`}
     >
-      {/* Left vertical spine node dot matching reference.mp4 Sheet 8 */}
-      <div className="lg:col-span-4 flex items-start gap-4">
-        <span className="mt-2.5 w-3.5 h-3.5 rounded-full bg-[#3b82f6] ring-4 ring-[#3b82f6]/20 shrink-0" />
+      {/* Continuous animated SVG marching-dash vertical pipe spine (Sheet 8) */}
+      <svg
+        aria-hidden="true"
+        className="pointer-events-none absolute left-[6px] top-0 bottom-0 w-2 h-full"
+        preserveAspectRatio="none"
+      >
+        <line
+          x1="4"
+          y1="0"
+          x2="4"
+          y2="100%"
+          stroke={dark ? "rgba(59,130,246,0.45)" : "rgba(59,130,246,0.5)"}
+          strokeWidth="1.5"
+          strokeDasharray="4 6"
+          className="animate-ap-march"
+        />
+      </svg>
+
+      {/* Left spine pulsing blue node dot matching reference.mp4 Sheet 8 */}
+      <div className="lg:col-span-4 flex items-start gap-4 lg:pl-8">
+        <span className="absolute left-[2px] mt-2.5 w-3.5 h-3.5 rounded-full bg-[#3b82f6] animate-ap-ripple shrink-0" />
         <div>
           <span className={`text-[12px] tabular-nums tracking-[0.12em] ${dark ? "text-[#f4f4f2]/50" : "text-[#0b0b0b]/50"}`}>
             {step.num}
@@ -181,7 +199,7 @@ export const ApproachView = () => {
       <section
         data-chapter="dark"
         data-tone="dark"
-        className="relative bg-black text-[#f4f4f2] pt-36 pb-16 md:pt-44 md:pb-24"
+        className="relative bg-transparent text-[var(--ink)] pt-36 pb-16 md:pt-44 md:pb-24 transition-colors duration-500"
       >
         <div className="max-w-[1344px] mx-auto px-6 md:px-12 space-y-12">
           <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 border-b border-white/[0.1] pb-12">
@@ -190,7 +208,8 @@ export const ApproachView = () => {
                 01 — 09 · Our Approach
               </span>
               <h1 className="text-[52px] sm:text-[72px] md:text-[96px] font-light leading-[0.94] tracking-[-0.052em]">
-                How An Idea Becomes An Experience.
+                How An Idea Becomes An Experience
+                <span className="inline-block w-3 h-3 md:w-4 md:h-4 rounded-full bg-[#3b82f6] ml-2 align-baseline" />
               </h1>
             </div>
             <p className="text-[16px] md:text-[18px] font-light leading-[1.6] text-[#f4f4f2]/65 max-w-sm">
@@ -211,7 +230,7 @@ export const ApproachView = () => {
       <section
         data-chapter="light"
         data-tone="light"
-        className="relative bg-white text-[#0b0b0b] py-16 md:py-24"
+        className="relative bg-transparent text-[var(--ink)] py-16 md:py-24 transition-colors duration-500"
       >
         <div className="max-w-[1344px] mx-auto px-6 md:px-12 space-y-12">
           <div className="flex flex-col">

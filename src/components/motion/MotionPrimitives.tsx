@@ -30,6 +30,15 @@ export const RollText = ({ children }: { children: string }) => (
   </span>
 );
 
+export const CornerDots = () => (
+  <span className="ts-dots hidden sm:block" aria-hidden="true">
+    <i />
+    <i />
+    <i />
+    <i />
+  </span>
+);
+
 /**
  * Reliable viewport visibility hook that triggers 220px before an element enters
  * the viewport and catches fast scroll/anchor jumps so text never stays hidden.
@@ -409,6 +418,19 @@ export const MotionProvider = ({ children }: { children: ReactNode }) => {
       let activeTone: "dark" | "light" = "dark";
       for (const el of chapters) {
         const rect = el.getBoundingClientRect();
+        const atAttr = el.getAttribute("data-chapter-at");
+        if (atAttr) {
+          const frac = parseFloat(atAttr);
+          const customProbe = Number.isFinite(frac)
+            ? window.innerHeight * frac
+            : probeY;
+          if (rect.top <= customProbe && rect.bottom > customProbe) {
+            activeTone =
+              el.getAttribute("data-chapter") === "light" ? "light" : "dark";
+            break;
+          }
+          continue;
+        }
         if (rect.top <= probeY && rect.bottom > probeY) {
           activeTone =
             el.getAttribute("data-chapter") === "light" ? "light" : "dark";

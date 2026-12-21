@@ -142,13 +142,13 @@ pre,
 }
 
 select {
-  color: #f4f4f2;
-  background-color: #141414;
+  color: var(--ink);
+  background-color: var(--bg);
 }
 
 select option {
-  background-color: #0b0b0b;
-  color: #f4f4f2;
+  background-color: var(--bg);
+  color: var(--ink);
 }
 
 /* Adaptive pill label utility (dark & light chapters) */
@@ -250,6 +250,104 @@ html[data-tone-state="light"] .ts-nav-burger {
   background-color: rgba(0, 0, 0, 0.05);
   border-color: rgba(0, 0, 0, 0.14);
   color: #0b0b0b;
+}
+
+/* Exact teseract.in 4-corner recessed pin dots */
+.ts-dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.ts-dots i {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.75), 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: background-color 0.45s var(--ease), box-shadow 0.45s var(--ease);
+}
+html[data-tone-state="light"] .ts-dots i,
+[data-tone="light"] .ts-dots i {
+  background: rgba(0, 0, 0, 0.12);
+  box-shadow: inset 0 1px 1.5px rgba(0, 0, 0, 0.25), 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+.ts-dots i:nth-child(1) {
+  top: 18px;
+  left: 18px;
+}
+.ts-dots i:nth-child(2) {
+  top: 18px;
+  right: 18px;
+}
+.ts-dots i:nth-child(3) {
+  bottom: 18px;
+  left: 18px;
+}
+.ts-dots i:nth-child(4) {
+  bottom: 18px;
+  right: 18px;
+}
+
+/* Marquee edge fade mask */
+.ts-marquee-mask {
+  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+
+/* Footer specular sheet & diagonal light streaks */
+.ft-sheet {
+  position: relative;
+  border-radius: 44px 44px 0 0;
+  overflow: hidden;
+  background: radial-gradient(100% 100% at 0% 0%, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.015) 42%, #000000 100%), #000000;
+}
+.ft-sheet::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(880px, 76%);
+  height: 180px;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.34) 50%, rgba(255, 255, 255, 0) 100%) top center / 100% 1px no-repeat,
+    radial-gradient(50% 100% at 50% 0%, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0) 100%);
+}
+.ft-streak {
+  position: absolute;
+  top: -180px;
+  height: 980px;
+  width: 240px;
+  opacity: 0.05;
+  transform: skewX(45deg);
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.6) 65%, transparent 100%);
+  z-index: 1;
+}
+
+/* Continuous 360-degree rotating footer card wheel */
+.ft-wheel-wrap {
+  position: absolute;
+  z-index: 1;
+  top: 48px;
+  left: 50%;
+  width: 1180px;
+  height: 1180px;
+  margin-left: -590px;
+}
+.ft-wheel {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+  animation: ftWheelSpin 50s linear infinite;
+  will-change: transform;
+}
+.ft-wheel-wrap:hover .ft-wheel {
+  animation-play-state: paused;
 }
 
 /* Custom floating cursor pill matching teseract.in */
@@ -442,8 +540,52 @@ html[data-tone-state="light"] .cursor-pill {
   }
 }
 
+@keyframes ftWheelSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes apMarch {
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+
+@keyframes apDotRipple {
+  from {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.5);
+  }
+  to {
+    box-shadow: 0 0 0 10px rgba(59, 130, 246, 0);
+  }
+}
+
+@keyframes tsPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
 .animate-ft-spin {
   animation: ftSpin 56s linear infinite;
+}
+
+.animate-ap-march {
+  animation: apMarch 1.1s linear infinite;
+}
+
+.animate-ap-ripple {
+  animation: apDotRipple 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-ts-pulse {
+  animation: tsPulse 1.9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 .animate-fdr-warm {
@@ -471,7 +613,11 @@ html[data-tone-state="light"] .cursor-pill {
   .animate-ft-spin,
   .animate-fdr-warm,
   .animate-svc-float,
-  .animate-cc-ring {
+  .animate-cc-ring,
+  .animate-ap-march,
+  .animate-ap-ripple,
+  .animate-ts-pulse,
+  .ft-wheel {
     animation: none;
   }
   .tone-veil {

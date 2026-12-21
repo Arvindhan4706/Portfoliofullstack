@@ -3,9 +3,9 @@
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
 import { BrandMark } from "@/components/layout/Navbar";
-import { Reveal, RollText, STUDIO_EASE } from "@/components/motion/MotionPrimitives";
+import { CornerDots, Reveal, RollText, STUDIO_EASE } from "@/components/motion/MotionPrimitives";
 
 interface DetailedService {
   id: string;
@@ -194,15 +194,16 @@ export const WhatWeCreateView = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: "some" }}
               transition={{ duration: 0.42, delay: Math.min(idx * 0.02, 0.08), ease: STUDIO_EASE }}
-              className={`scroll-mt-24 rounded-[32px] border p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch ${
+              className={`relative scroll-mt-24 rounded-[32px] border p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch ${
                 svc.dark
                   ? "bg-[#0e0e0e] border-white/[0.1] text-[#f4f4f2]"
                   : "bg-[#f5f5f3] border-black/[0.08] text-[#0b0b0b]"
               }`}
             >
+              <CornerDots />
               {/* Text Column */}
               <div
-                className={`lg:col-span-5 rounded-[24px] p-7 md:p-10 flex flex-col justify-between gap-6 ${
+                className={`relative z-[2] lg:col-span-5 rounded-[24px] p-7 md:p-10 flex flex-col justify-between gap-6 ${
                   svc.flip ? "lg:order-2" : ""
                 } ${
                   svc.dark
@@ -231,12 +232,13 @@ export const WhatWeCreateView = () => {
                     {svc.chips.map((chip) => (
                       <span
                         key={chip}
-                        className={`rounded-full px-3 py-1.5 text-[11px] border ${
+                        className={`inline-flex items-center gap-1.5 rounded-[10px] px-2.5 py-1.5 text-[11px] font-medium border ${
                           svc.dark
                             ? "border-white/[0.12] bg-black/40 text-[#f4f4f2]/78"
                             : "border-black/[0.09] bg-[#f4f4f2] text-[#0b0b0b]/78"
                         }`}
                       >
+                        <Sparkles size={11} className={svc.dark ? "text-[#f4f4f2]/45" : "text-[#0b0b0b]/45"} />
                         {chip}
                       </span>
                     ))}
@@ -333,33 +335,38 @@ export const WhatWeCreateView = () => {
             </p>
           </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <div className="rounded-[24px] border border-white/[0.1] bg-[#0b0b0b] p-7 space-y-4">
-              <span className="text-[11px] uppercase tracking-[0.14em] text-[#f4f4f2]/45">
-                Logo Suite
-              </span>
-              <div className="flex items-center gap-3 py-3">
-                <span className="w-14 h-14 rounded-2xl bg-[#f4f4f2] text-black flex items-center justify-center">
-                  <BrandMark className="w-8 h-8" />
-                </span>
-                <span className="w-14 h-14 rounded-2xl bg-black border border-white/20 text-[#f4f4f2] flex items-center justify-center">
-                  <BrandMark className="w-8 h-8" />
+          {/* 2 Detailed Brand Kit Specimen Cards matching reference.mp4 Sheet 7 */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div className="relative rounded-[28px] border border-white/[0.1] bg-[#0b0b0b] p-7 md:p-8 space-y-6">
+              <CornerDots />
+              <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
+                <div>
+                  <span className="text-[10px] uppercase tracking-[0.16em] text-[#fb2629]">
+                    Kit 01
+                  </span>
+                  <h3 className="text-[24px] font-light tracking-[-0.03em]">
+                    NEXORA DIGITAL
+                  </h3>
+                </div>
+                <span className="text-[11px] text-[#f4f4f2]/45 uppercase tracking-[0.1em]">
+                  Studio Identity
                 </span>
               </div>
-              <p className="text-[13px] font-light text-[#f4f4f2]/62">
-                Every version of your logo — colour, black, white, SVG and PNG.
-              </p>
-            </div>
 
-            <div className="rounded-[24px] border border-white/[0.1] bg-[#0b0b0b] p-7 space-y-4">
-              <span className="text-[11px] uppercase tracking-[0.14em] text-[#f4f4f2]/45">
-                Colour Palette
-              </span>
-              <div className="grid grid-cols-5 gap-1.5 py-3">
+              <div className="grid grid-cols-2 gap-4 items-center">
+                <div className="rounded-[18px] bg-[#f4f4f2] text-black h-28 flex items-center justify-center">
+                  <BrandMark className="w-12 h-12" />
+                </div>
+                <div className="rounded-[18px] bg-black border border-white/15 text-[#f4f4f2] h-28 flex items-center justify-center">
+                  <BrandMark className="w-12 h-12" />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-5 gap-1.5">
                 {brandPalette.map((c) => (
                   <div key={c.hex} className="space-y-1">
                     <div
-                      className="h-12 rounded-lg border border-white/20"
+                      className="h-11 rounded-lg border border-white/20"
                       style={{ backgroundColor: c.hex }}
                     />
                     <span className="block font-mono text-[8.5px] text-[#f4f4f2]/50">
@@ -368,26 +375,67 @@ export const WhatWeCreateView = () => {
                   </div>
                 ))}
               </div>
-              <p className="text-[13px] font-light text-[#f4f4f2]/62">
-                Exact HEX, RGB and contrast tokens for screen and print.
-              </p>
+
+              <div className="flex items-end justify-between pt-2 border-t border-white/[0.08]">
+                <span className="text-[36px] font-light leading-none tracking-[-0.05em]">
+                  Aa Bb
+                </span>
+                <span className="text-[11px] text-[#f4f4f2]/55">
+                  Inter Tight · JetBrains Mono
+                </span>
+              </div>
             </div>
 
-            <div className="rounded-[24px] border border-white/[0.1] bg-[#0b0b0b] p-7 space-y-4">
-              <span className="text-[11px] uppercase tracking-[0.14em] text-[#f4f4f2]/45">
-                Typography
-              </span>
-              <div className="py-2">
-                <div className="text-[46px] font-light leading-none tracking-[-0.05em]">
-                  Aa Bb
+            <div className="relative rounded-[28px] border border-white/[0.1] bg-[#0b0b0b] p-7 md:p-8 space-y-6">
+              <CornerDots />
+              <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
+                <div>
+                  <span className="text-[10px] uppercase tracking-[0.16em] text-[#f75817]">
+                    Kit 02
+                  </span>
+                  <h3 className="text-[24px] font-light tracking-[-0.03em]">
+                    MECELFAB · Client Kit
+                  </h3>
                 </div>
-                <div className="text-[12px] text-[#f4f4f2]/55 mt-2">
-                  Inter Tight · JetBrains Mono
-                </div>
+                <span className="text-[11px] text-[#f4f4f2]/45 uppercase tracking-[0.1em]">
+                  Industrial System
+                </span>
               </div>
-              <p className="text-[13px] font-light text-[#f4f4f2]/62">
-                Display, headline, body and code scales tuned for legibility.
-              </p>
+
+              <div className="relative h-28 rounded-[18px] overflow-hidden border border-white/15 bg-black">
+                <Image
+                  src="/projects/sterling-industrial.png"
+                  alt="MECELFAB corporate brand showcase"
+                  fill
+                  sizes="480px"
+                  loading="eager"
+                  className="object-cover object-top"
+                />
+              </div>
+
+              <div className="grid grid-cols-5 gap-1.5">
+                {["#0E0F12", "#1B222C", "#E8EDF3", "#F75817", "#6B7280"].map((hex) => (
+                  <div key={hex} className="space-y-1">
+                    <div
+                      className="h-11 rounded-lg border border-white/20"
+                      style={{ backgroundColor: hex }}
+                    />
+                    <span className="block font-mono text-[8.5px] text-[#f4f4f2]/50">
+                      {hex.replace("#", "")}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex items-center justify-between pt-2 border-t border-white/[0.08] text-[12px] text-[#f4f4f2]/65">
+                <span>Logo suite · Guidelines · Web tokens</span>
+                <Link
+                  href="/projects/mecelfab"
+                  className="inline-flex items-center gap-1 text-[#f4f4f2] hover:opacity-75"
+                >
+                  Case Study <ArrowUpRight size={12} />
+                </Link>
+              </div>
             </div>
           </div>
         </div>

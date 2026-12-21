@@ -129,14 +129,40 @@ export const WhoWeAreView = () => {
         id="founder"
         data-chapter="light"
         data-tone="light"
-        className="relative bg-white text-[#0b0b0b] py-20 md:py-32"
+        className="relative bg-transparent text-[var(--ink)] py-20 md:py-32 transition-colors duration-500"
       >
         <div className="max-w-[1344px] mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Sticky Portrait Frame */}
           <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-3">
-            <span className="inline-flex items-center rounded-full bg-[#0b0b0b] text-[#f4f4f2] px-3 py-1 text-[9.5px] tracking-[0.14em] uppercase font-medium">
-              The person behind NEXORA
-            </span>
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center rounded-full bg-[#0b0b0b] text-[#f4f4f2] px-3 py-1 text-[9.5px] tracking-[0.14em] uppercase font-medium">
+                The person behind NEXORA
+              </span>
+              <div className="flex items-center gap-1.5">
+                <a
+                  href={siteConfig.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                  className="w-7 h-7 rounded-md border border-black/[0.12] bg-black/[0.04] hover:bg-[#0b0b0b] hover:text-[#f4f4f2] flex items-center justify-center transition-colors"
+                >
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="w-3.5 h-3.5">
+                    <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-.98 1.83-2.02 3.77-2.02 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.31-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21h-4V9Z" />
+                  </svg>
+                </a>
+                <a
+                  href={siteConfig.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub"
+                  className="w-7 h-7 rounded-md border border-black/[0.12] bg-black/[0.04] hover:bg-[#0b0b0b] hover:text-[#f4f4f2] flex items-center justify-center transition-colors"
+                >
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="w-3.5 h-3.5">
+                    <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.84c.85 0 1.7.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" />
+                  </svg>
+                </a>
+              </div>
+            </div>
             <div className="relative aspect-[4/5] w-full rounded-[20px] overflow-hidden border border-black/[0.1] bg-gradient-to-b from-[#eae6dd] via-[#dcd5c9] to-[#2a2723]">
               <Image
                 src="/profile/arvindhan-profile.png"
@@ -181,6 +207,36 @@ export const WhoWeAreView = () => {
               ))}
             </div>
 
+            {/* Zig-zag geometric timeline SVG + numbered 01–03 summary (Sheet 4 frames 11–13) */}
+            <div className="space-y-4">
+              <svg
+                viewBox="0 0 640 52"
+                fill="none"
+                aria-hidden="true"
+                className="w-full h-12 text-[#0b0b0b]/25"
+              >
+                <polyline
+                  points="10,40 90,14 170,38 255,12 340,36 425,16 510,38 630,12"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                />
+                <circle cx="90" cy="14" r="4" fill="#0b0b0b" />
+                <circle cx="340" cy="36" r="4" fill="#f75817" />
+                <polygon points="622,20 638,20 630,6" fill="#0b0b0b" />
+              </svg>
+              <div className="divide-y divide-black/[0.08] border-t border-b border-black/[0.08] text-[15px] font-light">
+                {journeySteps.map((s, i) => (
+                  <div key={s.from} className="py-3 flex items-center gap-4">
+                    <span className="text-[11px] tabular-nums text-[#0b0b0b]/45">0{i + 1}</span>
+                    <span>
+                      From <span className="text-[#0b0b0b]/60">{s.from}</span> to{" "}
+                      <span className="text-[#0b0b0b] font-normal">{s.to}</span>
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
             <div className="space-y-4">
               <div className="text-[56px] leading-none font-serif text-[#f75817] -mb-4">
                 &ldquo;
@@ -193,7 +249,37 @@ export const WhoWeAreView = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-[15px] font-light leading-[1.7] text-[#0b0b0b]/72 pt-4 border-t border-black/[0.08]">
               <p>{siteConfig.about.intro}</p>
-              <div className="space-y-4">
+              {/* Zig-zag geometric timeline SVG + numbered 01–03 summary (Sheet 4 frames 11–13) */}
+            <div className="space-y-4">
+              <svg
+                viewBox="0 0 640 52"
+                fill="none"
+                aria-hidden="true"
+                className="w-full h-12 text-[#0b0b0b]/25"
+              >
+                <polyline
+                  points="10,40 90,14 170,38 255,12 340,36 425,16 510,38 630,12"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                />
+                <circle cx="90" cy="14" r="4" fill="#0b0b0b" />
+                <circle cx="340" cy="36" r="4" fill="#f75817" />
+                <polygon points="622,20 638,20 630,6" fill="#0b0b0b" />
+              </svg>
+              <div className="divide-y divide-black/[0.08] border-t border-b border-black/[0.08] text-[15px] font-light">
+                {journeySteps.map((s, i) => (
+                  <div key={s.from} className="py-3 flex items-center gap-4">
+                    <span className="text-[11px] tabular-nums text-[#0b0b0b]/45">0{i + 1}</span>
+                    <span>
+                      From <span className="text-[#0b0b0b]/60">{s.from}</span> to{" "}
+                      <span className="text-[#0b0b0b] font-normal">{s.to}</span>
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-4">
                 <p>{siteConfig.about.engineeringApproach}</p>
                 <p className="text-[13px] text-[#0b0b0b]/55">
                   Write directly to{" "}
@@ -215,13 +301,20 @@ export const WhoWeAreView = () => {
         id="intro"
         data-chapter="dark"
         data-tone="dark"
-        className="relative bg-black text-[#f4f4f2] py-24 md:py-36 overflow-hidden"
+        className="relative bg-transparent text-[var(--ink)] py-24 md:py-36 overflow-hidden transition-colors duration-500"
       >
         <div className="max-w-[1344px] mx-auto px-6 md:px-12 space-y-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <Reveal className="lg:col-span-5 space-y-6">
-              <div className="text-[10px] tracking-[0.16em] uppercase text-[#f4f4f2]/45">
-                Your local time · <span className="tabular-nums text-[#f4f4f2]/80">{localTime || "--:--"}</span>
+              <div className="flex items-center gap-4">
+                <div className="text-[10px] tracking-[0.16em] uppercase text-[#f4f4f2]/45">
+                  Your local time · <span className="tabular-nums text-[#f4f4f2]/80">{localTime || "--:--"}</span>
+                </div>
+                {/* 4x2 monochrome checkerboard pixel accent bar (Sheet 5) */}
+                <span aria-hidden="true" className="grid grid-cols-4 gap-0.5 w-8 h-4 shrink-0">
+                  <i className="bg-white/75" /><i className="bg-transparent" /><i className="bg-white/75" /><i className="bg-transparent" />
+                  <i className="bg-transparent" /><i className="bg-white/75" /><i className="bg-transparent" /><i className="bg-white/75" />
+                </span>
               </div>
               <h2 className="text-[44px] sm:text-[60px] md:text-[72px] font-light leading-[0.96] tracking-[-0.048em] uppercase">
                 We&apos;re a small studio with big ideas.
@@ -259,8 +352,19 @@ export const WhoWeAreView = () => {
             </Reveal>
           </div>
 
-          {/* Inline rounded-outline keyword statement matching Sheet 5 */}
-          <Reveal className="max-w-4xl mx-auto">
+          {/* Inline rounded-outline keyword statement + subtle wireframe globe SVG (Sheet 5) */}
+          <Reveal className="relative max-w-4xl mx-auto">
+            <svg
+              viewBox="0 0 120 120"
+              fill="none"
+              aria-hidden="true"
+              className="hidden lg:block pointer-events-none absolute -left-32 top-1/2 -translate-y-1/2 w-24 h-24 text-white/25 animate-ft-spin"
+            >
+              <circle cx="60" cy="60" r="52" stroke="currentColor" strokeWidth="1" />
+              <ellipse cx="60" cy="60" rx="24" ry="52" stroke="currentColor" strokeWidth="1" />
+              <ellipse cx="60" cy="60" rx="52" ry="20" stroke="currentColor" strokeWidth="1" />
+              <line x1="8" y1="60" x2="112" y2="60" stroke="currentColor" strokeWidth="1" />
+            </svg>
             <p className="text-[30px] sm:text-[44px] md:text-[56px] font-light leading-[1.18] tracking-[-0.04em] text-[#f4f4f2]/88">
               We combine{" "}
               <span className="inline-block rounded-full border border-white/25 px-4 py-0.5 text-[#f4f4f2]">
@@ -285,7 +389,7 @@ export const WhoWeAreView = () => {
         id="why"
         data-chapter="dark"
         data-tone="dark"
-        className="relative bg-[#070707] text-[#f4f4f2] py-24 md:py-36 border-t border-white/[0.06]"
+        className="relative bg-transparent text-[var(--ink)] py-24 md:py-36 border-t border-white/[0.06] transition-colors duration-500"
       >
         <div className="max-w-[1344px] mx-auto px-6 md:px-12 space-y-20">
           <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -364,6 +468,29 @@ export const WhoWeAreView = () => {
                 &ldquo;Technology creates possibilities. Design gives those
                 possibilities meaning.&rdquo;
               </blockquote>
+
+              {/* Goal card with checkerboard header strip (Sheet 5 frame 12) */}
+              <div className="rounded-[20px] border border-white/[0.12] bg-black/70 overflow-hidden max-w-md">
+                <div className="flex items-center justify-between px-5 py-3 border-b border-white/[0.08]">
+                  <span aria-hidden="true" className="grid grid-cols-6 gap-0.5 w-12 h-3">
+                    <i className="bg-white/75" /><i className="bg-transparent" /><i className="bg-white/75" /><i className="bg-transparent" /><i className="bg-white/75" /><i className="bg-transparent" />
+                    <i className="bg-transparent" /><i className="bg-white/75" /><i className="bg-transparent" /><i className="bg-white/75" /><i className="bg-transparent" /><i className="bg-white/75" />
+                  </span>
+                  <span className="text-[10px] tracking-[0.14em] uppercase text-[#f4f4f2]/50">
+                    For {siteConfig.name.split(" ")[0]}
+                  </span>
+                </div>
+                <div className="p-5 space-y-2.5">
+                  <div className="text-[11px] uppercase tracking-[0.14em] text-[#f4f4f2]/55">
+                    The goal is simple:
+                  </div>
+                  <ul className="space-y-1.5 text-[14px] font-light text-[#f4f4f2]/85">
+                    <li>+ build products people understand,</li>
+                    <li>+ create experiences people remember,</li>
+                    <li>+ and help businesses move beyond ordinary.</li>
+                  </ul>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -374,7 +501,7 @@ export const WhoWeAreView = () => {
         id="philosophy"
         data-chapter="light"
         data-tone="light"
-        className="relative bg-white text-[#0b0b0b] py-24 md:py-36"
+        className="relative bg-transparent text-[var(--ink)] py-24 md:py-36 transition-colors duration-500"
       >
         <div className="max-w-[1344px] mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <Reveal className="lg:col-span-5 space-y-6">
@@ -425,7 +552,7 @@ export const WhoWeAreView = () => {
         id="how-we-think"
         data-chapter="light"
         data-tone="light"
-        className="relative bg-white text-[#0b0b0b] py-20 md:py-32 border-t border-black/[0.08]"
+        className="relative bg-transparent text-[var(--ink)] py-20 md:py-32 border-t border-black/[0.08] transition-colors duration-500"
       >
         <div className="max-w-[1344px] mx-auto px-6 md:px-12 space-y-20">
           <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.14em] text-[#0b0b0b]/50 border-b border-black/[0.1] pb-5">
@@ -494,7 +621,7 @@ export const WhoWeAreView = () => {
         id="promise"
         data-chapter="dark"
         data-tone="dark"
-        className="relative bg-black text-[#f4f4f2] py-28 md:py-40 text-center"
+        className="relative bg-transparent text-[var(--ink)] py-28 md:py-40 text-center transition-colors duration-500"
       >
         <div className="max-w-4xl mx-auto px-6 space-y-8 flex flex-col items-center">
           <span className="pill-label">Our Promise</span>

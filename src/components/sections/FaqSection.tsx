@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Mail, Plus, Sparkles } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import { BrandMark } from "@/components/layout/Navbar";
-import { Reveal, STUDIO_EASE } from "@/components/motion/MotionPrimitives";
+import { CornerDots, Reveal, STUDIO_EASE } from "@/components/motion/MotionPrimitives";
 
 const faqs = [
   {
@@ -83,7 +83,7 @@ export const FaqSection = () => {
       id="faq"
       data-chapter="dark"
       data-tone="dark"
-      className="relative bg-black text-[#f4f4f2] rounded-t-[36px] md:rounded-t-[48px] -mt-8 z-10 py-24 md:py-32"
+      className="relative bg-black text-[#f4f4f2] rounded-t-[36px] md:rounded-t-[48px] -mt-6 z-10 py-24 md:py-32"
     >
       <div className="max-w-[1344px] mx-auto px-6 md:px-12 space-y-12">
         <Reveal className="space-y-4">
@@ -96,8 +96,9 @@ export const FaqSection = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Sticky left card matching reference.mp4 Sheet 3 */}
           <Reveal className="lg:col-span-4 lg:sticky lg:top-28">
-            <div className="rounded-[24px] border border-white/[0.12] bg-[#0a0a0a] p-7 space-y-5">
-              <div className="w-10 h-10 rounded-full bg-white/[0.06] border border-white/[0.14] flex items-center justify-center text-[#f4f4f2]">
+            <div className="relative rounded-[24px] border border-white/[0.12] bg-[#0a0a0a] p-7 space-y-5">
+              <CornerDots />
+              <div className="relative z-[2] w-10 h-10 rounded-full bg-white/[0.06] border border-white/[0.14] flex items-center justify-center text-[#f4f4f2]">
                 <BrandMark className="w-5 h-5" />
               </div>
 

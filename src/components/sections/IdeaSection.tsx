@@ -37,7 +37,7 @@ export const IdeaSection = () => {
       id="idea"
       data-chapter="dark"
       data-tone="dark"
-      className="relative bg-[#0b0b0b] text-[#f4f4f2] overflow-hidden"
+      className="relative bg-[#0b0b0b] text-[#f4f4f2] overflow-hidden rounded-b-[32px] md:rounded-b-[48px] shadow-[0_32px_80px_-24px_rgba(0,0,0,0.65)] z-10"
     >
       {/* Upper Giant Headline + Gloved Hand Pulling Thread with Callout Node Lines */}
       <div className="relative max-w-[1440px] mx-auto pt-20 md:pt-32">
@@ -137,7 +137,7 @@ export const IdeaSection = () => {
           </div>
         </div>
 
-        <div className="lg:col-span-8 relative">
+        <div className="lg:col-span-8 relative lg:-mr-12">
           <div className="relative rounded-[28px] overflow-hidden bg-[#0b0b0b]">
             <div className="relative aspect-[16/10] w-full">
               <Image

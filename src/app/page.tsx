@@ -8,7 +8,7 @@ import { FaqSection } from "@/components/sections/FaqSection";
 
 export default function HomePage() {
   return (
-    <div className="flex-1 bg-black">
+    <div className="flex-1 bg-transparent">
       <Hero />
       <IdeaSection />
       <Services />

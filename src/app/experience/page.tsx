@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function ExperiencePage() {
   return (
-    <div className="bg-black">
+    <div className="bg-transparent">
       <ApproachView />
       <Experience />
     </div>
