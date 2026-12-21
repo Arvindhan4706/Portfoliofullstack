@@ -90,8 +90,8 @@ export const Hero = () => {
           Website Design &amp; Development Studio
         </span>
 
-        {/* Main H1 — Inter Tight Light 300 */}
-        <h1 className="text-[46px] sm:text-[64px] md:text-[82px] lg:text-[92px] font-light leading-[0.96] tracking-[-0.05em] text-[#f4f4f2] max-w-[14ch] text-balance">
+        {/* Main H1 — exact teseract.in Inter Tight 600 weight & tight tracking */}
+        <h1 className="text-[44px] sm:text-[64px] md:text-[72px] lg:text-[82px] font-semibold leading-[0.95] tracking-[-0.05em] text-[#f4f4f2] max-w-[880px] text-balance">
           We don&apos;t build ordinary websites.
         </h1>
 
@@ -178,7 +178,7 @@ export const Hero = () => {
           className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0b0b0b] to-transparent z-10"
         />
 
-        <div className="h-[560px] md:h-[760px] lg:h-[860px] overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 md:gap-3 px-2 md:px-3">
+        <div className="h-[560px] md:h-[760px] lg:h-[880px] overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 px-2 md:px-4">
           {galleryColumns.map((col, colIdx) => {
             const goingUp = colIdx % 2 === 0;
             const durationSec =
@@ -208,17 +208,17 @@ export const Hero = () => {
                       key={`${project.slug}-${itemIdx}`}
                       href={`/projects/${project.slug}`}
                       data-cursor="View Project"
-                      className="group relative block w-full bg-[#141414] overflow-hidden"
+                      className="group relative block w-full bg-[#141414] overflow-hidden transition-transform duration-500 hover:z-10"
                     >
                       <ProjectSchematic
                         project={project}
-                        heightClass="h-[230px] md:h-[260px]"
+                        heightClass="h-[240px] md:h-[275px]"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/88 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/82 via-black/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
                         <span className="text-[11px] font-medium tracking-[0.14em] uppercase text-[#f4f4f2]">
                           {project.title}
                         </span>
-                        <span className="text-[10px] tracking-[0.1em] uppercase text-[#f4f4f2]/65 mt-0.5">
+                        <span className="text-[10px] tracking-[0.1em] uppercase text-[#f4f4f2]/70 mt-0.5">
                           {project.primaryCategoryLabel}
                         </span>
                       </div>

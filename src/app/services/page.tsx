@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import { Services } from "@/components/sections/Services";
-import { AgencySection } from "@/components/sections/AgencySection";
-import { FaqSection } from "@/components/sections/FaqSection";
+import { WhatWeCreateView } from "@/components/sections/WhatWeCreateView";
 import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -10,11 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function ServicesPage() {
-  return (
-    <div className="pt-20 bg-black">
-      <Services />
-      <AgencySection />
-      <FaqSection />
-    </div>
-  );
+  return <WhatWeCreateView />;
 }

@@ -3,27 +3,25 @@
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Reveal, RollText, STUDIO_EASE } from "@/components/motion/MotionPrimitives";
 
 interface ServiceItem {
   id: string;
-  num: string;
   title: string;
   desc: string;
   chips: string[];
   moreCount?: number;
   previewImg: string;
-  backImg?: string;
+  secondImg?: string;
   previewLabel: string;
   previewHref: string;
-  cursorLabel: string;
+  accentBg: string;
 }
 
-const serviceList: ServiceItem[] = [
+const primaryRows: ServiceItem[] = [
   {
     id: "website-design",
-    num: "01",
     title: "Website Design",
     desc: "Make a great first impression. We design websites that look beautiful, feel intuitive and communicate your business clearly.",
     chips: [
@@ -39,11 +37,10 @@ const serviceList: ServiceItem[] = [
     previewImg: "/projects/ledgeros.png",
     previewLabel: "LedgerOS",
     previewHref: "/projects/ledgeros",
-    cursorLabel: "The Work",
+    accentBg: "bg-[#e7d6cc]",
   },
   {
     id: "website-development",
-    num: "02",
     title: "Website Development",
     desc: "From design to reality. We turn the design into a real, responsive and functional website.",
     chips: [
@@ -57,81 +54,85 @@ const serviceList: ServiceItem[] = [
     previewImg: "/projects/sterling-industrial.png",
     previewLabel: "MECELFAB",
     previewHref: "/projects/mecelfab",
-    cursorLabel: "The Work",
+    accentBg: "bg-[#e3e3e3]",
   },
+];
+
+const trioRowOne: ServiceItem[] = [
   {
     id: "e-commerce",
-    num: "03",
     title: "E-commerce",
     desc: "Make buying feel simple. From discovering a product to completing a purchase, we design every step of the experience.",
     chips: ["Product Pages", "Shopping Experiences", "Cart & Checkout"],
     moreCount: 4,
     previewImg: "/projects/yazh.png",
-    backImg: "/projects/voyage.png",
+    secondImg: "/projects/voyage.png",
     previewLabel: "Yazh Creations",
     previewHref: "/projects/yazh-creations",
-    cursorLabel: "View Project",
+    accentBg: "bg-[#f3f3f1]",
   },
   {
     id: "interactive-3d",
-    num: "04",
     title: "Interactive & 3D",
     desc: "Don’t just show people. Let them experience it. We create digital experiences using motion, interaction and 3D.",
     chips: ["Scroll animations", "Interactive storytelling", "Product interactions"],
     moreCount: 3,
     previewImg: "/projects/youthfest.png",
+    secondImg: "/projects/snap-booth.png",
     previewLabel: "YouthFest 2026",
     previewHref: "/projects/youthfest-2026",
-    cursorLabel: "The Work",
+    accentBg: "bg-[#f3f3f1]",
   },
   {
     id: "brand-kits-identity",
-    num: "05",
     title: "Brand Kits & Identity",
-    desc: "Your brand should feel consistent everywhere. We design your logo and build the brand kit around it: every logo file, your colours, your typefaces and the guidelines that keep them consistent.",
+    desc: "Your brand should feel consistent everywhere. We design your logo and build the brand kit around it: every logo file, your colours, your typefaces and the guidelines.",
     chips: ["Logo Design", "Brand Kits", "Brand Guidelines"],
     moreCount: 4,
     previewImg: "/projects/nritya-laya.png",
+    secondImg: "/projects/cit-portal.png",
     previewLabel: "Nritya Laya · Identity",
     previewHref: "/projects/nritya-laya",
-    cursorLabel: "View",
+    accentBg: "bg-[#f3f3f1]",
   },
+];
+
+const trioRowTwo: ServiceItem[] = [
   {
     id: "apps-saas",
-    num: "06",
     title: "Apps & SaaS",
-    desc: "Apps people actually want to use. We design and build web and mobile apps, from the first user flow to the working product: SaaS platforms, dashboards and the tools behind them.",
+    desc: "Apps people actually want to use. We design and build web and mobile apps, from the first user flow to the working product: SaaS platforms and dashboards.",
     chips: ["Mobile Apps", "Web Apps", "SaaS Platforms"],
     moreCount: 4,
     previewImg: "/projects/andzee.png",
-    backImg: "/projects/aegisos.png",
+    secondImg: "/projects/aegisos.png",
     previewLabel: "ANDZEE · QuizArena",
     previewHref: "/projects/andzee-quiz-arena",
-    cursorLabel: "View Project",
+    accentBg: "bg-[#f3f3f1]",
   },
   {
     id: "ai-automation",
-    num: "07",
     title: "AI & Automation",
     desc: "Make your business work smarter.",
     chips: ["AI Experiences", "Workflow Automation", "AI Interfaces"],
     moreCount: 3,
     previewImg: "/projects/cybershield.png",
+    secondImg: "/projects/resqverse.png",
     previewLabel: "CyberShield AI",
     previewHref: "/projects/cybershield-ai",
-    cursorLabel: "View Project",
+    accentBg: "bg-[#f3f3f1]",
   },
   {
     id: "digital-strategy",
-    num: "08",
     title: "Digital Strategy",
     desc: "Before we build, we think.",
     chips: ["Digital Positioning", "Website Strategy", "User Research"],
     moreCount: 3,
     previewImg: "/projects/atmosyn.png",
+    secondImg: "/projects/tamilnadu-smartcare.png",
     previewLabel: "Atmosyn",
     previewHref: "/projects/atmosyn",
-    cursorLabel: "The Work",
+    accentBg: "bg-[#f3f3f1]",
   },
 ];
 
@@ -143,14 +144,14 @@ export const Services = () => {
       data-tone="light"
       className="relative bg-white text-[#0b0b0b] py-24 md:py-36 transition-colors"
     >
-      <div className="max-w-[1344px] mx-auto px-6 md:px-12">
-        {/* Header block on crisp white canvas */}
-        <Reveal className="max-w-3xl mb-16 md:mb-24 space-y-6">
+      <div className="max-w-[1344px] mx-auto px-6 md:px-12 space-y-6">
+        {/* Centered Header block matching reference.mp4 Sheet 2 */}
+        <Reveal className="max-w-2xl mx-auto text-center mb-16 md:mb-20 space-y-5 flex flex-col items-center">
           <span className="pill-label">What We Create</span>
-          <h2 className="text-[40px] sm:text-[52px] md:text-[62px] font-light leading-[1.06] tracking-[-0.04em] text-[#0b0b0b]">
+          <h2 className="text-[40px] sm:text-[52px] md:text-[62px] font-light leading-[1.04] tracking-[-0.045em] text-[#0b0b0b]">
             Digital experiences built around your business.
           </h2>
-          <p className="text-[17px] md:text-[19px] font-light leading-[1.55] text-[#0b0b0b]/68 max-w-xl">
+          <p className="text-[15px] md:text-[17px] font-light leading-[1.55] text-[#0b0b0b]/62 max-w-md">
             We don&apos;t believe in fixed packages.
             <br />
             Every business has different goals, audiences and challenges.
@@ -159,105 +160,60 @@ export const Services = () => {
           </p>
         </Reveal>
 
-        {/* Service Rows with Layered Folder Icon & Double-Stacked Media Cards */}
-        <div className="flex flex-col border-t border-black/[0.1]">
-          {serviceList.map((svc, idx) => (
+        {/* Rows 1 & 2 — Wide Horizontal Bento Cards (Text left / Framed Preview right) */}
+        <div className="flex flex-col gap-5">
+          {primaryRows.map((svc, idx) => (
             <motion.article
               key={svc.id}
               id={svc.id}
-              initial={{ opacity: 0.35, y: 20 }}
+              initial={{ opacity: 0.4, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: "some" }}
-              transition={{
-                duration: 0.45,
-                delay: Math.min(idx * 0.03, 0.12),
-                ease: STUDIO_EASE,
-              }}
-              className="group border-b border-black/[0.1] py-10 md:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
+              transition={{ duration: 0.45, delay: idx * 0.04, ease: STUDIO_EASE }}
+              className="group rounded-[32px] border border-black/[0.08] bg-[#f7f7f5] p-3 md:p-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch"
             >
-              {/* Left Info + Animated Layered Folder Icon + Chips */}
-              <div className="lg:col-span-7 flex flex-col gap-5">
-                <div className="flex items-start gap-5">
-                  {/* Layered folder card matching teseract.in .svc-folder */}
-                  <div className="svc-folder">
-                    <div className="absolute inset-0 rounded-[10px] bg-[#e6e6e6] border border-black/[0.08]" />
-                    <span className="absolute -top-1.5 left-1.5 w-5 h-2.5 rounded-t-[5px] bg-[#e6e6e6] border-t border-x border-black/[0.08]" />
-                    <span className="svc-folder-paper-a absolute inset-x-2 top-1.5 bottom-3 rounded-[4px] bg-white border border-black/[0.1] shadow-xs" />
-                    <span className="svc-folder-paper-b absolute inset-x-2.5 top-2 bottom-2.5 rounded-[4px] bg-[#fafafa] border border-black/[0.08]" />
-                    <div className="absolute inset-x-0 bottom-0 h-[31px] rounded-[9px] bg-[#f2f2f2] border border-black/[0.12] flex items-center justify-center shadow-[0_2px_8px_rgba(0,0,0,0.06)]">
-                      <span className="text-[11px] font-medium tabular-nums tracking-[0.06em] text-[#0b0b0b]/75">
-                        {svc.num}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="space-y-2.5">
-                    <h3 className="text-[28px] md:text-[34px] font-light leading-[1.15] tracking-[-0.04em] text-[#0b0b0b]">
-                      {svc.title}
-                    </h3>
-                    <p className="text-[15px] md:text-[16px] font-light leading-[1.6] text-[#0b0b0b]/68 max-w-xl">
-                      {svc.desc}
-                    </p>
-                  </div>
+              <div className="lg:col-span-5 rounded-[24px] bg-white border border-black/[0.06] p-7 md:p-10 flex flex-col justify-between gap-6">
+                <div className="space-y-3">
+                  <h3 className="text-[28px] md:text-[34px] font-light leading-[1.12] tracking-[-0.04em] text-[#0b0b0b]">
+                    {svc.title}
+                  </h3>
+                  <p className="text-[14px] md:text-[15px] font-light leading-[1.6] text-[#0b0b0b]/65">
+                    {svc.desc}
+                  </p>
                 </div>
 
-                <div className="flex flex-wrap gap-2 pl-0 sm:pl-[68px]">
+                <div className="flex flex-wrap gap-2">
                   {svc.chips.map((chip) => (
                     <span
                       key={chip}
-                      className="rounded-[10px] border border-black/[0.09] bg-[#f2f2f2] px-3 py-1.5 text-[12px] font-normal text-[#0b0b0b]/80"
+                      className="rounded-full border border-black/[0.08] bg-[#f4f4f2] px-3 py-1.5 text-[11px] text-[#0b0b0b]/78"
                     >
                       {chip}
                     </span>
                   ))}
-                  {svc.moreCount && (
-                    <Link
-                      href={`/services#${svc.id}`}
-                      className="rounded-[10px] bg-[#1c1c1c] hover:bg-black px-3 py-1.5 text-[12px] font-medium text-[#f4f4f2] transition-colors"
-                    >
-                      +{svc.moreCount}
-                    </Link>
-                  )}
                 </div>
               </div>
 
-              {/* Right Fanned Double-Card Media Stack (40px radius + exact light shadow) */}
-              <div className="lg:col-span-5 relative pt-2">
-                {svc.backImg && (
-                  <div
-                    aria-hidden="true"
-                    className="hidden sm:block absolute -top-2 right-3 left-5 bottom-4 rounded-[36px] overflow-hidden opacity-85 border border-black/[0.08] rotate-[-3.5deg] transition-transform duration-500 ease-out group-hover:rotate-[-6deg] group-hover:-translate-y-2 bg-[#ebebeb]"
-                  >
-                    <Image
-                      src={svc.backImg}
-                      alt=""
-                      fill
-                      sizes="360px"
-                      loading="eager"
-                      className="object-cover object-top"
-                    />
-                  </div>
-                )}
-
+              <div className={`lg:col-span-7 rounded-[24px] ${svc.accentBg} p-4 sm:p-6 md:p-8 flex items-center justify-center`}>
                 <Link
                   href={svc.previewHref}
-                  data-cursor={svc.cursorLabel}
-                  className="svc-card-shadow group/card relative block w-full aspect-[16/10] rounded-[32px] md:rounded-[40px] overflow-hidden bg-[#f2f2f2]"
+                  data-cursor="View Project"
+                  className="svc-card-shadow group/card relative block w-full aspect-[16/10] rounded-[20px] overflow-hidden bg-black"
                 >
                   <Image
                     src={svc.previewImg}
                     alt={`${svc.title} — ${svc.previewLabel}`}
                     fill
-                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    sizes="(max-width: 1024px) 100vw, 52vw"
                     loading="eager"
                     className="object-cover object-top transition-transform duration-700 ease-out group-hover/card:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/72 via-transparent to-transparent flex items-end justify-between p-6">
-                    <span className="text-[12px] font-medium tracking-[0.12em] uppercase text-[#f4f4f2]">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/68 via-transparent to-transparent flex items-end justify-between p-5">
+                    <span className="text-[11px] font-medium tracking-[0.12em] uppercase text-[#f4f4f2]">
                       {svc.previewLabel}
                     </span>
-                    <span className="w-9 h-9 rounded-full bg-white/90 text-black flex items-center justify-center transition-transform duration-300 group-hover/card:translate-x-0.5 group-hover/card:-translate-y-0.5">
-                      <ArrowUpRight size={15} />
+                    <span className="w-8 h-8 rounded-full bg-white text-black flex items-center justify-center transition-transform group-hover/card:translate-x-0.5 group-hover/card:-translate-y-0.5">
+                      <ArrowUpRight size={14} />
                     </span>
                   </div>
                 </Link>
@@ -266,13 +222,101 @@ export const Services = () => {
           ))}
         </div>
 
-        {/* Bottom CTA — Black pill on light canvas */}
-        <div className="mt-16 flex justify-center">
+        {/* Rows 3 & 4 — Exact 3-Column Bento Grids matching reference.mp4 Sheet 2 */}
+        {[trioRowOne, trioRowTwo].map((row, rIdx) => (
+          <div key={rIdx} className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {row.map((svc, cIdx) => (
+              <motion.article
+                key={svc.id}
+                id={svc.id}
+                initial={{ opacity: 0.4, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: "some" }}
+                transition={{
+                  duration: 0.42,
+                  delay: Math.min(cIdx * 0.05, 0.14),
+                  ease: STUDIO_EASE,
+                }}
+                className="group rounded-[32px] border border-black/[0.08] bg-[#f7f7f5] p-6 md:p-7 flex flex-col justify-between gap-7 overflow-hidden hover:border-black/[0.16] transition-colors"
+              >
+                <div className="space-y-4">
+                  <h3 className="text-[26px] md:text-[30px] font-light leading-[1.12] tracking-[-0.04em] text-[#0b0b0b]">
+                    {svc.title}
+                  </h3>
+                  <p className="text-[13.5px] font-light leading-[1.6] text-[#0b0b0b]/65">
+                    {svc.desc}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {svc.chips.map((chip) => (
+                      <span
+                        key={chip}
+                        className="rounded-full border border-black/[0.08] bg-white px-2.5 py-1 text-[11px] text-[#0b0b0b]/78"
+                      >
+                        {chip}
+                      </span>
+                    ))}
+                    {svc.moreCount && (
+                      <Link
+                        href={`/services#${svc.id}`}
+                        className="rounded-full bg-[#1c1c1c] hover:bg-black px-2.5 py-1 text-[11px] font-medium text-[#f4f4f2] transition-colors"
+                      >
+                        +{svc.moreCount}
+                      </Link>
+                    )}
+                  </div>
+                </div>
+
+                {/* Tilted fanned dual mini-card previews matching reference.mp4 */}
+                <Link
+                  href={svc.previewHref}
+                  data-cursor="The Work"
+                  className="relative block h-[175px] w-full mt-2"
+                >
+                  {svc.secondImg && (
+                    <div className="absolute right-0 top-2 w-[58%] h-[132px] rounded-[16px] overflow-hidden border border-black/[0.08] bg-white shadow-md rotate-[7deg] transition-transform duration-500 ease-out group-hover:rotate-[11deg] group-hover:translate-x-1">
+                      <Image
+                        src={svc.secondImg}
+                        alt=""
+                        fill
+                        sizes="220px"
+                        loading="eager"
+                        className="object-cover object-top"
+                      />
+                    </div>
+                  )}
+                  <div className="absolute left-0 bottom-0 w-[68%] h-[146px] rounded-[18px] overflow-hidden border border-black/[0.1] bg-black shadow-[0_18px_36px_-14px_rgba(0,0,0,0.38)] -rotate-[4deg] transition-transform duration-500 ease-out group-hover:-rotate-[7deg] group-hover:-translate-y-1">
+                    <Image
+                      src={svc.previewImg}
+                      alt={`${svc.title} — ${svc.previewLabel}`}
+                      fill
+                      sizes="260px"
+                      loading="eager"
+                      className="object-cover object-top"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent px-3 py-2 flex items-center justify-between">
+                      <span className="text-[9px] uppercase tracking-[0.12em] text-[#f4f4f2] truncate">
+                        {svc.previewLabel}
+                      </span>
+                      <ArrowUpRight size={11} className="text-[#f4f4f2] shrink-0" />
+                    </div>
+                  </div>
+                </Link>
+              </motion.article>
+            ))}
+          </div>
+        ))}
+
+        {/* Centered black CTA button */}
+        <div className="pt-12 flex justify-center">
           <Link
             href="/services"
-            className="group inline-flex items-center gap-2 rounded-[16px] bg-[#0b0b0b] text-[#f4f4f2] px-8 py-4 text-[15px] font-medium tracking-[-0.01em] hover:bg-black transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98]"
+            className="group inline-flex items-center gap-2 rounded-full bg-[#0b0b0b] text-[#f4f4f2] px-8 py-4 text-[14px] font-medium tracking-[-0.01em] hover:bg-black transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98]"
           >
             <RollText>See all services</RollText>
+            <ArrowRight
+              size={14}
+              className="transition-transform group-hover:translate-x-1"
+            />
           </Link>
         </div>
       </div>

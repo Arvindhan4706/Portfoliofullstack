@@ -3,6 +3,7 @@ import { Inter_Tight, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { IntroLoader } from "@/components/layout/IntroLoader";
 import { MotionProvider } from "@/components/motion/MotionPrimitives";
 import { siteConfig } from "@/data/site";
 
@@ -93,6 +94,8 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-tone-state="dark"
+      data-tone="dark"
       className={`dark ${interTight.variable} ${jetbrainsMono.variable}`}
     >
       <body className="bg-transparent text-[#f4f4f2] font-sans antialiased">
@@ -103,6 +106,7 @@ export default function RootLayout({
           }}
         />
         <MotionProvider>
+          <IntroLoader />
           <div className="min-h-screen flex flex-col bg-transparent text-[#f4f4f2] overflow-x-clip">
             <Navbar />
             <main className="flex-1">{children}</main>

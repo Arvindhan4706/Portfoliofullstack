@@ -333,33 +333,39 @@ const QuickLauncher = () => {
           )}
         </AnimatePresence>
 
-        <motion.button
-          type="button"
-          aria-label={open ? "Close assistant" : "Open assistant"}
-          aria-expanded={open}
-          onClick={() => setOpen((p) => !p)}
-          whileHover={{ scale: 1.06 }}
-          whileTap={{ scale: 0.94 }}
-          className="w-12 h-12 rounded-full bg-[#111111]/95 border border-white/[0.18] backdrop-blur-xl text-[#f4f4f2] flex items-center justify-center shadow-[0_12px_36px_rgba(0,0,0,0.55)] hover:border-white/40 transition-colors"
-        >
-          {open ? (
-            <X size={18} aria-hidden="true" />
-          ) : (
-            <svg
-              viewBox="0 0 32 32"
-              fill="none"
+        <div className="relative">
+          {!open && !prefersReduced && (
+            <span
               aria-hidden="true"
-              className="w-5 h-5"
-            >
-              <polygon
-                points="16,2 29,9.5 29,22.5 16,30 3,22.5 3,9.5"
-                stroke="currentColor"
-                strokeWidth="2"
-              />
-              <polygon points="16,8 23,19.5 9,19.5" fill="currentColor" />
-            </svg>
+              className="pointer-events-none absolute inset-0 rounded-full border border-white/30 animate-cc-ring"
+            />
           )}
-        </motion.button>
+          <motion.button
+            type="button"
+            aria-label={open ? "Close assistant" : "Open assistant"}
+            aria-expanded={open}
+            onClick={() => setOpen((p) => !p)}
+            whileHover={{ scale: 1.06 }}
+            whileTap={{ scale: 0.94 }}
+            className="relative w-12 h-12 rounded-full bg-[#111111]/95 border border-white/[0.18] backdrop-blur-xl text-[#f4f4f2] flex items-center justify-center shadow-[0_12px_36px_rgba(0,0,0,0.55)] hover:border-white/40 transition-colors"
+          >
+            {open ? (
+              <X size={18} aria-hidden="true" />
+            ) : (
+              <svg
+                viewBox="0 0 100 100"
+                fill="currentColor"
+                aria-hidden="true"
+                className="w-5 h-5"
+              >
+                <polygon points="50,4 11,26.5 34,50" />
+                <polygon points="50,4 89,26.5 66,50" />
+                <polygon points="50,18 76,68 24,68" />
+                <polygon points="14,76 86,76 50,96" />
+              </svg>
+            )}
+          </motion.button>
+        </div>
       </div>
     </div>
   );
@@ -416,10 +422,14 @@ export const MotionProvider = ({ children }: { children: ReactNode }) => {
     detectChapter();
     window.addEventListener("scroll", detectChapter, { passive: true });
     window.addEventListener("resize", detectChapter, { passive: true });
-    const t = setTimeout(detectChapter, 120);
+    const t1 = setTimeout(detectChapter, 120);
+    const t2 = setTimeout(detectChapter, 450);
+    window.addEventListener("hashchange", detectChapter);
 
     return () => {
-      clearTimeout(t);
+      clearTimeout(t1);
+      clearTimeout(t2);
+      window.removeEventListener("hashchange", detectChapter);
       window.removeEventListener("scroll", detectChapter);
       window.removeEventListener("resize", detectChapter);
     };
@@ -534,7 +544,7 @@ export const Reveal = ({
       animate={
         shown
           ? { opacity: 1, scale: 1, x: 0, y: 0 }
-          : { opacity: 0.25, scale: 0.99, ...offset }
+          : { opacity: 0.92, scale: 0.995, ...offset }
       }
       transition={{
         duration: 0.42,

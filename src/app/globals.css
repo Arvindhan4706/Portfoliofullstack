@@ -177,7 +177,7 @@ select option {
 /* Header tone adaptation */
 .ts-header-brand {
   color: #f4f4f2;
-  transition: color 0.45s var(--ease);
+  transition: color 0.3s var(--ease);
 }
 html[data-tone-state="light"] .ts-header-brand {
   color: #0b0b0b;
@@ -187,12 +187,19 @@ html[data-tone-state="light"] .ts-header-brand {
   border: 1px solid rgba(255, 255, 255, 0.12);
   background-color: rgba(14, 14, 14, 0.76);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
-  transition: background-color 0.45s var(--ease), border-color 0.45s var(--ease), box-shadow 0.45s var(--ease);
+  transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
 }
 html[data-tone-state="light"] .ts-nav-capsule {
   border-color: rgba(0, 0, 0, 0.1);
-  background-color: rgba(255, 255, 255, 0.82);
+  background-color: rgba(255, 255, 255, 0.85);
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+}
+
+.ts-nav-hover-bg {
+  background-color: rgba(255, 255, 255, 0.09);
+}
+html[data-tone-state="light"] .ts-nav-hover-bg {
+  background-color: rgba(0, 0, 0, 0.06);
 }
 
 .ts-nav-link {
@@ -217,7 +224,7 @@ html[data-tone-state="light"] .ts-nav-link-active {
 
 .ts-nav-pill-bg {
   background-color: #f4f4f2;
-  transition: background-color 0.45s var(--ease);
+  transition: background-color 0.3s var(--ease);
 }
 html[data-tone-state="light"] .ts-nav-pill-bg {
   background-color: #0b0b0b;
@@ -226,7 +233,7 @@ html[data-tone-state="light"] .ts-nav-pill-bg {
 .ts-header-cta {
   background-color: #f4f4f2;
   color: #000000;
-  transition: background-color 0.45s var(--ease), color 0.45s var(--ease), transform 0.2s var(--ease);
+  transition: background-color 0.3s var(--ease), color 0.3s var(--ease), transform 0.2s var(--ease);
 }
 html[data-tone-state="light"] .ts-header-cta {
   background-color: #0b0b0b;
@@ -382,12 +389,89 @@ html[data-tone-state="light"] .cursor-pill {
   animation: marqueeDown 42s linear infinite;
 }
 
+/* Signature teseract.in ambient keyframes */
+@keyframes ftSpin {
+  from {
+    transform: translateX(-50%) rotate(0deg);
+  }
+  to {
+    transform: translateX(-50%) rotate(360deg);
+  }
+}
+
+@keyframes fdrWarm {
+  0%, 100% {
+    opacity: 0.82;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.07);
+  }
+}
+
+@keyframes svcFloat {
+  0%, 100% {
+    transform: rotate(-3.5deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(-4.5deg) translateY(-6px);
+  }
+}
+
+@keyframes svcWiggle {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-4deg);
+  }
+  75% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes ccRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+.animate-ft-spin {
+  animation: ftSpin 56s linear infinite;
+}
+
+.animate-fdr-warm {
+  animation: fdrWarm 7s ease-in-out infinite;
+}
+
+.animate-svc-float {
+  animation: svcFloat 6s ease-in-out infinite;
+}
+
+.group:hover .svc-folder {
+  animation: svcWiggle 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-cc-ring {
+  animation: ccRing 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
   .animate-marquee-left,
   .animate-marquee-right,
   .animate-marquee-up,
-  .animate-marquee-down {
+  .animate-marquee-down,
+  .animate-ft-spin,
+  .animate-fdr-warm,
+  .animate-svc-float,
+  .animate-cc-ring {
     animation: none;
   }
   .tone-veil {

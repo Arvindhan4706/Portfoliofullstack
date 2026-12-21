@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
+import { ApproachView } from "@/components/sections/ApproachView";
 import { Experience } from "@/components/sections/Experience";
-import { AgencySection } from "@/components/sections/AgencySection";
 import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Our Approach",
-  description: `Approach, engineering leadership, and client delivery journey of ${siteConfig.name} — NEXORA DIGITAL.`,
+  description: `How an idea becomes a real product — the 9-step approach, leadership, and verified engineering journey of ${siteConfig.name} and NEXORA DIGITAL.`,
 };
 
 export default function ExperiencePage() {
   return (
-    <div className="pt-20 bg-black">
-      <AgencySection />
+    <div className="bg-black">
+      <ApproachView />
       <Experience />
     </div>
   );

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="pt-20 bg-black">
+    <div className="bg-black">
       <Contact />
       <FaqSection />
     </div>

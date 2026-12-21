@@ -1,110 +1,111 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { siteConfig } from "@/data/site";
-import {
-  Reveal,
-  StaggerGrid,
-  StaggerItem,
-  ScrollParallax,
-  ScrollBeamDivider,
-} from "@/components/motion/MotionPrimitives";
+import { Reveal, RollText } from "@/components/motion/MotionPrimitives";
 
 export const metadata: Metadata = {
   title: "NEXORA DIGITAL",
   description: `NEXORA DIGITAL is the independent digital development practice of ${siteConfig.name}, building AI-powered applications, full-stack web platforms, and automation systems.`,
 };
 
+const pillars = [
+  {
+    num: "01",
+    label: "Product Engineering",
+    title: "Custom Web Platforms",
+    body: "High-contrast, performance-tuned websites and full-stack applications built for founders, industrial teams, and growing organizations.",
+  },
+  {
+    num: "02",
+    label: "Applied AI & Automation",
+    title: "Intelligent Workflows",
+    body: "Python and machine learning solutions, RAG assistants, chatbots, automation systems, and operational dashboards tailored to real workflows.",
+  },
+  {
+    num: "03",
+    label: "Execution",
+    title: "Understand → Launch",
+    body: "Structured end-to-end delivery from technical architecture and UI/UX design to testing, deployment, and ongoing iteration.",
+  },
+];
+
 export default function NexoraPage() {
   return (
-    <div className="flex-1 pt-20 bg-black">
-      <section className="py-20 lg:py-24 border-b border-outline-variant bg-gradient-to-br from-primary-container/25 via-surface to-surface">
-        <ScrollParallax yOffset={[18, -18]}>
-          <Reveal className="max-w-7xl mx-auto px-6 flex flex-col gap-4">
-          <span className="font-label text-[11px] tracking-[0.08em] text-tertiary uppercase">
-            INDEPENDENT PRACTICE // {siteConfig.name}
-          </span>
-          <h1 className="font-display text-5xl sm:text-7xl md:text-[96px] md:leading-[92px] text-on-surface uppercase">
-            NEXORA DIGITAL
-          </h1>
-          <p className="font-headline text-2xl md:text-4xl font-bold text-on-primary-container">
-            Digital Experiences. Intelligent Engineering.
-          </p>
-          <p className="font-body text-base md:text-lg text-on-surface-variant max-w-prose leading-relaxed">
-            NEXORA DIGITAL is the independent digital development practice of{" "}
-            {siteConfig.name}, focused on building AI-powered applications,
-            full-stack web platforms, automation systems, chatbots, and
-            precision UI/UX solutions.
-          </p>
-          <div className="flex flex-wrap gap-4 pt-3">
+    <div className="flex-1">
+      <section
+        data-chapter="dark"
+        data-tone="dark"
+        className="relative bg-black text-[#f4f4f2] pt-36 pb-24 md:pt-44 md:pb-32 overflow-hidden"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(251,38,41,0.16)_0%,transparent_72%)]"
+        />
+        <div className="relative max-w-[1344px] mx-auto px-6 md:px-12 space-y-8">
+          <Reveal>
+            <span className="pill-label">Independent Practice · {siteConfig.name}</span>
+          </Reveal>
+          <Reveal delay={0.04}>
+            <h1 className="text-[52px] sm:text-[84px] md:text-[116px] font-light leading-[0.94] tracking-[-0.052em]">
+              NEXORA DIGITAL
+            </h1>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <p className="text-[22px] md:text-[28px] font-light text-[#f4f4f2]/85 max-w-2xl">
+              Digital Experiences. Intelligent Engineering.
+            </p>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <p className="text-[16px] md:text-[18px] font-light leading-[1.65] text-[#f4f4f2]/65 max-w-2xl">
+              NEXORA DIGITAL is the independent digital development practice of{" "}
+              {siteConfig.name}, focused on building AI-powered applications,
+              full-stack web platforms, automation systems, chatbots, and
+              tailor-made UI/UX solutions.
+            </p>
+          </Reveal>
+          <Reveal delay={0.14} className="flex flex-wrap gap-3 pt-2">
             <Link
               href="/contact"
-              className="px-6 py-3.5 rounded bg-gradient-to-r from-primary to-primary-container text-on-primary border border-primary font-label text-xs tracking-[0.06em] font-semibold uppercase transition-transform hover:scale-[1.02]"
+              className="group inline-flex items-center gap-2 rounded-full bg-[#f4f4f2] text-black px-7 py-4 text-[14px] font-medium hover:bg-white transition-transform hover:scale-[1.02]"
             >
-              Collaborate with Studio
+              <RollText>Collaborate with Studio</RollText>
+              <ArrowRight size={14} />
             </Link>
             <Link
               href="/projects"
-              className="px-6 py-3.5 rounded bg-surface-container border border-outline text-on-surface hover:border-primary font-label text-xs tracking-[0.06em] font-semibold uppercase transition-colors"
+              className="group inline-flex items-center gap-2 rounded-full border border-white/[0.16] bg-white/[0.04] px-7 py-4 text-[14px] text-[#f4f4f2] hover:border-white/35 transition-colors"
             >
-              View Studio Builds
+              <RollText>View Studio Builds</RollText>
             </Link>
-          </div>
           </Reveal>
-        </ScrollParallax>
+        </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-6">
-        <ScrollBeamDivider />
-      </div>
-
-      <section className="py-20 bg-surface-container-low border-b border-outline-variant">
-        <StaggerGrid className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-6">
-          <StaggerItem className="h-full">
-            <article className="bg-surface-container border border-outline-variant hover:border-primary/60 rounded-lg p-8 flex flex-col gap-3 h-full transition-colors">
-              <span className="font-label text-[10px] tracking-[0.1em] text-on-primary-container uppercase">
-                01 // PRODUCT ENGINEERING
-              </span>
-              <h2 className="font-headline text-2xl font-bold text-on-surface">
-                Custom Web Platforms
+      <section
+        data-chapter="light"
+        data-tone="light"
+        className="bg-white text-[#0b0b0b] py-24 md:py-32"
+      >
+        <div className="max-w-[1344px] mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+          {pillars.map((p) => (
+            <article
+              key={p.num}
+              className="rounded-[28px] border border-black/[0.1] bg-[#f4f4f2] p-8 flex flex-col gap-4"
+            >
+              <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.14em]">
+                <span className="text-[#fb2629] tabular-nums">{p.num}</span>
+                <span className="text-[#0b0b0b]/50">{p.label}</span>
+              </div>
+              <h2 className="text-[28px] font-light tracking-[-0.03em] text-[#0b0b0b]">
+                {p.title}
               </h2>
-              <p className="font-body text-sm text-on-surface-variant leading-relaxed">
-                High-contrast, performance-tuned websites and full-stack
-                applications built for founders, industrial teams, and growing
-                organizations.
+              <p className="text-[15px] font-light leading-[1.65] text-[#0b0b0b]/70">
+                {p.body}
               </p>
             </article>
-          </StaggerItem>
-
-          <StaggerItem className="h-full">
-            <article className="bg-surface-container border border-outline-variant hover:border-tertiary/60 rounded-lg p-8 flex flex-col gap-3 h-full transition-colors">
-              <span className="font-label text-[10px] tracking-[0.1em] text-tertiary uppercase">
-                02 // APPLIED AI &amp; AUTOMATION
-              </span>
-              <h2 className="font-headline text-2xl font-bold text-on-surface">
-                Intelligent Workflows
-              </h2>
-              <p className="font-body text-sm text-on-surface-variant leading-relaxed">
-                Python and machine learning solutions, chatbots, automation
-                systems, and operational dashboards tailored to real workflows.
-              </p>
-            </article>
-          </StaggerItem>
-
-          <StaggerItem className="h-full">
-            <article className="bg-surface-container border border-outline-variant hover:border-primary/60 rounded-lg p-8 flex flex-col gap-3 h-full transition-colors">
-              <span className="font-label text-[10px] tracking-[0.1em] text-on-primary-container uppercase">
-                03 // EXECUTION
-              </span>
-              <h2 className="font-headline text-2xl font-bold text-on-surface">
-                Discover → Deploy
-              </h2>
-              <p className="font-body text-sm text-on-surface-variant leading-relaxed">
-                Structured end-to-end delivery from technical architecture and
-                UI/UX design to testing and production release.
-              </p>
-            </article>
-          </StaggerItem>
-        </StaggerGrid>
+          ))}
+        </div>
       </section>
     </div>
   );

@@ -14,7 +14,7 @@ const navItems = [
   { name: "What We Create", href: "/services" },
   { name: "Our Approach", href: "/experience" },
   { name: "The Work", href: "/projects" },
-  { name: "Research", href: "/research" },
+  { name: "Client Stories", href: "/client-stories" },
 ];
 
 const drawerLinks = [
@@ -23,6 +23,7 @@ const drawerLinks = [
   { name: "What We Create", href: "/services" },
   { name: "Our Approach", href: "/experience" },
   { name: "The Work", href: "/projects" },
+  { name: "Client Stories", href: "/client-stories" },
   { name: "Research", href: "/research" },
   { name: "Tech Stack", href: "/tech-stack" },
   { name: "NEXORA DIGITAL", href: "/nexora" },
@@ -31,25 +32,21 @@ const drawerLinks = [
 
 export const BrandMark = ({ className = "w-6 h-6" }: { className?: string }) => (
   <svg
-    viewBox="0 0 32 32"
-    fill="none"
+    viewBox="0 0 100 100"
+    fill="currentColor"
     aria-hidden="true"
     className={className}
   >
-    <polygon
-      points="16,2 29,9.5 29,22.5 16,30 3,22.5 3,9.5"
-      stroke="currentColor"
-      strokeWidth="1.75"
-    />
-    <polygon points="16,8 23,19.5 9,19.5" fill="currentColor" />
-    <line x1="16" y1="2" x2="16" y2="8" stroke="currentColor" strokeWidth="1.4" />
-    <line x1="29" y1="22.5" x2="23" y2="19.5" stroke="currentColor" strokeWidth="1.4" />
-    <line x1="3" y1="22.5" x2="9" y2="19.5" stroke="currentColor" strokeWidth="1.4" />
+    <polygon points="50,4 11,26.5 34,50" />
+    <polygon points="50,4 89,26.5 66,50" />
+    <polygon points="50,18 76,68 24,68" />
+    <polygon points="14,76 86,76 50,96" />
   </svg>
 );
 
 export const Navbar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [hoveredHref, setHoveredHref] = useState<string | null>(null);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -92,22 +89,32 @@ export const Navbar = () => {
           </div>
         </Link>
 
-        {/* Center — Floating Capsule Navigation (inverts on light chapters!) */}
+        {/* Center — Floating Capsule Navigation with sliding hover + active pills */}
         <nav
           aria-label="Primary Navigation"
-          className="ts-nav-capsule hidden lg:flex items-center gap-1 rounded-full backdrop-blur-xl p-1.5"
+          onMouseLeave={() => setHoveredHref(null)}
+          className="ts-nav-capsule hidden lg:flex items-center gap-0.5 rounded-full backdrop-blur-xl p-1.5"
         >
           {navItems.map((item) => {
             const active = isActive(item.href);
+            const hovered = hoveredHref === item.href && !active;
             return (
               <Link
                 key={item.href}
                 href={item.href}
+                onMouseEnter={() => setHoveredHref(item.href)}
                 aria-current={active ? "page" : undefined}
                 className={`relative px-4 py-1.5 rounded-full text-[13px] tracking-[-0.01em] transition-colors duration-200 whitespace-nowrap ${
                   active ? "ts-nav-link-active font-medium" : "ts-nav-link"
                 }`}
               >
+                {hovered && (
+                  <motion.span
+                    layoutId="ts-nav-hover-pill"
+                    transition={{ type: "spring", stiffness: 520, damping: 38 }}
+                    className="ts-nav-hover-bg absolute inset-0 rounded-full -z-0"
+                  />
+                )}
                 {active && (
                   <motion.span
                     layoutId="ts-nav-active-pill"

@@ -3,8 +3,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, Plus } from "lucide-react";
+import { Mail, Plus, Sparkles } from "lucide-react";
 import { siteConfig } from "@/data/site";
+import { BrandMark } from "@/components/layout/Navbar";
 import { Reveal, STUDIO_EASE } from "@/components/motion/MotionPrimitives";
 
 const faqs = [
@@ -75,125 +76,114 @@ const faqs = [
 ];
 
 export const FaqSection = () => {
-  const [openIdx, setOpenIdx] = useState<number | null>(0);
+  const [openIdx, setOpenIdx] = useState<number | null>(null);
 
   return (
     <section
       id="faq"
       data-chapter="dark"
       data-tone="dark"
-      className="relative bg-black text-[#f4f4f2] py-24 md:py-36"
+      className="relative bg-black text-[#f4f4f2] rounded-t-[36px] md:rounded-t-[48px] -mt-8 z-10 py-24 md:py-32"
     >
-      <div className="max-w-[1344px] mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-        {/* Left Sticky Prompt Card */}
-        <Reveal className="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
+      <div className="max-w-[1344px] mx-auto px-6 md:px-12 space-y-12">
+        <Reveal className="space-y-4">
           <span className="pill-label">FAQs</span>
-          <h2 className="text-[44px] md:text-[56px] font-light leading-[1.05] tracking-[-0.04em] text-[#f4f4f2]">
+          <h2 className="text-[44px] md:text-[56px] font-light leading-[1.04] tracking-[-0.045em] text-[#f4f4f2]">
             Have questions?
           </h2>
-
-          <div className="space-y-2 pt-2">
-            <h3 className="text-[20px] font-normal tracking-[-0.02em] text-[#f4f4f2]">
-              Don&apos;t have everything figured out? That&apos;s okay.
-            </h3>
-            <p className="text-[15px] font-light leading-[1.6] text-[#f4f4f2]/65">
-              You don&apos;t need a perfect brief. Tell us what you have in
-              mind. We&apos;ll take it from there.
-            </p>
-          </div>
-
-          <div className="flex flex-col gap-3 pt-2">
-            <a
-              href={`mailto:${siteConfig.email}`}
-              className="group flex items-center justify-between gap-4 rounded-[16px] border border-white/[0.16] bg-white/[0.02] hover:bg-white/[0.06] hover:border-white/30 px-5 py-4 transition-all"
-            >
-              <div>
-                <div className="text-[14px] font-medium text-[#f4f4f2]">
-                  Email Us
-                </div>
-                <div className="text-[12px] text-[#f4f4f2]/55 mt-0.5">
-                  {siteConfig.email}
-                </div>
-              </div>
-              <ArrowUpRight
-                size={16}
-                className="text-[#f4f4f2]/50 group-hover:text-[#f4f4f2] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0"
-              />
-            </a>
-
-            <Link
-              href="/contact"
-              className="group flex items-center justify-between gap-4 rounded-[16px] border border-white/[0.16] bg-white/[0.02] hover:bg-white/[0.06] hover:border-white/30 px-5 py-4 transition-all"
-            >
-              <div>
-                <div className="text-[14px] font-medium text-[#f4f4f2]">
-                  Start a Project
-                </div>
-                <div className="text-[12px] text-[#f4f4f2]/55 mt-0.5">
-                  Tell us a little about your idea
-                </div>
-              </div>
-              <ArrowUpRight
-                size={16}
-                className="text-[#f4f4f2]/50 group-hover:text-[#f4f4f2] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0"
-              />
-            </Link>
-          </div>
         </Reveal>
 
-        {/* Right 16-Item Accordion */}
-        <div className="lg:col-span-8 flex flex-col gap-3">
-          {faqs.map((item, idx) => {
-            const isOpen = openIdx === idx;
-            return (
-              <div
-                key={item.q}
-                className={`rounded-[20px] border transition-colors ${
-                  isOpen
-                    ? "border-white/[0.22] bg-[#0e0e0e]"
-                    : "border-white/[0.1] bg-[#080808] hover:border-white/[0.18]"
-                }`}
-              >
-                <button
-                  type="button"
-                  id={`faq-q-${idx + 1}`}
-                  aria-expanded={isOpen}
-                  aria-controls={`faq-a-${idx + 1}`}
-                  onClick={() => setOpenIdx(isOpen ? null : idx)}
-                  className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left"
-                >
-                  <span className="text-[16px] md:text-[17px] font-light tracking-[-0.015em] text-[#f4f4f2]">
-                    {item.q}
-                  </span>
-                  <motion.span
-                    animate={{ rotate: isOpen ? 45 : 0 }}
-                    transition={{ duration: 0.22, ease: STUDIO_EASE }}
-                    className="w-7 h-7 rounded-full border border-white/[0.14] flex items-center justify-center text-[#f4f4f2]/70 shrink-0"
-                  >
-                    <Plus size={14} aria-hidden="true" />
-                  </motion.span>
-                </button>
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      id={`faq-a-${idx + 1}`}
-                      role="region"
-                      aria-labelledby={`faq-q-${idx + 1}`}
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.28, ease: STUDIO_EASE }}
-                      className="overflow-hidden"
-                    >
-                      <p className="px-6 pb-6 pt-1 text-[15px] font-light leading-[1.65] text-[#f4f4f2]/68 max-w-2xl">
-                        {item.a}
-                      </p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          {/* Sticky left card matching reference.mp4 Sheet 3 */}
+          <Reveal className="lg:col-span-4 lg:sticky lg:top-28">
+            <div className="rounded-[24px] border border-white/[0.12] bg-[#0a0a0a] p-7 space-y-5">
+              <div className="w-10 h-10 rounded-full bg-white/[0.06] border border-white/[0.14] flex items-center justify-center text-[#f4f4f2]">
+                <BrandMark className="w-5 h-5" />
               </div>
-            );
-          })}
+
+              <div className="space-y-2">
+                <h3 className="text-[19px] font-normal tracking-[-0.02em] text-[#f4f4f2]">
+                  Don&apos;t have everything figured out? That&apos;s okay.
+                </h3>
+                <p className="text-[14px] font-light leading-[1.6] text-[#f4f4f2]/62">
+                  You don&apos;t need a perfect brief. Tell us what you have in
+                  mind. We&apos;ll take it from there.
+                </p>
+              </div>
+
+              <div className="flex flex-col gap-2.5 pt-2">
+                <a
+                  href={`mailto:${siteConfig.email}`}
+                  className="inline-flex items-center justify-center gap-2 rounded-[14px] border border-white/[0.14] bg-white/[0.03] hover:bg-white/[0.08] px-4 py-3 text-[13px] font-medium text-[#f4f4f2] transition-colors"
+                >
+                  <Mail size={14} />
+                  <span>Email Us</span>
+                </a>
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center justify-center gap-2 rounded-[14px] border border-white/[0.14] bg-white/[0.03] hover:bg-[#f4f4f2] hover:text-black px-4 py-3 text-[13px] font-medium text-[#f4f4f2] transition-colors"
+                >
+                  <Sparkles size={14} />
+                  <span>Start a Project</span>
+                </Link>
+              </div>
+            </div>
+          </Reveal>
+
+          {/* Right 16-Item Accordion */}
+          <div className="lg:col-span-8 flex flex-col gap-2.5">
+            {faqs.map((item, idx) => {
+              const isOpen = openIdx === idx;
+              return (
+                <div
+                  key={item.q}
+                  className={`rounded-[16px] border transition-colors ${
+                    isOpen
+                      ? "border-white/[0.22] bg-[#0e0e0e]"
+                      : "border-white/[0.1] bg-[#080808] hover:border-white/[0.18]"
+                  }`}
+                >
+                  <button
+                    type="button"
+                    id={`faq-q-${idx + 1}`}
+                    aria-expanded={isOpen}
+                    aria-controls={`faq-a-${idx + 1}`}
+                    onClick={() => setOpenIdx(isOpen ? null : idx)}
+                    className="w-full px-6 py-4.5 flex items-center justify-between gap-4 text-left"
+                  >
+                    <span className="text-[15px] md:text-[16px] font-light tracking-[-0.015em] text-[#f4f4f2]">
+                      {item.q}
+                    </span>
+                    <motion.span
+                      animate={{ rotate: isOpen ? 45 : 0 }}
+                      transition={{ duration: 0.22, ease: STUDIO_EASE }}
+                      className="text-[#f4f4f2]/70 shrink-0"
+                    >
+                      <Plus size={16} aria-hidden="true" />
+                    </motion.span>
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        id={`faq-a-${idx + 1}`}
+                        role="region"
+                        aria-labelledby={`faq-q-${idx + 1}`}
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.26, ease: STUDIO_EASE }}
+                        className="overflow-hidden"
+                      >
+                        <p className="px-6 pb-5 pt-0.5 text-[14.5px] font-light leading-[1.65] text-[#f4f4f2]/68 max-w-2xl">
+                          {item.a}
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
