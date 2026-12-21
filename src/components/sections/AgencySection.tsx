@@ -12,7 +12,7 @@ export const AgencySection = () => {
       id="agency"
       data-chapter="light"
       data-tone="light"
-      className="relative bg-white text-[#0b0b0b] pt-24 md:pt-36 pb-28 md:pb-40 overflow-hidden"
+      className="relative bg-transparent text-[var(--ink)] pt-24 md:pt-36 pb-28 md:pb-40 overflow-hidden transition-colors duration-500"
     >
       <div className="max-w-[1344px] mx-auto px-6 md:px-12 flex flex-col gap-28 md:gap-40">
         {/* Part A — "A DIFFERENT KIND OF AGENCY." on pure white with astronaut + crimson brain centerpiece */}
@@ -29,8 +29,21 @@ export const AgencySection = () => {
           </Reveal>
 
           {/* Visual Stage: Astronaut + Red Brain + 4 Corner Callouts matching reference.mp4 Sheet 3 */}
-          <div className="relative min-h-[520px] md:min-h-[680px] flex items-center justify-center">
-            {/* Background pure-white seamless studio artwork */}
+          <div className="relative min-h-[520px] md:min-h-[680px] flex items-center justify-center -mt-4 md:-mt-12">
+            {/* Subtle L-shaped leader lines connecting 01–04 crosshairs toward the central artwork */}
+            <svg
+              viewBox="0 0 1344 680"
+              fill="none"
+              aria-hidden="true"
+              className="hidden lg:block pointer-events-none absolute inset-0 w-full h-full"
+            >
+              <path d="M 278 134 L 380 134 L 468 220" stroke="rgba(11,11,11,0.14)" strokeWidth="1" />
+              <path d="M 1066 164 L 964 164 L 866 240" stroke="rgba(11,11,11,0.14)" strokeWidth="1" />
+              <path d="M 278 552 L 372 552 L 468 462" stroke="rgba(11,11,11,0.14)" strokeWidth="1" />
+              <path d="M 1066 576 L 972 576 L 896 484" stroke="rgba(11,11,11,0.14)" strokeWidth="1" />
+            </svg>
+
+            {/* Pure-white seamless studio artwork melted into light veil via mix-blend-multiply */}
             <div className="relative w-full max-w-[920px] aspect-[3/2] mx-auto">
               <Image
                 src="/teseract/agency_astronaut_brain.jpg"
@@ -38,7 +51,7 @@ export const AgencySection = () => {
                 fill
                 sizes="(max-width: 1024px) 100vw, 920px"
                 loading="eager"
-                className="object-contain select-none pointer-events-none"
+                className="object-contain select-none pointer-events-none mix-blend-multiply"
               />
             </div>
 
@@ -164,7 +177,7 @@ export const AgencySection = () => {
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 loading="eager"
-                className="object-cover"
+                className="object-cover mix-blend-multiply"
               />
               {/* Seamless pure-white edge blend fading soft grey studio corners into #ffffff */}
               <div
@@ -176,7 +189,7 @@ export const AgencySection = () => {
                 }}
               />
             </div>
-            <div className="mt-2 pr-4 text-right text-[10px] tracking-[0.18em] uppercase text-[#0b0b0b]/40 leading-relaxed">
+            <div className="mt-2 pr-4 text-right text-[11px] italic tracking-[0.18em] uppercase text-[#0b0b0b]/45 leading-relaxed -rotate-6 origin-bottom-right">
               Listen.
               <br />
               Understand.

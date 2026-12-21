@@ -50,11 +50,17 @@ export const BelieveSection = () => {
       id="believe"
       data-chapter="dark"
       data-tone="dark"
-      className="relative bg-black text-[#f4f4f2] py-24 md:py-36 overflow-hidden"
+      className="relative bg-transparent text-[var(--ink)] py-24 md:py-36 overflow-hidden transition-colors duration-500"
     >
       <div className="max-w-[1344px] mx-auto px-6 md:px-12 flex flex-col gap-16 md:gap-24">
         <Reveal className="flex flex-col items-start gap-6">
-          <span className="pill-label">What We Believe</span>
+          <span className="inline-flex items-center gap-2.5 text-[12px] md:text-[13px] tracking-[0.06em] uppercase text-[var(--ink)]">
+            <span className="relative flex w-2.5 h-2.5 shrink-0">
+              <span className="animate-ts-pulse absolute inset-0 rounded-full bg-[#ff3b3b]" />
+              <span className="relative inline-flex w-2.5 h-2.5 rounded-full bg-[#ff3b3b] shadow-[0_0_12px_rgba(255,59,59,0.4)]" />
+            </span>
+            <span>What We Believe</span>
+          </span>
           <h2 className="text-[44px] sm:text-[68px] md:text-[88px] lg:text-[104px] font-light leading-[0.95] tracking-[-0.052em] text-[#f4f4f2] uppercase">
             Simple for people.
             <br />

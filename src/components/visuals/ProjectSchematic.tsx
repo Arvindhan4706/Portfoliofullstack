@@ -29,6 +29,7 @@ const fallbackScreenshotByVariant: Partial<Record<SchematicVariant, string>> = {
 interface ProjectSchematicProps {
   project: Project;
   priority?: boolean;
+  eager?: boolean;
   compact?: boolean;
   heightClass?: string;
 }
@@ -36,6 +37,7 @@ interface ProjectSchematicProps {
 export const ProjectSchematic = ({
   project,
   priority = false,
+  eager = false,
   compact = false,
   heightClass,
 }: ProjectSchematicProps) => {
@@ -58,6 +60,7 @@ export const ProjectSchematic = ({
           alt={`${project.title} live application preview`}
           fill
           priority={priority}
+          loading={priority ? undefined : eager ? "eager" : undefined}
           sizes="(max-width: 768px) 100vw, 50vw"
           className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
         />

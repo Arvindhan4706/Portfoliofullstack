@@ -11,7 +11,7 @@ export const FounderTeaser = () => {
       id="founder-teaser"
       data-chapter="light"
       data-tone="light"
-      className="relative bg-white text-[#0b0b0b] py-24 md:py-36 overflow-hidden border-b border-black/[0.08]"
+      className="relative bg-transparent text-[var(--ink)] py-24 md:py-36 overflow-hidden border-b border-black/[0.08] transition-colors duration-500"
     >
       {/* Clean 2-column editorial split matching reference.mp4 Sheet 3 */}
       <div className="max-w-[1344px] mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">

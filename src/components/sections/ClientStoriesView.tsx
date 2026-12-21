@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import { BrandMark } from "@/components/layout/Navbar";
-import { Reveal, RollText, STUDIO_EASE } from "@/components/motion/MotionPrimitives";
+import { CornerDots, Reveal, RollText, STUDIO_EASE } from "@/components/motion/MotionPrimitives";
 
 const experiencePoints = [
   { num: "01", text: "We communicate.", tint: "bg-white" },
@@ -21,7 +21,7 @@ export const ClientStoriesView = () => {
       <section
         data-chapter="dark"
         data-tone="dark"
-        className="relative bg-black text-[#f4f4f2] pt-36 pb-24 md:pt-44 md:pb-32 text-center"
+        className="relative bg-transparent text-[var(--ink)] pt-36 pb-24 md:pt-44 md:pb-32 text-center transition-colors duration-500"
       >
         <div className="max-w-4xl mx-auto px-6 space-y-6 flex flex-col items-center">
           <Reveal>
@@ -50,7 +50,7 @@ export const ClientStoriesView = () => {
         id="experience"
         data-chapter="light"
         data-tone="light"
-        className="relative bg-white text-[#0b0b0b] py-24 md:py-36"
+        className="relative bg-transparent text-[var(--ink)] py-24 md:py-36 transition-colors duration-500"
       >
         <div className="max-w-[1344px] mx-auto px-6 md:px-12 space-y-8">
           <Reveal className="text-center max-w-2xl mx-auto space-y-4 mb-10 flex flex-col items-center">
@@ -85,8 +85,9 @@ export const ClientStoriesView = () => {
           </div>
 
           {/* Rounded pill callout strip below 5 cards (Sheet 10) */}
-          <Reveal className="rounded-[24px] border border-black/[0.09] bg-[#f7f7f5] px-7 py-6 flex flex-col sm:flex-row sm:items-center gap-5 shadow-[0_12px_32px_-20px_rgba(0,0,0,0.12)]">
-            <span className="w-10 h-10 rounded-full bg-white border border-black/[0.08] flex items-center justify-center shrink-0">
+          <Reveal className="relative rounded-[24px] border border-black/[0.09] bg-[#f7f7f5] text-[#0b0b0b] px-7 py-6 flex flex-col sm:flex-row sm:items-center gap-5 shadow-[0_12px_32px_-20px_rgba(0,0,0,0.12)]">
+            <CornerDots />
+            <span className="relative z-[2] w-10 h-10 rounded-full bg-white border border-black/[0.08] flex items-center justify-center shrink-0">
               <BrandMark className="w-5 h-5 text-[#0b0b0b]" />
             </span>
             <p className="text-[18px] md:text-[22px] font-light tracking-[-0.02em] text-[#0b0b0b]/82">
@@ -99,8 +100,9 @@ export const ClientStoriesView = () => {
           </Reveal>
 
           {/* Horizontal "Worked with us?" bar matching Sheet 10 */}
-          <Reveal className="rounded-[24px] border border-black/[0.09] bg-white px-7 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-6 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.14)]">
-            <div className="flex items-center gap-4">
+          <Reveal className="relative rounded-[24px] border border-black/[0.09] bg-white text-[#0b0b0b] px-7 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-6 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.14)]">
+            <CornerDots />
+            <div className="relative z-[2] flex items-center gap-4">
               <span className="w-10 h-10 rounded-full bg-[#f4f4f2] flex items-center justify-center shrink-0">
                 <BrandMark className="w-5 h-5 text-[#0b0b0b]" />
               </span>

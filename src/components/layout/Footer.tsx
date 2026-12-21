@@ -8,7 +8,6 @@ import { siteConfig } from "@/data/site";
 import { projects } from "@/data/projects";
 import { BrandMark } from "@/components/layout/Navbar";
 import { RollText } from "@/components/motion/MotionPrimitives";
-import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
 const footerNav = [
   { name: "Home", href: "/" },
@@ -30,18 +29,16 @@ const footerServices = [
   { name: "AI", href: "/services#ai-automation" },
 ];
 
-const arcProjects = projects.filter((p) => Boolean(p.image)).slice(0, 12);
+const wheelProjects = projects.filter((p) => Boolean(p.image));
 
-// Symmetric orbital semi-circle angles (degrees around bottom center)
-const ARC_ANGLES = [-76, -60, -44, -28, -12, 12, 28, 44, 60, 76];
+// 12 spokes spaced every 15deg from 0deg to 165deg, each holding 2 opposite cards = 24 cards full 360° wheel
+const WHEEL_SPOKES = Array.from({ length: 12 }, (_, i) => i * 15);
 
 export const Footer = () => {
   const year = new Date().getFullYear();
   const pathname = usePathname();
   const isContactPage = pathname === "/contact";
-  const prefersReduced = usePrefersReducedMotion();
   const [localTime, setLocalTime] = useState("");
-  const [arcOffset, setArcOffset] = useState(0);
 
   useEffect(() => {
     const tick = () => {
@@ -62,34 +59,21 @@ export const Footer = () => {
     return () => clearInterval(id);
   }, []);
 
-  useEffect(() => {
-    if (prefersReduced || isContactPage || arcProjects.length === 0) return;
-    const id = setInterval(() => {
-      setArcOffset((prev) => (prev + 1) % arcProjects.length);
-    }, 3400);
-    return () => clearInterval(id);
-  }, [prefersReduced, isContactPage]);
-
   return (
     <footer
       id="footer"
       data-chapter="dark"
       data-tone="dark"
-      className="relative bg-black text-[#f4f4f2] pt-14 md:pt-20 pb-20 overflow-hidden no-print"
+      className="relative ft-sheet text-[#f4f4f2] pt-14 md:pt-20 pb-20 no-print"
     >
-      {/* Subtle diagonal soft studio light beam across footer top */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -left-24 w-[680px] h-[480px] rotate-[-22deg] bg-[linear-gradient(180deg,rgba(255,255,255,0.06)_0%,rgba(255,255,255,0.015)_50%,transparent_100%)] blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-0 right-0 w-[520px] h-[420px] bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.045)_0%,transparent_68%)]"
-      />
+      {/* Subtle 45deg diagonal light streaks mirroring teseract.in .ft__streak */}
+      <span aria-hidden="true" className="ft-streak left-[12%]" />
+      <span aria-hidden="true" className="ft-streak left-[44%] opacity-[0.035]" />
+      <span aria-hidden="true" className="ft-streak left-[74%] opacity-[0.04]" />
 
-      <div className="relative max-w-[1344px] mx-auto px-6 md:px-12 flex flex-col gap-12">
+      <div className="relative z-10 max-w-[1344px] mx-auto px-6 md:px-12 flex flex-col gap-12">
         {isContactPage ? (
-          /* Contact page giant spaced wordmark footer variant (reference.mp4 Sheet 10) */
+          /* Contact page giant single-line spaced wordmark footer variant (reference.mp4 Sheet 10) */
           <div className="pt-4 pb-8 flex flex-col gap-10">
             <div className="flex items-center justify-between text-[12px] tracking-[0.06em] text-[#f4f4f2]/55">
               <span className="tabular-nums">
@@ -110,51 +94,73 @@ export const Footer = () => {
             </div>
           </div>
         ) : (
-          /* Standard page orbital semi-circle project arc CTA (reference.mp4 Sheets 4, 6, 7, 8, 9, 10) */
-          <div className="relative min-h-[420px] sm:min-h-[480px] md:min-h-[540px] flex flex-col items-center justify-end pb-6 pt-28 md:pt-36 overflow-hidden">
-            {/* Orbital curved arc of rounded-square project preview cards */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute top-[18%] sm:top-[12%] md:top-[10%] left-1/2 -translate-x-1/2 w-[900px] sm:w-[1100px] md:w-[1260px] h-[520px]"
-            >
-              {ARC_ANGLES.map((angleDeg, idx) => {
-                const rad = ((angleDeg - 90) * Math.PI) / 180;
-                const radiusX = 430;
-                const radiusY = 300;
-                const x = Math.cos(rad) * radiusX;
-                const y = Math.sin(rad) * radiusY;
-                const proj = arcProjects[(idx + arcOffset) % arcProjects.length];
-                if (!proj?.image) return null;
-                const edgeFade = Math.abs(angleDeg) > 62 ? 0.55 : Math.abs(angleDeg) > 40 ? 0.85 : 1;
-                return (
-                  <Link
-                    key={`${idx}-${proj.slug}`}
-                    href={`/projects/${proj.slug}`}
-                    tabIndex={-1}
-                    style={{
-                      transform: `translate(-50%, -50%) translate(${x}px, ${y + 295}px) rotate(${angleDeg * 0.88}deg)`,
-                      opacity: edgeFade,
-                    }}
-                    className="pointer-events-auto absolute left-1/2 top-0 w-[68px] h-[68px] sm:w-[88px] sm:h-[88px] md:w-[104px] md:h-[104px] rounded-[18px] md:rounded-[22px] overflow-hidden border border-white/[0.16] bg-[#141414] shadow-[0_18px_40px_rgba(0,0,0,0.85)] transition-all duration-700 ease-out hover:scale-110 hover:z-20 hover:opacity-100 hover:border-white/45"
-                  >
-                    <Image
-                      src={proj.image}
-                      alt={proj.title}
-                      fill
-                      sizes="110px"
-                      className="object-cover object-top"
-                    />
-                  </Link>
-                );
-              })}
-              {/* Subtle radial glow beneath cards */}
-              <div className="absolute left-1/2 top-[280px] -translate-x-1/2 -translate-y-1/2 w-[560px] h-[240px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(247,168,88,0.12)_0%,rgba(255,255,255,0.03)_45%,transparent_72%)]" />
+          /* Continuous 360-degree rotating Ferris-wheel card ring (24 cards, zero top gap!) */
+          <div className="relative min-h-[430px] sm:min-h-[490px] md:min-h-[550px] flex flex-col items-center justify-end pb-8 pt-36 md:pt-44 overflow-hidden -mx-6 md:-mx-12 px-6 md:px-12">
+            <div className="ft-wheel-wrap">
+              <div className="ft-wheel">
+                {WHEEL_SPOKES.map((angle, i) => {
+                  const topProj = wheelProjects[i % wheelProjects.length];
+                  const botProj =
+                    wheelProjects[(i + 7) % wheelProjects.length];
+                  if (!topProj?.image || !botProj?.image) return null;
+                  return (
+                    <div
+                      key={angle}
+                      style={{ transform: `rotate(${angle}deg)` }}
+                      className="pointer-events-none absolute top-0 left-1/2 w-[96px] md:w-[110px] h-full -ml-[48px] md:-ml-[55px] flex flex-col justify-between items-center"
+                    >
+                      <Link
+                        href={`/projects/${topProj.slug}`}
+                        tabIndex={-1}
+                        aria-label={topProj.title}
+                        className="pointer-events-auto relative block w-[96px] h-[96px] md:w-[110px] md:h-[110px] rounded-[20px] md:rounded-[22px] overflow-hidden border border-white/[0.12] bg-[#141414] shadow-[0_18px_40px_rgba(0,0,0,0.8)] transition-transform duration-300 hover:scale-110 hover:border-white/45"
+                      >
+                        <Image
+                          src={topProj.image}
+                          alt={topProj.title}
+                          fill
+                          sizes="110px"
+                          loading="eager"
+                          className="object-cover object-top"
+                        />
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 to-transparent"
+                        />
+                      </Link>
+                      <Link
+                        href={`/projects/${botProj.slug}`}
+                        tabIndex={-1}
+                        aria-label={botProj.title}
+                        className="pointer-events-auto relative block w-[96px] h-[96px] md:w-[110px] md:h-[110px] rounded-[20px] md:rounded-[22px] overflow-hidden border border-white/[0.12] bg-[#141414] shadow-[0_18px_40px_rgba(0,0,0,0.8)] rotate-180 transition-transform duration-300 hover:scale-110 hover:border-white/45"
+                      >
+                        <Image
+                          src={botProj.image}
+                          alt={botProj.title}
+                          fill
+                          sizes="110px"
+                          loading="eager"
+                          className="object-cover object-top"
+                        />
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 to-transparent"
+                        />
+                      </Link>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
 
-            {/* Bottom fade mask framing the arc smoothly into pitch black */}
+            {/* Warm radial center glow + smooth bottom fade mask */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black via-black/85 to-transparent"
+              className="pointer-events-none absolute left-1/2 bottom-12 -translate-x-1/2 w-[560px] h-[260px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(247,168,88,0.1)_0%,rgba(255,255,255,0.03)_45%,transparent_72%)]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black via-black/90 to-transparent z-[2]"
             />
 
             {/* Centered Clock + Headline + White Start a Project Pill */}

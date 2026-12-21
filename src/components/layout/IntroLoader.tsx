@@ -5,11 +5,12 @@ import { motion, AnimatePresence } from "framer-motion";
 import { siteConfig } from "@/data/site";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
-const SESSION_KEY = "nexora_intro_seen_v1";
+const SESSION_KEY = "nexora_intro_seen_v2";
 
 /**
- * 4-piece geometric faceted mark (visually inspired by solid geometric prism marks)
- * assembled during the intro splash and used across header/footer/hero/assistant.
+ * Horizontal dock assembly splash matching teseract.in .tsi__lock:
+ * 4-facet solid prism starts centered and glides left as the stacked wordmark reveals,
+ * then the veil lifts upward with a soft gradient tail.
  */
 export const IntroLoader = () => {
   const prefersReduced = usePrefersReducedMotion();
@@ -25,7 +26,7 @@ export const IntroLoader = () => {
     }
 
     const showTimer = window.setTimeout(() => setVisible(true), 0);
-    const hideTimer = window.setTimeout(() => setVisible(false), 2150);
+    const hideTimer = window.setTimeout(() => setVisible(false), 2300);
     return () => {
       window.clearTimeout(showTimer);
       window.clearTimeout(hideTimer);
@@ -33,7 +34,6 @@ export const IntroLoader = () => {
   }, [prefersReduced]);
 
   const dismiss = () => setVisible(false);
-
   const brandLetters = siteConfig.name.toUpperCase().split("");
 
   return (
@@ -42,93 +42,101 @@ export const IntroLoader = () => {
         <motion.div
           role="dialog"
           aria-label="Loading portfolio"
-          initial={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } }}
-          className="fixed inset-0 z-[400] bg-black text-[#f4f4f2] flex flex-col items-center justify-center overflow-hidden select-none"
+          initial={{ y: 0 }}
+          exit={{
+            y: "-100%",
+            transition: { duration: 0.6, ease: [0.76, 0, 0.24, 1] },
+          }}
+          className="fixed inset-0 z-[400] bg-black text-[#f4f4f2] flex items-center justify-center overflow-visible select-none"
         >
-          {/* Expanding orbital rings */}
-          <motion.div
+          {/* 120px soft bottom gradient tail while lifting like a cinema curtain */}
+          <div
             aria-hidden="true"
-            initial={{ scale: 0.45, opacity: 0 }}
-            animate={{ scale: [0.45, 1.35, 1.9], opacity: [0, 0.35, 0] }}
-            transition={{ duration: 1.85, ease: [0.22, 1, 0.36, 1], times: [0, 0.45, 1] }}
-            className="pointer-events-none absolute w-[260px] h-[260px] rounded-full border border-white/25"
-          />
-          <motion.div
-            aria-hidden="true"
-            initial={{ scale: 0.35, opacity: 0 }}
-            animate={{ scale: [0.35, 1.15, 1.55], opacity: [0, 0.22, 0] }}
-            transition={{ duration: 1.7, delay: 0.16, ease: [0.22, 1, 0.36, 1], times: [0, 0.45, 1] }}
-            className="pointer-events-none absolute w-[260px] h-[260px] rounded-full border border-[#fb2629]/40"
+            className="pointer-events-none absolute left-0 right-0 top-full h-[120px] bg-gradient-to-b from-black to-transparent"
           />
 
-          {/* Assembling 4-facet solid geometric prism mark */}
-          <div className="relative w-20 h-20 mb-7">
-            <svg
-              viewBox="0 0 100 100"
-              fill="currentColor"
-              aria-hidden="true"
-              className="w-full h-full overflow-visible"
+          {/* 320px radial silver studio light bloom */}
+          <motion.div
+            aria-hidden="true"
+            initial={{ opacity: 0, scale: 1.8 }}
+            animate={{ opacity: [0, 1, 0.65], scale: [1.8, 1, 1.15] }}
+            transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
+            className="pointer-events-none absolute left-1/2 top-1/2 -ml-[160px] -mt-[160px] w-[320px] h-[320px] rounded-full bg-[radial-gradient(closest-side,rgba(244,244,242,0.12),rgba(244,244,242,0.035)_50%,transparent)]"
+          />
+
+          {/* Horizontal Lockup: prism docks left, stacked wordmark reveals right */}
+          <div className="relative flex items-center gap-4 sm:gap-5 px-6">
+            <motion.div
+              initial={{ x: 96, scale: 1.45, opacity: 0 }}
+              animate={{ x: 0, scale: 1, opacity: 1 }}
+              transition={{
+                opacity: { duration: 0.35, ease: [0.22, 1, 0.36, 1] },
+                x: { duration: 0.75, delay: 0.35, ease: [0.22, 1, 0.36, 1] },
+                scale: { duration: 0.75, delay: 0.35, ease: [0.22, 1, 0.36, 1] },
+              }}
+              className="relative w-11 h-11 sm:w-14 sm:h-14 shrink-0"
             >
-              {/* Top-left facet */}
-              <motion.polygon
-                points="50,4 11,26.5 34,50"
-                initial={{ x: -24, y: -20, opacity: 0 }}
-                animate={{ x: 0, y: 0, opacity: 1 }}
-                transition={{ duration: 0.58, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-              />
-              {/* Top-right facet */}
-              <motion.polygon
-                points="50,4 89,26.5 66,50"
-                initial={{ x: 24, y: -20, opacity: 0 }}
-                animate={{ x: 0, y: 0, opacity: 1 }}
-                transition={{ duration: 0.58, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-              />
-              {/* Center bright triangle core */}
-              <motion.polygon
-                points="50,18 76,68 24,68"
-                initial={{ scale: 0.2, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                style={{ transformOrigin: "50px 50px" }}
-                transition={{ duration: 0.62, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              />
-              {/* Bottom facet */}
-              <motion.polygon
-                points="14,76 86,76 50,96"
-                initial={{ y: 26, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.58, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              />
-            </svg>
-          </div>
-
-          {/* Staggered letter reveal wordmark */}
-          <div className="flex flex-col items-center gap-2">
-            <div className="flex items-center overflow-hidden">
-              {brandLetters.map((ch, idx) => (
-                <motion.span
-                  key={`${ch}-${idx}`}
-                  initial={{ y: 22, opacity: 0 }}
+              <svg
+                viewBox="0 0 100 100"
+                fill="currentColor"
+                aria-hidden="true"
+                className="w-full h-full overflow-visible"
+              >
+                <motion.polygon
+                  points="50,4 11,26.5 34,50"
+                  initial={{ x: -16, y: -14, opacity: 0 }}
+                  animate={{ x: 0, y: 0, opacity: 1 }}
+                  transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+                />
+                <motion.polygon
+                  points="50,4 89,26.5 66,50"
+                  initial={{ x: 16, y: -14, opacity: 0 }}
+                  animate={{ x: 0, y: 0, opacity: 1 }}
+                  transition={{ duration: 0.42, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+                />
+                <motion.polygon
+                  points="50,18 76,68 24,68"
+                  initial={{ scale: 0.3, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  style={{ transformOrigin: "50px 50px" }}
+                  transition={{ duration: 0.45, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+                />
+                <motion.polygon
+                  points="14,76 86,76 50,96"
+                  initial={{ y: 18, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
-                  transition={{
-                    duration: 0.42,
-                    delay: 0.45 + idx * 0.032,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  className="text-[18px] sm:text-[22px] font-medium tracking-[0.26em] uppercase"
-                >
-                  {ch === " " ? "\u00A0" : ch}
-                </motion.span>
-              ))}
+                  transition={{ duration: 0.42, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+                />
+              </svg>
+            </motion.div>
+
+            <div className="flex flex-col items-start overflow-hidden">
+              <div className="flex items-center overflow-hidden">
+                {brandLetters.map((ch, idx) => (
+                  <motion.span
+                    key={`${ch}-${idx}`}
+                    initial={{ y: 18, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    transition={{
+                      duration: 0.38,
+                      delay: 0.72 + idx * 0.028,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="text-[19px] sm:text-[26px] font-medium tracking-[0.26em] uppercase leading-none"
+                  >
+                    {ch === " " ? "\u00A0" : ch}
+                  </motion.span>
+                ))}
+              </div>
+              <motion.span
+                initial={{ opacity: 0, x: -8 }}
+                animate={{ opacity: 0.58, x: 0 }}
+                transition={{ duration: 0.48, delay: 1.05, ease: [0.22, 1, 0.36, 1] }}
+                className="mt-2 text-[10px] sm:text-[11px] font-normal tracking-[0.32em] uppercase text-[#f4f4f2]"
+              >
+                NEXORA DIGITAL
+              </motion.span>
             </div>
-            <motion.span
-              initial={{ opacity: 0, letterSpacing: "0.4em" }}
-              animate={{ opacity: 0.55, letterSpacing: "0.32em" }}
-              transition={{ duration: 0.6, delay: 0.85, ease: [0.22, 1, 0.36, 1] }}
-              className="text-[10px] font-normal uppercase text-[#f4f4f2]"
-            >
-              NEXORA DIGITAL
-            </motion.span>
           </div>
 
           {/* Skip cue */}
@@ -138,7 +146,7 @@ export const IntroLoader = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 0.55 }}
             whileHover={{ opacity: 1 }}
-            transition={{ delay: 0.4 }}
+            transition={{ delay: 0.35 }}
             className="absolute bottom-8 text-[11px] tracking-[0.2em] uppercase text-[#f4f4f2] hover:text-white transition-colors"
           >
             Skip

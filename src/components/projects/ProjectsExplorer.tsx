@@ -3,7 +3,7 @@
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, ArrowUpRight, LayoutGrid, List, Search } from "lucide-react";
+import { ArrowRight, ArrowUpRight, LayoutGrid, List, Pause, Play, Search } from "lucide-react";
 import {
   projects,
   projectCategories,
@@ -36,6 +36,7 @@ export const ProjectsExplorer = () => {
   >("All Projects");
   const [searchQuery, setSearchQuery] = useState("");
   const [viewMode, setViewMode] = useState<"showcase" | "grid">("showcase");
+  const [tickerPaused, setTickerPaused] = useState(false);
 
   const filteredProjects = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -92,6 +93,37 @@ export const ProjectsExplorer = () => {
               <RollText>See the projects</RollText>
             </a>
           </Reveal>
+        </div>
+
+        {/* Horizontal project-name marquee ticker + PAUSE MOTION toggle (reference.mp4 Sheet 8) */}
+        <div className="mt-16 border-t border-b border-white/[0.08] py-3.5 flex items-center gap-4 px-6 md:px-12">
+          <div className="flex-1 overflow-hidden ts-marquee-mask">
+            <div
+              className="flex w-max animate-marquee-left items-center"
+              style={{
+                animationPlayState: tickerPaused ? "paused" : "running",
+                animationDuration: "42s",
+              }}
+            >
+              {[...projects, ...projects].map((p, idx) => (
+                <Link
+                  key={`${p.slug}-${idx}`}
+                  href={`/projects/${p.slug}`}
+                  className="text-[12px] md:text-[13px] font-light tracking-[0.04em] text-[#f4f4f2]/55 hover:text-[#f4f4f2] px-5 whitespace-nowrap transition-colors"
+                >
+                  {p.title}
+                </Link>
+              ))}
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => setTickerPaused((p) => !p)}
+            className="shrink-0 inline-flex items-center gap-1.5 rounded-[8px] border border-white/[0.14] bg-[#0e0e0e] px-3 py-1.5 text-[10px] font-medium tracking-[0.12em] uppercase text-[#f4f4f2]/80 hover:border-white/35 transition-colors"
+          >
+            {tickerPaused ? <Play size={10} /> : <Pause size={10} />}
+            <span>{tickerPaused ? "Play Motion" : "Pause Motion"}</span>
+          </button>
         </div>
       </section>
 
@@ -180,7 +212,11 @@ export const ProjectsExplorer = () => {
             </div>
           </div>
 
-          <div role="tablist" aria-label="Project Categories" className="flex flex-wrap gap-2 pb-4 border-b border-white/[0.1]">
+          <div
+            role="tablist"
+            aria-label="Project Categories"
+            className="sticky top-20 z-30 bg-black/85 backdrop-blur-xl py-3 -mx-6 px-6 md:-mx-12 md:px-12 flex flex-wrap gap-2 border-b border-white/[0.08]"
+          >
             {projectCategories.map((category) => {
               const active = selectedCategory === category;
               const count =
@@ -230,7 +266,7 @@ export const ProjectsExplorer = () => {
             </div>
           ) : viewMode === "showcase" ? (
             <div className="space-y-10">
-              {/* Lead full-width framed showcase card */}
+              {/* Lead full-width framed monitor showcase card */}
               {leadProject && (
                 <article className="space-y-4">
                   <Link
@@ -238,8 +274,15 @@ export const ProjectsExplorer = () => {
                     data-cursor="View Case Study"
                     className={`group block rounded-[24px] ${cardBackdrops[0]} p-6 sm:p-10 md:p-14 border border-white/[0.1]`}
                   >
-                    <div className="max-w-4xl mx-auto rounded-[16px] overflow-hidden shadow-[0_32px_70px_rgba(0,0,0,0.65)] border border-white/[0.12]">
-                      <ProjectSchematic project={leadProject} priority />
+                    <div className="max-w-4xl mx-auto">
+                      <div className="rounded-t-[16px] border-t-[8px] border-x-[8px] border-[#18181b] bg-[#18181b] overflow-hidden shadow-[0_32px_70px_rgba(0,0,0,0.68)]">
+                        <ProjectSchematic project={leadProject} priority />
+                      </div>
+                      {/* Minimal monitor chin bar */}
+                      <div className="h-5 rounded-b-[14px] bg-gradient-to-b from-[#232326] to-[#111113] border-t border-white/[0.08] flex items-center justify-center">
+                        <span className="w-10 h-1 rounded-full bg-white/15" />
+                      </div>
+                      <div className="mx-auto w-28 h-2 rounded-b-lg bg-gradient-to-b from-black/55 to-transparent blur-[2px]" />
                     </div>
                   </Link>
                   <div className="flex flex-wrap items-center justify-between gap-4 px-1">
@@ -273,8 +316,11 @@ export const ProjectsExplorer = () => {
                       data-cursor="View Case Study"
                       className={`group block rounded-[20px] ${cardBackdrops[(idx + 1) % cardBackdrops.length]} p-5 sm:p-8 border border-white/[0.1]`}
                     >
-                      <div className="rounded-[12px] overflow-hidden shadow-[0_24px_50px_rgba(0,0,0,0.58)] border border-white/[0.12]">
+                      <div className="rounded-t-[12px] border-t-[6px] border-x-[6px] border-[#18181b] bg-[#18181b] overflow-hidden shadow-[0_24px_50px_rgba(0,0,0,0.6)]">
                         <ProjectSchematic project={project} compact />
+                      </div>
+                      <div className="h-4 rounded-b-[10px] bg-gradient-to-b from-[#232326] to-[#111113] border-t border-white/[0.08] flex items-center justify-center">
+                        <span className="w-7 h-0.5 rounded-full bg-white/15" />
                       </div>
                     </Link>
                     <div className="flex items-center justify-between gap-4 px-1">
