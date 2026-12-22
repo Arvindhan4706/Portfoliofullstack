@@ -82,12 +82,12 @@
 }
 
 html {
-  background-color: #ffffff;
+  background-color: #000000;
   color: var(--ink);
 }
 
 body {
-  background-color: transparent;
+  background-color: #000000;
   color: var(--ink);
   font-family: var(--font-inter-tight), "Helvetica Neue", ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -101,7 +101,7 @@ body {
   color: #000000;
 }
 
-/* Full-viewport tone-veil cross-fade between Dark (#000) and Light (#fff) chapters */
+/* Pure obsidian Stitch canvas veil — stays dark everywhere for exact zip parity */
 .tone-veil {
   position: fixed;
   inset: -25vh 0 -25vh 0;
@@ -109,12 +109,10 @@ body {
   pointer-events: none;
   background: #000000;
   opacity: 1;
-  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity;
 }
 
 html[data-tone-state="light"] .tone-veil {
-  opacity: 0;
+  opacity: 1;
 }
 
 .font-display,
@@ -151,15 +149,15 @@ select option {
   color: var(--ink);
 }
 
-/* Adaptive pill label utility (dark & light chapters) */
+/* Adaptive pill label utility with flanking 4px dots (exact Stitch .pill-label) */
 .pill-label {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.55rem;
   border-radius: 9999px;
   border: 1px solid var(--line-3);
   background-color: rgba(255, 255, 255, 0.04);
-  padding: 0.42rem 0.95rem;
+  padding: 0.44rem 0.85rem;
   font-size: 11px;
   line-height: 1;
   font-weight: 500;
@@ -168,10 +166,126 @@ select option {
   color: var(--ink-2);
 }
 
+.pill-label::before,
+.pill-label::after {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background-color: currentColor;
+  opacity: 0.42;
+  flex-shrink: 0;
+}
+
 [data-tone="light"] .pill-label {
   background-color: rgba(0, 0, 0, 0.035);
   border-color: rgba(0, 0, 0, 0.14);
   color: rgba(11, 11, 11, 0.72);
+}
+
+/* Exact Stitch zip dark-obsidian beveled card & outer tray primitives */
+.ts-dark-frame {
+  border-radius: 36px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.018) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 0 1px rgba(255, 255, 255, 0.07);
+}
+@media (min-width: 768px) {
+  .ts-dark-frame {
+    border-radius: 44px;
+  }
+}
+
+.ts-dark-card {
+  border-radius: 26px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.025) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 0 0 1px rgba(255, 255, 255, 0.07),
+    0 24px 48px -28px rgba(0, 0, 0, 0.92);
+}
+
+.ts-fdr-silver {
+  background: linear-gradient(180deg, #ffffff 0%, #c8c8c4 62%, #8e8e8a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Override light-header inversion so navbar always matches obsidian dark Stitch zip */
+html[data-tone-state="light"] .ts-header-brand,
+html[data-tone-state="light"] .ts-nav-link {
+  color: rgba(244, 244, 242, 0.72) !important;
+}
+html[data-tone-state="light"] .ts-header-brand {
+  color: #f4f4f2 !important;
+}
+html[data-tone-state="light"] .ts-nav-capsule {
+  background: rgba(14, 14, 14, 0.78) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+html[data-tone-state="light"] .ts-nav-pill-bg {
+  background: #f4f4f2 !important;
+}
+html[data-tone-state="light"] .ts-nav-link-active {
+  color: #0b0b0b !important;
+}
+html[data-tone-state="light"] .ts-header-cta {
+  background: #f4f4f2 !important;
+  color: #0b0b0b !important;
+}
+html[data-tone-state="light"] .ts-nav-burger {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  color: #f4f4f2 !important;
+}
+
+/* Exact Stitch .svc-frame outer tray & recessed light card elevation */
+.ts-svc-frame {
+  border-radius: 36px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.042) 0%, rgba(0, 0, 0, 0.028) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 0 0 1px rgba(0, 0, 0, 0.055);
+}
+@media (min-width: 768px) {
+  .ts-svc-frame {
+    border-radius: 48px;
+  }
+}
+
+.ts-svc-shadow {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -24px 40px -32px rgba(0, 0, 0, 0.08),
+    0 0 0 1px rgba(0, 0, 0, 0.05),
+    0 24px 48px -30px rgba(0, 0, 0, 0.2);
+}
+
+/* Exact Stitch .faq__panel giant rounded sheet & beveled .faq-card */
+.ts-faq-panel {
+  border-radius: 48px;
+  background:
+    radial-gradient(70% 420px at 50% 0%, rgba(255, 255, 255, 0.034) 0%, rgba(255, 255, 255, 0) 100%),
+    #060606;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 -18px 50px -28px rgba(0, 0, 0, 0.35);
+}
+@media (min-width: 768px) {
+  .ts-faq-panel {
+    border-radius: 84px;
+  }
+}
+@media (min-width: 1280px) {
+  .ts-faq-panel {
+    border-radius: 120px;
+  }
+}
+
+.ts-faq-card {
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.086) 0%, rgba(255, 255, 255, 0.064) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 24px 48px -24px rgba(0, 0, 0, 0.9),
+    0 2px 4px rgba(0, 0, 0, 0.5);
 }
 
 /* Header tone adaptation */

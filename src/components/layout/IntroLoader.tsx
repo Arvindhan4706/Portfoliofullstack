@@ -82,27 +82,27 @@ export const IntroLoader = () => {
                 aria-hidden="true"
                 className="w-full h-full overflow-visible"
               >
-                <motion.polygon
-                  points="50,4 11,26.5 34,50"
-                  initial={{ x: -16, y: -14, opacity: 0 }}
-                  animate={{ x: 0, y: 0, opacity: 1 }}
-                  transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-                />
-                <motion.polygon
-                  points="50,4 89,26.5 66,50"
-                  initial={{ x: 16, y: -14, opacity: 0 }}
-                  animate={{ x: 0, y: 0, opacity: 1 }}
-                  transition={{ duration: 0.42, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-                />
-                <motion.polygon
-                  points="50,18 76,68 24,68"
-                  initial={{ scale: 0.3, opacity: 0 }}
+                <motion.path
+                  d="M50 0.73 L92.11 73.66 L7.89 73.66Z"
+                  initial={{ scale: 0.45, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
                   style={{ transformOrigin: "50px 50px" }}
-                  transition={{ duration: 0.45, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.44, ease: [0.22, 1, 0.36, 1] }}
                 />
-                <motion.polygon
-                  points="14,76 86,76 50,96"
+                <motion.path
+                  d="M6.14 24.03 L47.76 0 L6.14 55.27Z"
+                  initial={{ x: -18, y: -14, opacity: 0 }}
+                  animate={{ x: 0, y: 0, opacity: 1 }}
+                  transition={{ duration: 0.42, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+                />
+                <motion.path
+                  d="M66.81 8.41 L93.86 24.03 L93.86 72.09Z"
+                  initial={{ x: 18, y: -10, opacity: 0 }}
+                  animate={{ x: 0, y: 0, opacity: 1 }}
+                  transition={{ duration: 0.42, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+                />
+                <motion.path
+                  d="M8.38 75.97 L77.05 84.38 L50 100Z"
                   initial={{ y: 18, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
                   transition={{ duration: 0.42, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}

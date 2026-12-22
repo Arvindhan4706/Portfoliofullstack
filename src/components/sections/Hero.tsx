@@ -64,7 +64,7 @@ export const Hero = () => {
       id="hero"
       data-chapter="dark"
       data-tone="dark"
-      className="relative bg-transparent pt-28 md:pt-36 overflow-hidden"
+      className="relative bg-transparent pt-24 md:pt-[104px] overflow-hidden"
     >
       {/* Subtle radial studio vignette */}
       <div
@@ -72,9 +72,9 @@ export const Hero = () => {
         className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[1150px] h-[680px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.068)_0%,rgba(255,255,255,0.015)_42%,transparent_72%)]"
       />
 
-      <div className="relative max-w-[1100px] mx-auto px-6 flex flex-col items-center text-center pb-14 md:pb-20">
+      <div className="relative max-w-[1100px] mx-auto px-6 flex flex-col items-center text-center pb-8 md:pb-10">
         {/* Top-center rotating glass pill */}
-        <div className="inline-flex items-center gap-2.5 mb-8">
+        <div className="inline-flex items-center gap-2.5 mb-5">
           <span className="w-8 h-8 rounded-full bg-[#141414] border border-white/[0.14] flex items-center justify-center text-[#f4f4f2] shrink-0">
             <BrandMark className="w-4 h-4" />
           </span>
@@ -94,31 +94,31 @@ export const Hero = () => {
           </div>
         </div>
 
-        {/* Kicker */}
-        <span className="text-[11px] md:text-[12px] tracking-[0.22em] font-normal uppercase text-[#f4f4f2]/55 mb-5">
+        {/* Kicker — exact Stitch .hero__kicker */}
+        <span className="text-[12px] md:text-[13px] tracking-[0.16em] font-medium uppercase text-[#f4f4f2]/62 mb-4">
           Website Design &amp; Development Studio
         </span>
 
-        {/* Main H1 — exact Stitch Inter Tight 400 weight & tight tracking */}
-        <h1 className="text-[44px] sm:text-[64px] md:text-[76px] lg:text-[84px] font-normal leading-[0.98] tracking-[-0.045em] text-[#f4f4f2] max-w-[880px] text-balance">
+        {/* Main H1 — exact Stitch Inter Tight tight geometric display */}
+        <h1 className="text-[42px] sm:text-[62px] md:text-[74px] lg:text-[82px] font-normal leading-[0.96] tracking-[-0.048em] text-[#f4f4f2] max-w-[880px] text-balance">
           We don&apos;t build ordinary websites.
         </h1>
 
-        <p className="mt-7 text-[17px] md:text-[20px] font-light leading-[1.45] tracking-[-0.015em] text-[#f4f4f2]/90 max-w-xl">
+        <p className="mt-5 text-[16px] md:text-[19px] font-light leading-[1.42] tracking-[-0.015em] text-[#f4f4f2]/90 max-w-xl">
           We create interactive, thoughtful and tailor-made digital experiences
           for businesses that want to be different.
         </p>
 
-        <p className="mt-3 text-[14px] md:text-[15px] font-light leading-[1.6] text-[#f4f4f2]/55 max-w-lg">
+        <p className="mt-2.5 text-[13.5px] md:text-[14.5px] font-light leading-[1.55] text-[#f4f4f2]/55 max-w-lg">
           From the first idea to the final interaction, we design and build your
           digital presence around your business, your audience and your vision.
         </p>
 
         {/* CTA Buttons with + You micro-reveal and vertical text roll */}
-        <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           <Link
             href="/contact"
-            className="group inline-flex items-center gap-2.5 rounded-[16px] bg-[#f4f4f2] text-black px-5 sm:px-6 py-3.5 text-[15px] font-medium tracking-[-0.01em] hover:bg-white transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98]"
+            className="group inline-flex items-center gap-2.5 rounded-[16px] bg-[#f4f4f2] text-black px-5 sm:px-6 py-3 text-[14.5px] font-medium tracking-[-0.01em] hover:bg-white transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98]"
           >
             <span className="inline-flex items-center gap-0 group-hover:gap-1.5 transition-all duration-300">
               <span className="w-6 h-6 rounded-full bg-black text-[#f4f4f2] flex items-center justify-center transition-transform duration-300 group-hover:rotate-45 shrink-0">
@@ -132,14 +132,14 @@ export const Hero = () => {
           </Link>
           <Link
             href="/projects"
-            className="group inline-flex items-center justify-center rounded-[16px] border border-white/[0.16] bg-white/[0.04] text-[#f4f4f2] px-6 py-3.5 text-[15px] font-normal tracking-[-0.01em] hover:bg-white/[0.09] hover:border-white/30 transition-all duration-200"
+            className="group inline-flex items-center justify-center rounded-[16px] border border-white/[0.16] bg-white/[0.04] text-[#f4f4f2] px-6 py-3 text-[14.5px] font-normal tracking-[-0.01em] hover:bg-white/[0.09] hover:border-white/30 transition-all duration-200"
           >
             <RollText>Explore Our Work</RollText>
           </Link>
         </div>
 
         {/* Badge below buttons */}
-        <div className="mt-6 inline-flex items-center gap-2 text-[11px] tracking-[0.2em] uppercase text-[#f4f4f2]/45">
+        <div className="mt-4 inline-flex items-center gap-2 text-[10.5px] tracking-[0.2em] uppercase text-[#f4f4f2]/45">
           <span className="relative flex w-1.5 h-1.5">
             {!paused && (
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#ff3b3b] opacity-75" />

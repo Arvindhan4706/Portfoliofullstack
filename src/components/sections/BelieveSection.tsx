@@ -61,7 +61,7 @@ export const BelieveSection = () => {
             </span>
             <span>What We Believe</span>
           </span>
-          <h2 className="text-[44px] sm:text-[68px] md:text-[88px] lg:text-[104px] font-light leading-[0.95] tracking-[-0.052em] text-[#f4f4f2] uppercase">
+          <h2 className="text-[44px] sm:text-[68px] md:text-[88px] lg:text-[108px] font-light leading-[0.95] tracking-[-0.055em] text-[var(--ink)] uppercase">
             Simple for people.
             <br />
             Powerful for business.
@@ -190,6 +190,11 @@ export const BelieveSection = () => {
             </StaggerGrid>
           </div>
         </Reveal>
+
+        {/* Signature crimson progress accent rule matching Stitch home_3.png */}
+        <div aria-hidden="true" className="w-full h-[2px] bg-white/[0.08] overflow-hidden -mb-12">
+          <div className="h-full w-2/3 bg-gradient-to-r from-[#fb2629] via-[#ff3b3b] to-transparent" />
+        </div>
       </div>
     </section>
   );
