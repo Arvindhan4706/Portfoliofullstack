@@ -63,47 +63,49 @@ export const ClientStoriesView = () => {
             </p>
           </Reveal>
 
-          {/* 5-column horizontal bento row matching Sheet 10 */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-            {experiencePoints.map((pt, idx) => (
-              <motion.div
-                key={pt.num}
-                initial={{ opacity: 0.45, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: "some" }}
-                transition={{ duration: 0.38, delay: idx * 0.04, ease: STUDIO_EASE }}
-                className={`rounded-[20px] border border-black/[0.08] ${pt.tint} p-6 min-h-[210px] flex flex-col justify-between shadow-[0_8px_24px_-18px_rgba(0,0,0,0.12)]`}
-              >
-                <span className="text-[11px] tabular-nums text-[#0b0b0b]/45">
-                  <span className="text-[#0b0b0b] font-medium">{pt.num}</span> /05
-                </span>
-                <div className="text-[22px] font-light leading-[1.15] tracking-[-0.03em] text-[#0b0b0b]">
-                  {pt.text}
-                </div>
-              </motion.div>
-            ))}
+          {/* Unified rounded recessed outer frame wrapping 5 collaboration cards + callout (Stitch Sheet 10) */}
+          <div className="relative rounded-[32px] border border-black/[0.08] bg-[#f7f7f5] p-4 sm:p-6 md:p-7 space-y-5 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.16)]">
+            <CornerDots />
+            <div className="relative z-[2] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              {experiencePoints.map((pt, idx) => (
+                <motion.div
+                  key={pt.num}
+                  initial={{ opacity: 0.45, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: "some" }}
+                  transition={{ duration: 0.38, delay: idx * 0.04, ease: STUDIO_EASE }}
+                  className={`rounded-[20px] border border-black/[0.08] ${pt.tint} p-6 min-h-[210px] flex flex-col justify-between shadow-[0_8px_24px_-18px_rgba(0,0,0,0.12)]`}
+                >
+                  <span className="text-[11px] tabular-nums text-[#0b0b0b]/45">
+                    <span className="text-[#0b0b0b] font-medium">{pt.num}</span> /05
+                  </span>
+                  <div className="text-[22px] font-light leading-[1.15] tracking-[-0.03em] text-[#0b0b0b]">
+                    {pt.text}
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+
+            {/* Caption strip directly anchored inside the unified frame */}
+            <Reveal className="relative z-[2] rounded-[22px] border border-black/[0.07] bg-white/90 text-[#0b0b0b] px-6 py-5 flex flex-col sm:flex-row sm:items-center gap-4">
+              <span className="w-10 h-10 rounded-full bg-[#f4f4f2] border border-black/[0.08] flex items-center justify-center shrink-0">
+                <BrandMark className="w-5 h-5 text-[#0b0b0b]" />
+              </span>
+              <p className="text-[18px] md:text-[21px] font-light tracking-[-0.02em] text-[#0b0b0b]/84">
+                Because the best results happen when the client isn&apos;t just
+                watching the process.{" "}
+                <em className="italic underline decoration-wavy underline-offset-4 decoration-[#fb2629]/75 text-[#0b0b0b]">
+                  They&apos;re part of it.
+                </em>
+              </p>
+            </Reveal>
           </div>
 
-          {/* Rounded pill callout strip below 5 cards (Sheet 10) */}
-          <Reveal className="relative rounded-[24px] border border-black/[0.09] bg-[#f7f7f5] text-[#0b0b0b] px-7 py-6 flex flex-col sm:flex-row sm:items-center gap-5 shadow-[0_12px_32px_-20px_rgba(0,0,0,0.12)]">
-            <CornerDots />
-            <span className="relative z-[2] w-10 h-10 rounded-full bg-white border border-black/[0.08] flex items-center justify-center shrink-0">
-              <BrandMark className="w-5 h-5 text-[#0b0b0b]" />
-            </span>
-            <p className="text-[18px] md:text-[22px] font-light tracking-[-0.02em] text-[#0b0b0b]/82">
-              Because the best results happen when the client isn&apos;t just
-              watching the process.{" "}
-              <em className="italic underline underline-offset-4 decoration-black/30">
-                They&apos;re part of it.
-              </em>
-            </p>
-          </Reveal>
-
-          {/* Horizontal "Worked with us?" bar matching Sheet 10 */}
-          <Reveal className="relative rounded-[24px] border border-black/[0.09] bg-white text-[#0b0b0b] px-7 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-6 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.14)]">
+          {/* Centered floating "Worked with us?" bar matching Stitch Sheet 10 */}
+          <Reveal className="relative max-w-2xl mx-auto rounded-[28px] border border-black/[0.09] bg-white text-[#0b0b0b] px-7 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-6 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.16)]">
             <CornerDots />
             <div className="relative z-[2] flex items-center gap-4">
-              <span className="w-10 h-10 rounded-full bg-[#f4f4f2] flex items-center justify-center shrink-0">
+              <span className="w-10 h-10 rounded-full bg-[#f4f4f2] border border-black/[0.06] flex items-center justify-center shrink-0">
                 <BrandMark className="w-5 h-5 text-[#0b0b0b]" />
               </span>
               <div>
@@ -111,12 +113,12 @@ export const ClientStoriesView = () => {
                   Worked with us?
                 </div>
                 <div className="text-[13px] font-light text-[#0b0b0b]/58">
-                  We&apos;d love to hear what you thought. Verified reviews only.
+                  We&apos;d love to hear what you thought.
                 </div>
               </div>
             </div>
 
-            <div className="flex flex-col sm:items-end gap-1.5">
+            <div className="relative z-[2] flex flex-col sm:items-end gap-1.5">
               <a
                 href={`mailto:${siteConfig.email}?subject=Project%20Review%20%E2%80%94%20NEXORA%20DIGITAL`}
                 className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#0b0b0b] text-[#f4f4f2] px-7 py-3 text-[13px] font-medium hover:bg-black transition-transform hover:scale-[1.02]"

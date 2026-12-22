@@ -99,8 +99,8 @@ export const Hero = () => {
           Website Design &amp; Development Studio
         </span>
 
-        {/* Main H1 — exact teseract.in Inter Tight 600 weight & tight tracking */}
-        <h1 className="text-[44px] sm:text-[64px] md:text-[72px] lg:text-[82px] font-semibold leading-[0.95] tracking-[-0.05em] text-[#f4f4f2] max-w-[880px] text-balance">
+        {/* Main H1 — exact Stitch Inter Tight 400 weight & tight tracking */}
+        <h1 className="text-[44px] sm:text-[64px] md:text-[76px] lg:text-[84px] font-normal leading-[0.98] tracking-[-0.045em] text-[#f4f4f2] max-w-[880px] text-balance">
           We don&apos;t build ordinary websites.
         </h1>
 

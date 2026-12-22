@@ -62,7 +62,15 @@ const thinkChapters = [
 
 export const WhoWeAreView = () => {
   const [dismissed, setDismissed] = useState<string[]>([]);
+  const [activeJourney, setActiveJourney] = useState(0);
   const [localTime, setLocalTime] = useState("");
+
+  useEffect(() => {
+    const stepTimer = setInterval(() => {
+      setActiveJourney((prev) => (prev + 1) % journeySteps.length);
+    }, 3400);
+    return () => clearInterval(stepTimer);
+  }, []);
 
   useEffect(() => {
     const tick = () => {
@@ -183,31 +191,55 @@ export const WhoWeAreView = () => {
             </p>
           </div>
 
-          {/* Right Black-Highlight Step Progression + Quote + 2-Col Bio */}
-          <div className="lg:col-span-8 space-y-16">
-            <div className="space-y-10">
-              {journeySteps.map((step, idx) => (
-                <div key={step.from} className="space-y-2 border-b border-black/[0.08] pb-8">
-                  <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.14em] text-[#0b0b0b]/50">
-                    <span>from</span>
-                    <span className="tabular-nums text-[#f75817]">
-                      0{idx + 1} — 03
-                    </span>
-                  </div>
-                  <div className="bg-[#0b0b0b] text-[#f4f4f2] px-5 py-3 text-[34px] sm:text-[48px] md:text-[58px] font-light leading-none tracking-[-0.04em]">
-                    {step.from}
+          {/* Right Single-Stage Animated From → To Progression + Zig-Zag Timeline + Quote + 2-Col Bio */}
+          <div className="lg:col-span-8 space-y-14">
+            <div className="space-y-3 border-b border-black/[0.08] pb-10">
+              <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.14em] text-[#0b0b0b]/50">
+                <span>from</span>
+                <div className="flex items-center gap-2">
+                  {journeySteps.map((_, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => setActiveJourney(idx)}
+                      className={`tabular-nums text-[11px] px-2 py-0.5 rounded-full transition-colors ${
+                        activeJourney === idx
+                          ? "bg-[#0b0b0b] text-[#f4f4f2]"
+                          : "text-[#0b0b0b]/45 hover:text-[#0b0b0b]"
+                      }`}
+                    >
+                      0{idx + 1}
+                    </button>
+                  ))}
+                  <span className="tabular-nums text-[#f75817] ml-1">
+                    0{activeJourney + 1} — 03
+                  </span>
+                </div>
+              </div>
+
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeJourney}
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -14 }}
+                  transition={{ duration: 0.36 }}
+                  className="space-y-2"
+                >
+                  <div className="bg-[#0b0b0b] text-[#f4f4f2] px-6 py-4 text-[34px] sm:text-[50px] md:text-[62px] font-light leading-none tracking-[-0.04em]">
+                    {journeySteps[activeJourney].from}
                   </div>
                   <div className="text-[11px] uppercase tracking-[0.14em] text-[#0b0b0b]/50 pt-1">
                     to
                   </div>
-                  <div className="bg-[#0b0b0b] text-[#f4f4f2] px-5 py-3 text-[34px] sm:text-[48px] md:text-[58px] font-light leading-none tracking-[-0.04em]">
-                    {step.to}
+                  <div className="bg-[#0b0b0b] text-[#f4f4f2] px-6 py-4 text-[34px] sm:text-[50px] md:text-[62px] font-light leading-none tracking-[-0.04em]">
+                    {journeySteps[activeJourney].to}
                   </div>
-                </div>
-              ))}
+                </motion.div>
+              </AnimatePresence>
             </div>
 
-            {/* Zig-zag geometric timeline SVG + numbered 01–03 summary (Sheet 4 frames 11–13) */}
+            {/* Zig-zag geometric timeline SVG + clickable numbered 01–03 summary (Sheet 4 frames 11–13) */}
             <div className="space-y-4">
               <svg
                 viewBox="0 0 640 52"
@@ -220,19 +252,31 @@ export const WhoWeAreView = () => {
                   stroke="currentColor"
                   strokeWidth="1.5"
                 />
-                <circle cx="90" cy="14" r="4" fill="#0b0b0b" />
-                <circle cx="340" cy="36" r="4" fill="#f75817" />
-                <polygon points="622,20 638,20 630,6" fill="#0b0b0b" />
+                <circle cx="90" cy="14" r="4" fill={activeJourney === 0 ? "#f75817" : "#0b0b0b"} />
+                <circle cx="340" cy="36" r="4" fill={activeJourney === 1 ? "#f75817" : "#0b0b0b"} />
+                <polygon points="622,20 638,20 630,6" fill={activeJourney === 2 ? "#f75817" : "#0b0b0b"} />
               </svg>
               <div className="divide-y divide-black/[0.08] border-t border-b border-black/[0.08] text-[15px] font-light">
                 {journeySteps.map((s, i) => (
-                  <div key={s.from} className="py-3 flex items-center gap-4">
-                    <span className="text-[11px] tabular-nums text-[#0b0b0b]/45">0{i + 1}</span>
-                    <span>
-                      From <span className="text-[#0b0b0b]/60">{s.from}</span> to{" "}
-                      <span className="text-[#0b0b0b] font-normal">{s.to}</span>
+                  <button
+                    key={s.from}
+                    type="button"
+                    onClick={() => setActiveJourney(i)}
+                    className={`w-full text-left py-3.5 flex items-center justify-between gap-4 transition-colors ${
+                      activeJourney === i ? "text-[#0b0b0b]" : "text-[#0b0b0b]/55 hover:text-[#0b0b0b]"
+                    }`}
+                  >
+                    <span className="flex items-center gap-4">
+                      <span className="text-[11px] tabular-nums text-[#0b0b0b]/45">0{i + 1}</span>
+                      <span>
+                        From <span className="text-[#0b0b0b]/60">{s.from}</span> to{" "}
+                        <span className="text-[#0b0b0b] font-normal">{s.to}</span>
+                      </span>
                     </span>
-                  </div>
+                    {activeJourney === i && (
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#0b0b0b] shrink-0" />
+                    )}
+                  </button>
                 ))}
               </div>
             </div>
@@ -247,39 +291,9 @@ export const WhoWeAreView = () => {
               </blockquote>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-[15px] font-light leading-[1.7] text-[#0b0b0b]/72 pt-4 border-t border-black/[0.08]">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-[15px] font-light leading-[1.7] text-[#0b0b0b]/72 pt-6 border-t border-black/[0.08]">
               <p>{siteConfig.about.intro}</p>
-              {/* Zig-zag geometric timeline SVG + numbered 01–03 summary (Sheet 4 frames 11–13) */}
-            <div className="space-y-4">
-              <svg
-                viewBox="0 0 640 52"
-                fill="none"
-                aria-hidden="true"
-                className="w-full h-12 text-[#0b0b0b]/25"
-              >
-                <polyline
-                  points="10,40 90,14 170,38 255,12 340,36 425,16 510,38 630,12"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                />
-                <circle cx="90" cy="14" r="4" fill="#0b0b0b" />
-                <circle cx="340" cy="36" r="4" fill="#f75817" />
-                <polygon points="622,20 638,20 630,6" fill="#0b0b0b" />
-              </svg>
-              <div className="divide-y divide-black/[0.08] border-t border-b border-black/[0.08] text-[15px] font-light">
-                {journeySteps.map((s, i) => (
-                  <div key={s.from} className="py-3 flex items-center gap-4">
-                    <span className="text-[11px] tabular-nums text-[#0b0b0b]/45">0{i + 1}</span>
-                    <span>
-                      From <span className="text-[#0b0b0b]/60">{s.from}</span> to{" "}
-                      <span className="text-[#0b0b0b] font-normal">{s.to}</span>
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="space-y-4">
+              <div className="space-y-4">
                 <p>{siteConfig.about.engineeringApproach}</p>
                 <p className="text-[13px] text-[#0b0b0b]/55">
                   Write directly to{" "}
