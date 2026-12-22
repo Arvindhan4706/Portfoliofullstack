@@ -64,7 +64,7 @@ export const ProjectsExplorer = () => {
       <section
         data-chapter="dark"
         data-tone="dark"
-        className="relative bg-black text-[#f4f4f2] pt-36 pb-24 md:pt-44 md:pb-32 text-center"
+        className="relative bg-transparent text-[var(--ink)] pt-36 pb-24 md:pt-44 md:pb-32 text-center transition-colors duration-500"
       >
         <div className="max-w-5xl mx-auto px-6 space-y-6 flex flex-col items-center">
           <Reveal>
@@ -131,7 +131,7 @@ export const ProjectsExplorer = () => {
       <section
         data-chapter="light"
         data-tone="light"
-        className="bg-white text-[#0b0b0b] py-20 md:py-28 border-b border-black/[0.08]"
+        className="bg-transparent text-[var(--ink)] py-20 md:py-28 border-b border-black/[0.08] transition-colors duration-500"
       >
         <div className="max-w-[1344px] mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <h2 className="lg:col-span-6 text-[36px] sm:text-[48px] md:text-[56px] font-light leading-[1.04] tracking-[-0.045em]">
@@ -161,15 +161,15 @@ export const ProjectsExplorer = () => {
         id="selected-work"
         data-chapter="dark"
         data-tone="dark"
-        className="bg-black text-[#f4f4f2] py-20 md:py-28"
+        className="scroll-mt-24 bg-transparent text-[var(--ink)] py-24 md:py-32 transition-colors duration-500"
       >
-        <div className="max-w-[1344px] mx-auto px-6 md:px-12 space-y-12">
+        <div className="max-w-[1344px] mx-auto px-6 md:px-12 space-y-10">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="space-y-2">
               <h2 className="text-[36px] md:text-[48px] font-light tracking-[-0.04em]">
                 Selected Work
               </h2>
-              <p className="text-[12px] uppercase tracking-[0.14em] text-[#f4f4f2]/45">
+              <p className="text-[11px] uppercase tracking-[0.16em] text-[#f4f4f2]/45">
                 {filteredProjects.length} of {projects.length} verified builds
               </p>
             </div>
@@ -212,42 +212,48 @@ export const ProjectsExplorer = () => {
             </div>
           </div>
 
-          <div
-            role="tablist"
-            aria-label="Project Categories"
-            className="sticky top-20 z-30 bg-black/85 backdrop-blur-xl py-3 -mx-6 px-6 md:-mx-12 md:px-12 flex flex-wrap gap-2 border-b border-white/[0.08]"
-          >
-            {projectCategories.map((category) => {
-              const active = selectedCategory === category;
-              const count =
-                category === "All Projects"
-                  ? projects.length
-                  : projects.filter((p) => p.categories.includes(category)).length;
-              return (
-                <button
-                  key={category}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setSelectedCategory(category)}
-                  className={`relative inline-flex items-center gap-2 px-4 py-2 rounded-full text-[12px] border transition-colors ${
-                    active ? "text-black border-[#f4f4f2] font-medium" : "bg-[#0d0d0d] text-[#f4f4f2]/72 border-white/[0.12] hover:border-white/30"
-                  }`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="work-filter-pill"
-                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                      className="absolute inset-0 rounded-full bg-[#f4f4f2] -z-0"
-                    />
-                  )}
-                  <span className="relative z-10">{category}</span>
-                  <span className={`relative z-10 text-[10px] tabular-nums ${active ? "text-black/60" : "text-[#f4f4f2]/45"}`}>
-                    {count}
-                  </span>
-                </button>
-              );
-            })}
+          {/* Sticky Browse By Category Bar positioned cleanly below the floating navbar */}
+          <div className="sticky top-[84px] z-30 bg-black/92 backdrop-blur-xl py-3.5 -mx-6 px-6 md:-mx-12 md:px-12 border-y border-white/[0.08] space-y-2.5">
+            <span className="block text-[9.5px] tracking-[0.18em] uppercase text-[#f4f4f2]/40">
+              Browse by category
+            </span>
+            <div
+              role="tablist"
+              aria-label="Project Categories"
+              className="flex flex-wrap gap-2"
+            >
+              {projectCategories.map((category) => {
+                const active = selectedCategory === category;
+                const count =
+                  category === "All Projects"
+                    ? projects.length
+                    : projects.filter((p) => p.categories.includes(category)).length;
+                return (
+                  <button
+                    key={category}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setSelectedCategory(category)}
+                    className={`relative inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[12px] border transition-colors ${
+                      active ? "text-black border-[#f4f4f2] font-medium" : "bg-[#0d0d0d] text-[#f4f4f2]/72 border-white/[0.12] hover:border-white/30"
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="work-filter-pill"
+                        transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                        className="absolute inset-0 rounded-full bg-[#f4f4f2] -z-0"
+                      />
+                    )}
+                    <span className="relative z-10">{category}</span>
+                    <span className={`relative z-10 text-[10px] tabular-nums ${active ? "text-black/60" : "text-[#f4f4f2]/45"}`}>
+                      {count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           {filteredProjects.length === 0 ? (

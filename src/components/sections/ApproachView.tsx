@@ -164,25 +164,50 @@ function FlowchartBlock({ step, dark }: { step: FlowStep; dark: boolean }) {
           ))}
         </div>
 
-        {/* Diamond decision node matching reference.mp4 Sheet 8 */}
+        {/* Diamond decision node with YES blue pill & NO feedback branch matching Stitch Sheet 8 */}
         {step.decision && (
           <div
-            className={`flex items-center gap-4 rounded-[16px] border p-4 text-[12px] ${
+            className={`relative flex items-center gap-5 rounded-[18px] border p-4 text-[12px] ${
               dark
                 ? "border-white/[0.12] bg-white/[0.03]"
                 : "border-black/[0.1] bg-[#f7f7f5]"
             }`}
           >
-            <div className="w-10 h-10 rotate-45 rounded-[6px] border border-[#3b82f6] bg-[#3b82f6]/10 shrink-0 flex items-center justify-center">
-              <span className="-rotate-45 text-[9px] font-medium text-[#3b82f6]">?</span>
+            <div className="relative w-12 h-12 shrink-0 flex items-center justify-center">
+              <div
+                className={`w-10 h-10 rotate-45 rounded-[6px] border ${
+                  dark
+                    ? "border-[#3b82f6] bg-[#3b82f6]/12"
+                    : "border-[#3b82f6] bg-white shadow-xs"
+                }`}
+              />
+              <span className="absolute text-[9px] font-medium text-[#3b82f6] text-center leading-tight px-1">
+                ?
+              </span>
             </div>
-            <div className="space-y-0.5">
-              <div className="font-medium">{step.decision.q}</div>
-              <div className={dark ? "text-[#f4f4f2]/68" : "text-[#0b0b0b]/68"}>
-                <span className="text-[#3b82f6] font-medium">Yes</span> → {step.decision.yes}
+            <div className="space-y-2 flex-1">
+              <div className="font-medium tracking-[-0.01em]">{step.decision.q}</div>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#3b82f6] text-white px-2.5 py-0.5 text-[10px] font-medium tracking-[0.06em] uppercase">
+                  Yes
+                </span>
+                <span className={dark ? "text-[#f4f4f2]/75" : "text-[#0b0b0b]/75"}>
+                  → {step.decision.yes}
+                </span>
               </div>
-              <div className={dark ? "text-[#f4f4f2]/55" : "text-[#0b0b0b]/55"}>
-                <span className="text-[#f75817] font-medium">No</span> → {step.decision.no}
+              <div className="flex flex-wrap items-center gap-2">
+                <span
+                  className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] font-medium tracking-[0.06em] uppercase ${
+                    dark
+                      ? "bg-[#f75817]/20 text-[#f75817] border border-[#f75817]/40"
+                      : "bg-[#0b0b0b] text-[#f4f4f2]"
+                  }`}
+                >
+                  No
+                </span>
+                <span className={dark ? "text-[#f4f4f2]/55" : "text-[#0b0b0b]/55"}>
+                  ↩ {step.decision.no}
+                </span>
               </div>
             </div>
           </div>

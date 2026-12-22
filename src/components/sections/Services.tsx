@@ -317,7 +317,8 @@ export const Services = () => {
                 }}
                 className="group relative rounded-[32px] border border-black/[0.08] bg-[#f7f7f5] text-[#0b0b0b] p-6 md:p-7 flex flex-col justify-between gap-7 overflow-hidden hover:border-black/[0.16] transition-colors"
               >
-                <div className="space-y-4">
+                <CornerDots />
+                <div className="relative z-[2] space-y-4">
                   <h3 className="text-[26px] md:text-[30px] font-light leading-[1.12] tracking-[-0.04em] text-[#0b0b0b]">
                     {svc.title}
                   </h3>
@@ -346,11 +347,11 @@ export const Services = () => {
                 </div>
 
                 {svc.prismCard ? (
-                  /* Special 3D prism centerpiece matching reference.mp4 Sheet 2 frames 9–10 */
+                  /* Special 3D prism centerpiece with orbiting white micro-pills matching Stitch Sheet 2 */
                   <Link
                     href={`/services#${svc.id}`}
                     data-cursor="Explore AI"
-                    className="relative block h-[180px] w-full rounded-[20px] overflow-hidden bg-[#eaeae8] border border-black/[0.06]"
+                    className="relative z-[2] block h-[196px] w-full rounded-[20px] overflow-hidden bg-[#eaeae8] border border-black/[0.06]"
                   >
                     <Image
                       src={svc.previewImg}
@@ -363,6 +364,12 @@ export const Services = () => {
                     <span className="absolute top-3 left-3 rounded-full bg-white/95 border border-black/[0.08] px-2.5 py-1 text-[10px] font-medium shadow-xs">
                       AI Experiences
                     </span>
+                    <span className="absolute top-3 right-3 rounded-full bg-white/95 border border-black/[0.08] px-2.5 py-1 text-[10px] font-medium shadow-xs">
+                      AI Interfaces
+                    </span>
+                    <span className="absolute bottom-3 left-3 rounded-full bg-white/95 border border-black/[0.08] px-2.5 py-1 text-[10px] font-medium shadow-xs">
+                      API Integrations
+                    </span>
                     <span className="absolute bottom-3 right-3 rounded-full bg-white/95 border border-black/[0.08] px-2.5 py-1 text-[10px] font-medium shadow-xs">
                       Workflow Automation
                     </span>
@@ -372,7 +379,7 @@ export const Services = () => {
                   <Link
                     href={svc.previewHref}
                     data-cursor="The Work"
-                    className="relative block h-[175px] w-full mt-2"
+                    className="relative z-[2] block h-[175px] w-full mt-2"
                   >
                     {svc.secondImg && (
                       <div className="absolute right-0 top-2 w-[58%] h-[132px] rounded-[16px] overflow-hidden border border-black/[0.08] bg-white shadow-md rotate-[7deg] transition-transform duration-500 ease-out group-hover:rotate-[11deg] group-hover:translate-x-1">

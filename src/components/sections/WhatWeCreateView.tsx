@@ -149,7 +149,7 @@ export const WhatWeCreateView = () => {
         id="create-hero"
         data-chapter="dark"
         data-tone="dark"
-        className="relative bg-black text-[#f4f4f2] pt-36 pb-20 md:pt-44 md:pb-24 text-center"
+        className="relative bg-transparent text-[var(--ink)] pt-36 pb-20 md:pt-44 md:pb-24 text-center transition-colors duration-500"
       >
         <div className="max-w-4xl mx-auto px-6 space-y-6 flex flex-col items-center">
           <Reveal>
@@ -183,7 +183,7 @@ export const WhatWeCreateView = () => {
       </section>
 
       {/* S2 — Alternating Dark/Light Rounded Bento Showcase Cards (reference.mp4 Sheet 6 & 7) */}
-      <section className="py-6 bg-black">
+      <section className="py-6 bg-transparent transition-colors duration-500">
         <div className="max-w-[1344px] mx-auto px-4 md:px-8 flex flex-col gap-5">
           {detailedServices.map((svc, idx) => (
             <motion.article
@@ -317,7 +317,7 @@ export const WhatWeCreateView = () => {
         id="brand-kits"
         data-chapter="dark"
         data-tone="dark"
-        className="relative bg-black text-[#f4f4f2] py-24 md:py-36"
+        className="relative bg-transparent text-[var(--ink)] py-24 md:py-36 transition-colors duration-500"
       >
         <div className="max-w-[1344px] mx-auto px-6 md:px-12 space-y-14">
           <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-b border-white/[0.1] pb-10">
@@ -334,6 +334,47 @@ export const WhatWeCreateView = () => {
               to use them.
             </p>
           </Reveal>
+
+          {/* WHAT'S INSIDE 3-column strip matching Stitch Sheet 7 frame 9 */}
+          <div className="space-y-4">
+            <span className="text-[10px] tracking-[0.18em] uppercase text-[#f4f4f2]/45 block">
+              What&apos;s Inside
+            </span>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 border-b border-white/[0.08] pb-10">
+              {[
+                {
+                  icon: "◈",
+                  title: "Logo suite",
+                  body: "Every version of your logo, in colour, black and white, as SVG, PDF and PNG files.",
+                },
+                {
+                  icon: "◐",
+                  title: "Colour palette",
+                  body: "Your colours with exact HEX, RGB, CMYK and Pantone values, for screen and print.",
+                },
+                {
+                  icon: "T",
+                  title: "Typography",
+                  body: "The typefaces that sound like your brand, and how to size and pair them.",
+                },
+              ].map((item) => (
+                <div
+                  key={item.title}
+                  className="rounded-[20px] border border-white/[0.08] bg-[#0b0b0b] p-6 space-y-3"
+                >
+                  <span className="inline-flex w-8 h-8 rounded-lg border border-white/[0.12] bg-white/[0.04] items-center justify-center text-[13px] text-[#f4f4f2]/80">
+                    {item.icon}
+                  </span>
+                  <h3 className="text-[18px] font-light tracking-[-0.02em] text-[#f4f4f2]">
+                    {item.title}
+                  </h3>
+                  <p className="text-[13px] font-light leading-[1.6] text-[#f4f4f2]/55">
+                    {item.body}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
 
           {/* 2 Detailed Brand Kit Specimen Cards matching reference.mp4 Sheet 7 */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
