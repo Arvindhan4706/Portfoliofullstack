@@ -46,7 +46,7 @@ export const IdeaSection = () => {
         </div>
 
         <Reveal className="relative z-10 px-6 md:px-12">
-          <h2 className="text-[42px] sm:text-[68px] md:text-[96px] lg:text-[124px] font-light leading-[0.93] tracking-[-0.055em] text-[#f4f4f2] whitespace-normal lg:whitespace-nowrap">
+          <h2 className="text-[42px] sm:text-[68px] md:text-[96px] lg:text-[122px] font-light leading-[0.925] tracking-[-0.057em] text-[#f4f4f2] whitespace-normal lg:whitespace-nowrap">
             Your business is unique.
             <br />
             Your website should be too.

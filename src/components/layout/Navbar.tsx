@@ -37,10 +37,7 @@ export const BrandMark = ({ className = "w-6 h-6" }: { className?: string }) => 
     aria-hidden="true"
     className={className}
   >
-    <polygon points="50,4 11,26.5 34,50" />
-    <polygon points="50,4 89,26.5 66,50" />
-    <polygon points="50,18 76,68 24,68" />
-    <polygon points="14,76 86,76 50,96" />
+    <path d="M50 0.73 L92.11 73.66 L7.89 73.66Z M6.14 24.03 L47.76 0 L6.14 55.27Z M66.81 8.41 L93.86 24.03 L93.86 72.09Z M8.38 75.97 L77.05 84.38 L50 100Z" />
   </svg>
 );
 

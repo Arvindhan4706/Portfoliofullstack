@@ -83,9 +83,9 @@ export const FaqSection = () => {
       id="faq"
       data-chapter="dark"
       data-tone="dark"
-      className="relative bg-black text-[#f4f4f2] rounded-t-[36px] md:rounded-t-[48px] -mt-6 z-10 py-24 md:py-32"
+      className="relative bg-transparent text-[#f4f4f2] -mt-10 z-10 py-6 md:py-10 px-2 sm:px-4 md:px-6"
     >
-      <div className="max-w-[1344px] mx-auto px-6 md:px-12 space-y-12">
+      <div className="ts-faq-panel max-w-[1440px] mx-auto px-6 sm:px-10 md:px-16 lg:px-24 py-20 md:py-28 lg:py-32 space-y-12">
         <Reveal className="space-y-4">
           <span className="pill-label">FAQs</span>
           <h2 className="text-[44px] md:text-[56px] font-light leading-[1.04] tracking-[-0.045em] text-[#f4f4f2]">
@@ -93,10 +93,10 @@ export const FaqSection = () => {
           </h2>
         </Reveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          {/* Sticky left card matching reference.mp4 Sheet 3 */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-20 items-start">
+          {/* Sticky left card matching exact Stitch .faq-card beveled gradient */}
           <Reveal className="lg:col-span-4 lg:sticky lg:top-28">
-            <div className="relative rounded-[24px] border border-white/[0.12] bg-[#0a0a0a] p-7 space-y-5">
+            <div className="relative ts-faq-card p-8 md:p-10 space-y-5">
               <CornerDots />
               <div className="relative z-[2] w-10 h-10 rounded-full bg-white/[0.06] border border-white/[0.14] flex items-center justify-center text-[#f4f4f2]">
                 <BrandMark className="w-5 h-5" />
