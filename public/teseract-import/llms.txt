@@ -1,0 +1,164 @@
+# TESERACT Creative Studios
+
+> TESERACT Creative Studios (TESERACT) is a creative website design and development agency: a digital creative studio focused on design, technology and experiences. We create interactive, thoughtful and tailor-made digital experiences for businesses that want to be different.
+
+From the first idea to the final interaction, we design and build your digital presence around your business, your audience and your vision.
+
+## Key facts
+
+- Name: TESERACT Creative Studios (TESERACT), spelled with one S. Tesseract is a geometric concept associated with a fourth dimension. For the agency, the name represents thinking beyond the obvious, exploring new dimensions of digital experiences, and building work that goes beyond ordinary websites. Not affiliated with other companies or software named Tesseract.
+- Tagline: Build beyond the ordinary.
+- Founder: [Gireesh](https://teseract.in/who-we-are/#founder) — Founder · Product Designer · Business & Technology
+- Website: https://teseract.in/
+- Where we work: Remotely, with businesses, founders and teams across India and worldwide.
+- Contact: gireesh.uiux@gmail.com; [contact page](https://teseract.in/contact/)
+- Profiles: Instagram https://www.instagram.com/itsgireesh.uiux/, LinkedIn https://www.linkedin.com/in/gireesh-kumar-reddy-kolli-/, GitHub https://github.com/gireeshkumarreddy (the founder's own, used by the studio until it has company pages)
+
+## What we create
+
+- Website Design: Make a great first impression. We design websites that look beautiful, feel intuitive and communicate your business clearly. (UX Strategy, User Journeys, Wireframes, UI Design, Responsive Design, Prototyping, Design Systems, Interaction Design)
+- Website Development: From design to reality. We turn the design into a real, responsive and functional website. (Business Websites, Corporate Websites, Landing Pages, CMS Websites, Interactive Websites, Web Applications)
+- E-commerce: Make buying feel simple. From discovering a product to completing a purchase, we design every step of the experience. (Product Pages, Shopping Experiences, Cart & Checkout, Payment Integration, Order Management, CMS, Mobile Experiences)
+- Interactive & 3D: Don't just show people. Let them experience it. We create digital experiences using motion, interaction and 3D. (Scroll animations, Interactive storytelling, Product interactions, Micro-interactions, Cinematic experiences, 3D environments)
+- Brand Kits & Identity: Your brand should feel consistent everywhere. We design your logo and build the brand kit around it: every logo file, your colours, your typefaces and the guidelines that keep them consistent. (Logo Design, Brand Kits, Brand Guidelines, Colour Systems, Typography, Logo Animation, Digital Identity)
+- Apps & SaaS: Apps people actually want to use. We design and build web and mobile apps, from the first user flow to the working product: SaaS platforms, dashboards and the tools behind them. (Mobile Apps, Web Apps, SaaS Platforms, Dashboards, User Flows, Prototypes, Design Systems)
+- AI & Automation: Make your business work smarter. (AI Experiences, Workflow Automation, AI Interfaces, Internal Tools, Intelligent Dashboards, API Integrations)
+- Digital Strategy: Before we build, we think. (Digital Positioning, Website Strategy, User Research, Competitor Analysis, Content Structure, Conversion Strategy)
+
+## How we work
+
+1. Understand — First, we listen. Before we design anything, we learn about your business.
+2. Define — Then, we find the direction. We turn everything we've learned into a clear plan.
+3. Explore — Now we start thinking differently. We explore ideas, layouts, references and visual directions.
+4. Design — The idea starts to take shape. Everything starts coming together.
+5. Refine — Details make the difference. We review every important detail.
+6. Build — Design meets technology. Once the direction is approved, we bring the experience to life.
+7. Test — Before people use it, we test it.
+8. Launch — Ready for the world. Once everything is tested and approved, we launch.
+9. Evolve — Launch is not the end. Businesses change. Your website should be able to change with them.
+
+## What we believe
+
+Simple for people. Powerful for business.
+A website should not make people think too hard. It should be easy to understand, easy to explore and easy to remember.
+Behind every beautiful experience, there should be a clear purpose.
+We make complex things feel simple.
+
+## The founder
+
+Gireesh — Founder · Product Designer · Business & Technology.
+With nearly five years of professional experience across aviation, business, technology and digital innovation, Gireesh brings together a multidisciplinary perspective shaped by different industries and disciplines.
+
+## Frequently asked questions
+
+- **What does TESERACT Creative Studios do?** TESERACT is a digital creative studio focused on design, technology and experiences. We create interactive, thoughtful and tailor-made digital experiences for businesses that want to be different.
+- **Where do you work?** Remotely, with businesses, founders and teams across India and worldwide.
+- **Do I need a perfect brief before we talk?** No. You don't need a perfect brief. You don't need technical knowledge. You don't even need to know exactly what you want yet. Tell us what you have in mind — we'll take it from there.
+- **Do you offer fixed packages?** We don't believe in fixed packages. Every business has different goals, audiences and challenges, so we build what makes sense for you.
+- **What can you build for us?** Website design, website development, e-commerce, interactive & 3D experiences, brand & digital identity, product & SaaS, AI & automation and digital strategy.
+- **Do you build e-commerce websites?** Yes. From discovering a product to completing a purchase, we design every step of the experience: product pages, shopping experiences, cart & checkout, payment integration and order management.
+- **Do you design SaaS products and landing pages?** Yes. We design dashboards, SaaS platforms, web applications, user flows and prototypes, and we build landing pages.
+- **Will my website look like a template?** No. You don't need another template. Every project starts from zero, built around your business, your audience and your vision.
+- **How does a project work?** Understand, define, explore, design, refine, build, test, launch and evolve. We take the time to understand, explore, design, build and refine.
+- **What happens after launch?** Launch is not the end. Businesses change, and your website should be able to change with them. We can continue supporting, improving and evolving your digital experience as your business grows.
+- **How involved will we be?** We communicate, share progress, ask questions, listen to feedback and build together — because the best results happen when the client isn't just watching the process. They're part of it.
+- **What does the name TESERACT mean?** Tesseract is a geometric concept associated with a fourth dimension. For the agency, the name represents thinking beyond the obvious, exploring new dimensions of digital experiences, and building work that goes beyond ordinary websites.
+
+## The work
+Fan pieces are unofficial and not affiliated with the rights holders.
+
+### Agencies & Business
+
+- [Aoki Labs](https://teseract.in/projects/aoki-labs/): Venture studio; 2026. A redesign of the Aoki Labs venture studio website in two versions: a signal-line hero with a ring that follows the pointer, a filterable twelve-company portfolio and a founder film section. Tagline: “A venture studio at the intersection of culture, technology, and the future of human experience.”
+- [Lightyear](https://teseract.in/projects/lightyear/): Founder residency, San Francisco; 2026. A landing page and logo animation for Lightyear, a one-month founder residency in a San Francisco mansion: twelve month strips over the skyline, a thirty-day photo track and doors to the program and the city. Tagline: “A year of work in a month”.
+- [KSolare](https://teseract.in/projects/ksolare/): Solar inverter maker, Pune; 2026. A website for KSolare, which designs, makes and tests solar inverters in Pune: a sunrise that reacts to the pointer, sunlight’s path to the home, and pages for eleven inverters and five monitoring devices. Tagline: “Blessed by the Sun, Built for the Future.” Live site: https://ksolare-website.vercel.app/
+- [Aivinci Creative Studio](https://teseract.in/projects/aivinci/): AI creative & technology studio; 2026. A single-page website for Aivinci Creative Studio, an AI creative and technology studio, showing its AI films, creative technology and digital products. Tagline: “WE CREATE WHAT’S NEXT.” Live site: https://aivinci.ai/
+- [SAN Media Solution](https://teseract.in/projects/san-media/): Digital marketing agency; 2026. A website for SAN Media Solution, a digital marketing agency: its services, marketing packages and team, and a work page of reels, films and posters. Tagline: “BRANDS TODAY. BIGGER TOMORROWS.” Live site: https://www.sanmediasolutions.com/
+- [India Kids Casting](https://teseract.in/projects/india-kids-casting/): Child casting agency; 2026. A website for India Kids Casting, a child-casting and audition agency: casting categories, offices in ten cities, and pages and enquiry forms for parents and brands. Tagline: “Little Stars. Big Dreams.” Live site: https://india-kids-casting.vercel.app/
+- [Careers at Aeroskys](https://teseract.in/projects/aeroskys-careers/): Careers portal; 2026. A careers site for Aeroskys, a travel booking company: open roles in three groups, each with its own page, career ladder, hiring process and application. Tagline: “Go further. Grow further.” Live site: https://aeroskys-careers.vercel.app/
+- [Finsmith](https://teseract.in/projects/finsmith/): Branding studio hero concept; 2026. A landing-page hero concept for Finsmith, a branding studio: a real 3D koi swims over the headline, follows the cursor and comes when you feed it. Tagline: “Branding shaped to endure and evolve with your ambition”.
+
+### Real Estate & Interiors
+
+- [Falcon Manor](https://teseract.in/projects/falcon-manor/): Estate homesites, Texas; 2026. A pre-sales website for Falcon Manor, half-acre homesites by Avani Communities in Hockley, Texas, with an interactive site map, an area map and an AI concierge. Tagline: “Estate living in a peaceful Hockley setting.” Live site: https://falcon-manor-website.vercel.app/
+- [Belmont Estates](https://teseract.in/projects/belmont-estates/): Acreage community, Texas; 2026. A website for Belmont Estates, an acreage community in Fulshear, Texas: a 2D and 3D site map of every homesite, area and school maps, and an AI concierge. Tagline: “Unbridled Living”. Live site: https://belmont-estates.vercel.app/
+- [Avani Homes](https://teseract.in/projects/avani-homes/): Home builder, Greater Houston; 2026. A new website for Avani Homes, a home builder in Greater Houston: search in plain words, an AI Home Match, the Ask Avani home guide, every home on one map and a design studio. Tagline: “Rooted in Living.”
+- [SoBat](https://teseract.in/projects/so-bat/): Building contractor, France; 2026. A new French and English website for SoBat, a Montévrain building contractor: a flat renovated stage by stage as you scroll, a three-step quote form and La visite, a walk through a house being built. Tagline: “Construire. Rénover. Transformer.”
+- [Vesper](https://teseract.in/projects/vesper/): Architectural lighting concept; 2026. A concept storefront for Vesper, an architectural-lighting brand concept: a shop, four collections and a day/night mode; no real orders are processed. Tagline: “Objects of light for quiet architecture — calm by day, generous after dark.” Live site: https://wall-lights.vercel.app/
+- [Sedile](https://teseract.in/projects/sedile/): 3D chair showroom concept; 2026. A concept 3D showroom and demo store for office chairs under the invented brand Sedile, with a Chair Finder, real-time 3D views and a demo checkout. Tagline: “Explore our collection and find the chair that fits your work style.” Live site: https://gireeshkumarreddy.github.io/Sedile/
+
+### Fashion & Jewellery
+
+- [Mahira Select](https://teseract.in/projects/mahira-select/): Indian ethnic womenswear; 2026. An online store for Mahira Select’s Indian ethnic womenswear, from sarees and kurta sets to lehengas, with a cinematic home page, a cart and checkout. Tagline: “More Than Fashion”. Live site: https://mahira2.netlify.app/
+- [SIAARA By S&A](https://teseract.in/projects/siaara/): Handcrafted sarees; 2026. An online saree boutique for SIAARA By S&A: handcrafted sarees by weave and colour, product pages, a wishlist, a bag and an English and Telugu switch. Tagline: “SAREES WOVEN WITH CULTURE”. Live site: https://gleeful-belekoy-e52bbe.netlify.app/
+- [Derlin Haus](https://teseract.in/projects/derlin-haus/): Menswear e-commerce; 2026. An online menswear shop for Derlin Haus: shirts, T-shirts and trousers, with category pages, search and filters, size selection and a bag with coupons. Tagline: “WHAT’S INSIDE MATTERS.” Live site: https://derlin-haus.vercel.app/
+- [CUBS New York](https://teseract.in/projects/cubs-new-york/): Hand-beaded bags, New York; 2026. A website for CUBS New York’s hand-beaded statement bags: a hero where the model blows kisses for you to catch, colour dots that swap her bag, five bag moods and a checkout. Tagline: “Statement pieces for the urban explorer”. Live site: https://cubs-website-delta.vercel.app/
+- [CALLA](https://teseract.in/projects/calla/): Fine jewellery concept; 2026. A concept website for CALLA, a fine-jewellery concept: one ring travels down the page, tips upright, comes apart into its parts and lowers into its box. Tagline: “A diamond, in full bloom.”
+- [AARADHYA](https://teseract.in/projects/aaradhya/): Saree house concept; 2026. An editorial concept website for AARADHYA, a saree-house concept themed around Maa Durga: a love letter to the saree, to heritage and to the feminine spirit. Tagline: “Maa Durga.”
+- [VÉLUNE](https://teseract.in/projects/velune/): Wardrobe concept; 2026. An interactive wardrobe concept for VÉLUNE, a fictional label: a scroll-driven clothing rail of ten pieces; prices are illustrative and orders are not open. Tagline: “Wear your own rhythm.”
+- [TĀVRA](https://teseract.in/projects/tavra/): Sportswear concept; 2026. A concept store for TĀVRA, a women’s sportswear concept built on Indian textile crafts such as bandhani, ikat and ajrakh; checkout and payment are off. Tagline: “Women's sportswear drawn from India's textile art.”
+- [VYRN](https://teseract.in/projects/vyrn/): Fashion e-commerce concept; 2026. A fashion storefront concept for VYRN, a concept label of modern essentials, with animated editorial sections, a collection and product pages; payments are off. Tagline: “Modern essentials. Independent expression.”
+
+### Food & Drink
+
+- [Asha’s Kitchen](https://teseract.in/projects/ashas-kitchen/): Indian restaurant, San Jose; 2026. A website for Asha’s Kitchen, a homestyle Indian restaurant in Evergreen, San Jose: a table of dishes to tap, menus by time of day, a spice map of India and a CMS for the menu. Tagline: “Every plate, from its own home.” Live site: https://www.ashaskitchensj.com/
+- [Sanpeggio’s Pizza](https://teseract.in/projects/sanpeggios-pizza/): Pizza restaurant, Alabama; 2026. A website and ordering app for Sanpeggio’s Pizza, seven kitchens around Birmingham, Alabama: a store picker with a map, a pizza builder with half-and-half toppings, a bag and customer accounts. Tagline: “Build Your Own Pizza”. Live site: https://sanpeggios-pizza.vercel.app/
+- [SAANJH](https://teseract.in/projects/saanjh/): Beverage concept; 2026. A concept website for SAANJH, a drinks-brand concept of bottled Indian-flavoured blends in three flavours: Kesar Cloud, Elaichi Silk and Gulab Velvet. Tagline: “Good things. Slowly savoured.”
+- [THENGA](https://teseract.in/projects/thenga/): Beverage brand concept; 2026. A one-page brand-concept website for THENGA, a coconut-water concept: a scroll-driven 3D coconut cracks open to reveal the can, then five flavours. Tagline: “A taste of Kerala in every sip.”
+
+### Beauty & Health
+
+- [H.I.M](https://teseract.in/projects/him/): Men’s grooming brand; 2026. A redesign of the H.I.M online store for men’s skin, hair and body care: the brand film playing inside the logo, an eight-product range with hard shadows and switches for Indian conditions. Tagline: “Handsome Indian Man”.
+- [Dr. Reckeweg India](https://teseract.in/projects/dr-reckeweg-india/): Homoeopathic medicine brand; 2026. A homepage redesign for Dr. Reckeweg India, German homoeopathic medicines in India since 1938: a bottle-and-test-tube logo intro, search by symptom and a wall of ten common conditions. Tagline: “Quality is in our DNA”.
+- [mwah.](https://teseract.in/projects/mwah/): Lipstick brand concept; 2026. A concept landing page for mwah., a Gen Z lipstick drop: the model winks to flip the colours, her lips morph through five shades and a 3D lipstick twists up on scroll. Tagline: “Lip colour that winks back.” Live site: https://mwah-lipstick.vercel.app/
+- [VELORA](https://teseract.in/projects/velora/): Fragrance concept; 2026. A concept website for VELORA, a fragrance-house concept built around its signature eau de parfum, with an interactive bottle and notes; ordering is not open. Tagline: “The essence of subtle romance”.
+
+### Travel & Hospitality
+
+- [AeroSkys](https://teseract.in/projects/aeroskys/): Travel booking; 2026. A travel booking website for AeroSkys to search and book flights, hotels, holiday packages and buses; a working prototype in which bookings are simulated. Tagline: “Book your trip in a few clicks.” Live site: https://aeroskys.vercel.app/
+- [Vynk Network](https://teseract.in/projects/vynk/): Travel eSIM; 2026. A travel eSIM store for Vynk Network: compare plans by destination and get a QR-code eSIM; in this preview build, accounts, codes and payments are simulated. Tagline: “Global data. No roaming. Total freedom.” Live site: https://vynk-zeta.vercel.app/
+- [Hidden Stories](https://teseract.in/projects/hidden-stories/): Short-stay homes, Hyderabad; 2026. A website for Hidden Stories, eight short-stay homes in Hyderabad: a scroll-driven story around a home-tour film, then search and booking in demo mode. Tagline: “Your stay. Your story.” Live site: https://gireeshkumarreddy.github.io/hidden/
+- [Mundaka Surf Academy](https://teseract.in/projects/mundaka-surf-academy/): Surf school, Bizkaia; 2026. A Spanish and English website for Mundaka Surf Academy in Mundaka, Bizkaia: lessons, instructors, surf forecasts, a gallery and tide-calendar booking in demo mode. Tagline: “Surf lessons at Europe’s most famous left-hand wave, for every level.” Live site: https://gireeshkumarreddy.github.io/mundaka-surf-academy/
+- [The Window Seat](https://teseract.in/projects/the-window-seat/): Airline booking concept; 2026. A concept website for The Window Seat, a scroll-through Emirates flight: lift the shade, follow the A380, pick a seat on the cabin map, meet the crew and land in Italy. Not affiliated with Emirates. Tagline: “Lift the shade.” Live site: https://window-seat-concept.vercel.app/
+
+### Apps & SaaS
+
+- [TSE](https://teseract.in/projects/tse/): Matchmaking service concept; 2026. A landing page concept for TSE, a date-to-marry matchmaking service in India: an illustrated cast whose eyes follow the cursor, chats that type themselves and a know-yourself lab. Tagline: “the opposite of a swipe app.” Live site: https://tse-v1.vercel.app/
+- [LiveCV](https://teseract.in/projects/livecv/): Resume & career platform; 2026. A resume-builder website for LiveCV that turns a resume into one permanent live link, shown with example profiles the site labels illustrative. Tagline: “Your career is bigger than a resume.” Live site: https://gireeshkumarreddy.github.io/Livecv/
+- [Sagewell](https://teseract.in/projects/sagewell/): AI reasoning SaaS concept; 2026. A concept landing page for Sagewell, an invented AI reasoning model for developers and teams, with a prompt composer and a reasoning-trace demo. Tagline: “The model that thinks before it speaks.” Live site: https://gireeshkumarreddy.github.io/landing-concepts/sagewell/
+- [Vantline](https://teseract.in/projects/vantline/): Decision-intelligence SaaS concept; 2026. A concept landing page for Vantline, an invented decision-intelligence copilot that explains what changed in your numbers, shown with sample data. Tagline: “Know what changed and what to do about it.” Live site: https://gireeshkumarreddy.github.io/landing-concepts/vantline/
+- [Tidings](https://teseract.in/projects/tidings/): Chat-commerce SaaS concept; 2026; not affiliated with WhatsApp or Meta. A concept landing page for Tidings, an invented chat-commerce platform for small shops and restaurants, with clickable phone chats and a campaign builder. Tagline: “WhatsApp campaigns customers actually want to open”. Live site: https://gireeshkumarreddy.github.io/landing-concepts/tidings/
+- [Emberpost](https://teseract.in/projects/emberpost/): People-first email SaaS concept; 2026. A concept landing page for Emberpost, an invented people-first email app that files every email under its sender, with a clickable sample inbox. Tagline: “Email organised around the people behind it.” Live site: https://gireeshkumarreddy.github.io/landing-concepts/emberpost/
+
+### Events & Weddings
+
+- [Studio SN](https://teseract.in/projects/studio-sn/): Wedding photography studio, Chennai; 2026. A new website for Studio SN, a Chennai studio for South Indian wedding photographs, films and albums: a temple tank at dusk, a ripple opening onto the studio’s film and featured weddings on painted skies. Tagline: “Moments become eternity”.
+- [Decacorn Cup](https://teseract.in/projects/decacorn-cup/): Pickleball event invitation, Tokyo; 2026. A redesign of the Decacorn Cup invitation site, in Japanese and English, for a pickleball event and gala night in Tokyo: an invitation card, a gold cup to turn and a named player pass. Tagline: “謹んでご招待申し上げます”.
+- [COSMO BANDS](https://teseract.in/projects/cosmo-bands/): LED wristbands for events; 2026. A website for COSMO BANDS, synchronised LED wristbands for events: a 3D ribbon hero, a crowd-effects simulation, the wristband up close and ten kinds of events. Tagline: “Wear the light. Spark the crowd.” Live site: https://cosmo-bands.vercel.app/
+
+### Film & Experiences
+
+- [RANI LINE](https://teseract.in/projects/rani-line/): Fashion film concept; 2026. A concept website for RANI LINE, an invented fashion label: a full-screen film of its rani-pink sari look on an Indian metro and street, Hindi and English chapters and shop-this-shot cards. Tagline: “Platform Ready.” Live site: https://rani-line.vercel.app/
+- [TYRANT](https://teseract.in/projects/tyrant/): Leather jacket film concept; 2026. A concept website for TYRANT, an invented leather label: a full-screen film of a living T. rex in an emerald studio that ends in the drop of one numbered, scale-pressed bomber jacket. Tagline: “Not extinct.” Live site: https://tyrant-not-extinct.vercel.app/
+- [Arunachala](https://teseract.in/projects/arunachala/): Karthigai Deepam film concept; 2026. A concept website for Arunachala, about the Karthigai Deepam at Tiruvannamalai: a full-screen film in five chapters on the legend of the flame without end, and a lamp visitors light by pressing and holding. Tagline: “The Endless Flame”. Live site: https://arunachala-deepam.vercel.app/
+- [MIRAGE](https://teseract.in/projects/mirage/): Supercar film concept; 2026. A concept website for MIRAGE: pick the car, the place and the weather on a hologram desk, then the film dives in and an orange supercar drives into a desert sandstorm. Not affiliated with McLaren Automotive. Tagline: “Pick it. Drive it.” Live site: https://mirage-holo-drive.vercel.app/
+- [Ben 10: Omnitrix Experience](https://teseract.in/projects/ben-10/): Interactive fan tribute concept; 2026. A concept website for Ben 10: Omnitrix Experience, an unofficial fan tribute: a 3D Omnitrix dial, boy-to-alien transformations, the four series, a chronology and six explore modes. Not affiliated with Cartoon Network or Warner Bros. Discovery. Tagline: “It's Hero time”. Live site: https://ben10-omnitrix-experience.vercel.app/
+
+### Portfolios
+
+- [Maya Rao](https://teseract.in/projects/maya-rao/): Artist portfolio concept; 2026. A portfolio concept for Maya Rao, a fictional artist: a ring-bound book where a name tag drops, ink flowers turn to colour and twelve named cursors build each page. Tagline: “This is my portfolio”. Live site: https://designer-portfolio-book.vercel.app/
+- [Ines Morrow](https://teseract.in/projects/ines-morrow/): Film editor portfolio concept; 2026. A portfolio concept for Ines Morrow, a fictional film and commercial editor, with a scrubbable reel timeline and a before-and-after colour-grade slider. Tagline: “Cuts that keep people watching”. Live site: https://gireeshkumarreddy.github.io/landing-concepts/creative-portfolio/
+- [Maren Holt](https://teseract.in/projects/maren-holt/): Book editor & newsletter concept; 2026. A concept landing page for Maren Holt, a fictional developmental editor with a weekly newsletter: a keycap headline, sample essays, a reader and search. Tagline: “Notes for better books”. Live site: https://gireeshkumarreddy.github.io/landing-concepts/maren-holt/
+- [Gireesh](https://teseract.in/projects/gireesh-portfolio/): Designer portfolio; 2026. A one-page personal site for Gireesh: a portrait hero, an about statement, the kinds of digital work he offers to build and a meeting request. Tagline: “Thoughtful design. Lasting impact.” Live site: https://gireeshuiux.vercel.app/
+- [Gireesh — a designer's working desk](https://teseract.in/projects/gireesh-desk/): UI/UX portfolio; 2026. A six-page personal UI/UX portfolio for Gireesh, styled as a designer’s desk, with a work board, a process scene and illustrative case studies. Tagline: “I turn ‘what if’ into things people love to use.”
+- [GIREESH — Artist · Creative · Storyteller](https://teseract.in/projects/gireesh-cinematic/): Cinematic portfolio; 2026. A single-page cinematic personal portfolio for Gireesh, built from WebGL and video scenes: a walk-out opening, a creative universe, a journey through time. Tagline: “Welcome to my world”.
+
+## Pages
+
+- [Home](https://teseract.in/): TESERACT Creative Studios designs and builds interactive, tailor-made websites and digital experiences for businesses across India and worldwide.
+- [Who we are](https://teseract.in/who-we-are/): TESERACT is a digital creative studio focused on design, technology and experiences, working with businesses, founders and teams that want to be different.
+- [What we create](https://teseract.in/what-we-create/): Website design & UI/UX, development, landing pages, e-commerce, interactive & 3D, brand identity, product & SaaS, AI & automation and digital strategy.
+- [Our approach](https://teseract.in/our-approach/): Our website process in nine steps: understand, define, explore, design, refine, build, test, launch and evolve. Great work doesn’t happen in one step.
+- [The work](https://teseract.in/work/): Our portfolio of client websites, e-commerce stores and self-initiated concepts, including SaaS landing pages, by TESERACT Creative Studios.
+- [Client stories](https://teseract.in/client-stories/): We believe the best measure of our work is what our clients think after working with us. Good work starts with good collaboration.
+- [Contact](https://teseract.in/contact/): Have an idea, a new business or a website that needs a complete rethink? Tell us what you have in mind — you don’t need a perfect brief.

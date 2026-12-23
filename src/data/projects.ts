@@ -135,6 +135,7 @@ export const projects: Project[] = [
       "Grounding validator enforcing file-path & line-number citations",
     ],
     githubUrl: "https://github.com/Arvindhan4706/CodeMind",
+    image: "/projects/codemind-icon.png",
     schematic: "codemind",
     caseStudy: {
       overview:
