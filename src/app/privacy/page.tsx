@@ -4,7 +4,7 @@ import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Privacy",
-  description: `How ${siteConfig.name} and NEXORA DIGITAL handle contact form details.`,
+  description: `How ${siteConfig.name} and Teseract Creative Studios handle contact form details.`,
 };
 
 export default function PrivacyPage() {

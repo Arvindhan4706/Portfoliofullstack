@@ -157,7 +157,7 @@ const CursorPill = () => {
 };
 
 const assistantPrompts = [
-  "Hi, I'm the NEXORA assistant. Ask me anything about the studio.",
+  "Hi, I'm the Teseract Creative Studios assistant. Ask me anything about the studio.",
   "Planning a website? Ask me how we work.",
   "Curious what we build? Ask me.",
   "Selling online? Ask me about online stores.",
@@ -220,7 +220,7 @@ const QuickLauncher = () => {
             <div className="flex items-start justify-between gap-2 pb-2.5 border-b border-white/[0.08]">
               <div>
                 <div className="text-[13px] font-medium">
-                  NEXORA Studio Assistant
+                  Teseract Creative Studios Studio Assistant
                 </div>
                 <div className="text-[11px] text-[#f4f4f2]/55 mt-0.5">
                   Answers from this site. Anything else goes to Arvindhan.

@@ -10,8 +10,8 @@ import { CornerDots, Reveal, STUDIO_EASE } from "@/components/motion/MotionPrimi
 
 const faqs = [
   {
-    q: "What does NEXORA DIGITAL do?",
-    a: "NEXORA DIGITAL is the independent web design, full-stack development, and applied AI practice founded by Arvindhan SM. We create interactive, thoughtful and tailor-made websites and digital experiences for businesses that want to be different.",
+    q: "What does Teseract Creative Studios do?",
+    a: "Teseract Creative Studios is the independent web design, full-stack development, and applied AI practice founded by Arvindhan SM. We create interactive, thoughtful and tailor-made websites and digital experiences for businesses that want to be different.",
   },
   {
     q: "I want a website for my business. Where do I start?",
@@ -71,7 +71,7 @@ const faqs = [
   },
   {
     q: "Who builds the projects?",
-    a: "Every project is architected and engineered directly by Arvindhan SM — founder of NEXORA DIGITAL and B.Tech AI & Data Science engineer at Chennai Institute of Technology (graduating May 2028) — with zero agency middlemen.",
+    a: "Every project is architected and engineered directly by Arvindhan SM — founder of Teseract Creative Studios and B.Tech AI & Data Science engineer at Chennai Institute of Technology (graduating May 2028) — with zero agency middlemen.",
   },
 ];
 
@@ -94,7 +94,7 @@ export const FaqSection = () => {
         </Reveal>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-20 items-start">
-          {/* Sticky left card matching exact Stitch .faq-card beveled gradient */}
+          {/* Sticky left card matching exact reference.mp4 .faq-card */}
           <Reveal className="lg:col-span-4 lg:sticky lg:top-28">
             <div className="relative ts-faq-card p-8 md:p-10 space-y-5">
               <CornerDots />

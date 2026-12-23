@@ -51,7 +51,7 @@ export const Highlights = () => {
       num: "04",
       value: siteConfig.education.graduation,
       title: "B.Tech AI & Data Science",
-      desc: "Chennai Institute of Technology · Building independently via NEXORA DIGITAL.",
+      desc: "Chennai Institute of Technology · Building independently via Teseract Creative Studios.",
       accent: "text-tertiary",
       numColor: "text-tertiary",
       icon: <GraduationCap size={20} aria-hidden="true" />,

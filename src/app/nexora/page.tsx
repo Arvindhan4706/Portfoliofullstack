@@ -5,8 +5,8 @@ import { siteConfig } from "@/data/site";
 import { Reveal, RollText } from "@/components/motion/MotionPrimitives";
 
 export const metadata: Metadata = {
-  title: "NEXORA DIGITAL",
-  description: `NEXORA DIGITAL is the independent digital development practice of ${siteConfig.name}, building AI-powered applications, full-stack web platforms, and automation systems.`,
+  title: "Teseract Creative Studios",
+  description: `Teseract Creative Studios is the independent digital development practice of ${siteConfig.name}, building AI-powered applications, full-stack web platforms, and automation systems.`,
 };
 
 const pillars = [
@@ -48,7 +48,7 @@ export default function NexoraPage() {
           </Reveal>
           <Reveal delay={0.04}>
             <h1 className="text-[52px] sm:text-[84px] md:text-[116px] font-light leading-[0.94] tracking-[-0.052em]">
-              NEXORA DIGITAL
+              Teseract Creative Studios
             </h1>
           </Reveal>
           <Reveal delay={0.08}>
@@ -58,7 +58,7 @@ export default function NexoraPage() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="text-[16px] md:text-[18px] font-light leading-[1.65] text-[#f4f4f2]/65 max-w-2xl">
-              NEXORA DIGITAL is the independent digital development practice of{" "}
+              Teseract Creative Studios is the independent digital development practice of{" "}
               {siteConfig.name}, focused on building AI-powered applications,
               full-stack web platforms, automation systems, chatbots, and
               tailor-made UI/UX solutions.

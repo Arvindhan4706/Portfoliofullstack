@@ -23,18 +23,18 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: `${siteConfig.name} | NEXORA DIGITAL — Creative Website Design & AI Studio`,
+    default: `${siteConfig.name} | Teseract Creative Studios — Creative Website Design & AI Studio`,
     template: `%s | ${siteConfig.name}`,
   },
   description:
-    "We don’t build ordinary websites. Interactive, thoughtful, and tailor-made web platforms and AI-powered digital experiences by Arvindhan SM — NEXORA DIGITAL.",
+    "We don’t build ordinary websites. Interactive, thoughtful, and tailor-made web platforms and AI-powered digital experiences by Arvindhan SM — Teseract Creative Studios.",
   metadataBase: new URL(siteConfig.siteUrl),
   alternates: {
     canonical: siteConfig.siteUrl,
   },
   keywords: [
     "Arvindhan SM",
-    "NEXORA DIGITAL",
+    "Teseract Creative Studios",
     "Website Design Studio",
     "Full-Stack Developer",
     "AI Engineer",
@@ -47,17 +47,17 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: siteConfig.name, url: siteConfig.github }],
   openGraph: {
-    title: `${siteConfig.name} | NEXORA DIGITAL — Creative Website Design & AI Studio`,
+    title: `${siteConfig.name} | Teseract Creative Studios — Creative Website Design & AI Studio`,
     description:
       "We create interactive, thoughtful and tailor-made digital experiences for businesses that want to be different.",
     url: siteConfig.siteUrl,
-    siteName: `${siteConfig.name} — NEXORA DIGITAL`,
+    siteName: `${siteConfig.name} — Teseract Creative Studios`,
     type: "website",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} | NEXORA DIGITAL`,
+    title: `${siteConfig.name} | Teseract Creative Studios`,
     description:
       "We create interactive, thoughtful and tailor-made digital experiences for businesses that want to be different.",
   },

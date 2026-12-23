@@ -65,7 +65,7 @@ export const siteConfig = {
     "Booking select client web platforms, AI workflow integrations, and full-stack product builds.",
   about: {
     intro:
-      "I am Arvindhan SM, a B.Tech Artificial Intelligence and Data Science student at Chennai Institute of Technology (graduating May 2028). Alongside my academic work, I run NEXORA DIGITAL, an independent digital development practice building production websites, full-stack systems, and applied AI tools for real businesses and teams.",
+      "I am Arvindhan SM, a B.Tech Artificial Intelligence and Data Science student at Chennai Institute of Technology (graduating May 2028). Alongside my academic work, I run Teseract Creative Studios, an independent digital development practice building production websites, full-stack systems, and applied AI tools for real businesses and teams.",
     engineeringApproach:
       "My work starts from the underlying system rather than just the surface UI: parsing code into Tree-sitter ASTs and dependency graphs in CodeMind, processing 16 kHz audio waveforms through PyTorch graph attention networks in VoiceGuard AI, or architecting tenant-isolated portals with Drizzle ORM, PostgreSQL, and Decimal.js in LedgerOS.",
     researchInterests:
@@ -337,7 +337,7 @@ export const siteConfig = {
     {
       id: "nexora-digital",
       title: "Founder & Independent Developer",
-      organization: "NEXORA DIGITAL",
+      organization: "Teseract Creative Studios",
       category: "Independent Practice",
       period: "2025 — Present",
       location: "Chennai, India",

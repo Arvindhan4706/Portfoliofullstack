@@ -204,21 +204,21 @@ export const Services = () => {
   return (
     <section
       id="services"
-      data-chapter="dark"
-      data-tone="dark"
-      className="relative bg-black text-[#f4f4f2] py-24 md:py-36"
+      data-chapter="light"
+      data-tone="light"
+      className="relative bg-transparent text-[var(--ink)] py-24 md:py-36 transition-colors duration-500"
     >
       <div className="max-w-[1344px] mx-auto px-6 md:px-12 space-y-6">
-        {/* Centered Header block matching Stitch home_2.png */}
+        {/* Centered Header block matching reference.mp4 Sheet 2 */}
         <Reveal className="max-w-2xl mx-auto text-center mb-16 md:mb-20 space-y-5 flex flex-col items-center">
           <span className="pill-label">What We Create</span>
-          <h2 className="text-[40px] sm:text-[52px] md:text-[62px] font-light leading-[1.04] tracking-[-0.045em] text-[#f4f4f2]">
+          <h2 className="text-[40px] sm:text-[52px] md:text-[62px] font-light leading-[1.04] tracking-[-0.045em] text-[var(--ink)]">
             Digital experiences built{" "}
-            <em className="italic font-light text-[#f4f4f2]">
+            <em className="italic font-light text-[var(--ink)]">
               around your business.
             </em>
           </h2>
-          <p className="text-[15px] md:text-[17px] font-light leading-[1.55] text-[#f4f4f2]/62 max-w-md">
+          <p className="text-[15px] md:text-[17px] font-light leading-[1.55] text-[var(--muted-strong)] max-w-md">
             We don&apos;t believe in fixed packages.
             <br />
             Every business has different goals, audiences and challenges.
@@ -227,37 +227,37 @@ export const Services = () => {
           </p>
         </Reveal>
 
-        {/* Rows 1 & 2 — Wide Dark Horizontal Bento Cards matching Stitch home_2.png */}
+        {/* Rows 1 & 2 — Wide Horizontal Bento Cards with CornerDots & Folder Icons */}
         <div className="flex flex-col gap-5">
           {primaryRows.map((svc, idx) => (
             <motion.article
               key={svc.id}
               id={svc.id}
-              initial={{ opacity: 0.45, y: 20 }}
+              initial={{ opacity: 0.4, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: "some" }}
               transition={{ duration: 0.45, delay: idx * 0.04, ease: STUDIO_EASE }}
-              className="group relative ts-dark-frame p-3 md:p-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch text-[#f4f4f2]"
+              className="group relative ts-svc-frame p-3 md:p-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch text-[#0b0b0b]"
             >
               <CornerDots />
-              <div className="relative z-[2] lg:col-span-5 ts-dark-card p-7 md:p-10 flex flex-col justify-between gap-6">
+              <div className="relative z-[2] lg:col-span-5 rounded-[28px] bg-white ts-svc-shadow p-7 md:p-10 flex flex-col justify-between gap-6">
                 <div className="space-y-4">
-                  {/* Layered silver folder paper-fan icon matching Stitch home_2.png */}
+                  {/* Layered folder paper-fan icon matching reference.mp4 Sheet 2 */}
                   <div className="svc-folder">
-                    <div className="absolute inset-0 rounded-[10px] bg-white/[0.12] border border-white/[0.14]" />
-                    <span className="absolute -top-1.5 left-1.5 w-5 h-2.5 rounded-t-[5px] bg-white/[0.14] border-t border-x border-white/[0.14]" />
-                    <span className="svc-folder-paper-a absolute inset-x-2 top-1.5 bottom-3 rounded-[4px] bg-[#f4f4f2]/90 border border-black/20 shadow-xs" />
-                    <span className="svc-folder-paper-b absolute inset-x-2.5 top-2 bottom-2.5 rounded-[4px] bg-white border border-black/10" />
-                    <div className="absolute inset-x-0 bottom-0 h-[31px] rounded-[9px] bg-[#2a2a2c] border border-white/[0.18] flex items-center justify-center shadow-[0_2px_10px_rgba(0,0,0,0.5)]">
-                      <span className="text-[11px] font-medium tabular-nums tracking-[0.06em] text-[#f4f4f2]/85">
+                    <div className="absolute inset-0 rounded-[10px] bg-[#e6e6e6] border border-black/[0.08]" />
+                    <span className="absolute -top-1.5 left-1.5 w-5 h-2.5 rounded-t-[5px] bg-[#e6e6e6] border-t border-x border-black/[0.08]" />
+                    <span className="svc-folder-paper-a absolute inset-x-2 top-1.5 bottom-3 rounded-[4px] bg-white border border-black/[0.1] shadow-xs" />
+                    <span className="svc-folder-paper-b absolute inset-x-2.5 top-2 bottom-2.5 rounded-[4px] bg-[#fafafa] border border-black/[0.08]" />
+                    <div className="absolute inset-x-0 bottom-0 h-[31px] rounded-[9px] bg-[#f2f2f2] border border-black/[0.12] flex items-center justify-center shadow-[0_2px_8px_rgba(0,0,0,0.06)]">
+                      <span className="text-[11px] font-medium tabular-nums tracking-[0.06em] text-[#0b0b0b]/75">
                         {svc.num}
                       </span>
                     </div>
                   </div>
-                  <h3 className="text-[28px] md:text-[34px] font-light leading-[1.12] tracking-[-0.04em] text-[#f4f4f2]">
+                  <h3 className="text-[28px] md:text-[34px] font-light leading-[1.12] tracking-[-0.04em] text-[#0b0b0b]">
                     {svc.title}
                   </h3>
-                  <p className="text-[14px] md:text-[15px] font-light leading-[1.6] text-[#f4f4f2]/62">
+                  <p className="text-[14px] md:text-[15px] font-light leading-[1.6] text-[#0b0b0b]/65">
                     {svc.desc}
                   </p>
                 </div>
@@ -266,9 +266,9 @@ export const Services = () => {
                   {svc.chips.map(({ label, Icon }) => (
                     <span
                       key={label}
-                      className="inline-flex items-center gap-1.5 rounded-[10px] border border-white/[0.12] bg-white/[0.04] px-2.5 py-1.5 text-[11.5px] font-normal tracking-[-0.01em] text-[#f4f4f2]/78"
+                      className="inline-flex items-center gap-1.5 rounded-[10px] border border-black/[0.08] bg-[#f4f4f2] px-2.5 py-1.5 text-[11.5px] font-medium tracking-[-0.015em] text-[#0b0b0b]/80"
                     >
-                      <Icon size={13} strokeWidth={1.6} className="text-[#f4f4f2]/55 shrink-0" />
+                      <Icon size={13} strokeWidth={1.6} className="text-[#0b0b0b]/55 shrink-0" />
                       {label}
                     </span>
                   ))}
@@ -318,57 +318,62 @@ export const Services = () => {
                   delay: Math.min(cIdx * 0.05, 0.14),
                   ease: STUDIO_EASE,
                 }}
-                className="group relative ts-dark-card text-[#f4f4f2] p-6 md:p-7 flex flex-col justify-between gap-7 overflow-hidden transition-transform duration-300"
+                className="group relative rounded-[36px] bg-[#f7f7f5] ts-svc-shadow text-[#0b0b0b] p-6 md:p-7 flex flex-col justify-between gap-7 overflow-hidden transition-transform duration-300"
               >
                 <CornerDots />
                 <div className="relative z-[2] space-y-4">
-                  <h3 className="text-[26px] md:text-[30px] font-light leading-[1.12] tracking-[-0.04em] text-[#f4f4f2]">
+                  <h3 className="text-[26px] md:text-[30px] font-light leading-[1.12] tracking-[-0.04em] text-[#0b0b0b]">
                     {svc.title}
                   </h3>
-                  <p className="text-[13.5px] font-light leading-[1.6] text-[#f4f4f2]/62">
+                  <p className="text-[13.5px] font-light leading-[1.6] text-[#0b0b0b]/65">
                     {svc.desc}
                   </p>
                   <div className="flex flex-wrap gap-1.5 pt-1">
                     {svc.chips.map(({ label, Icon }) => (
                       <span
                         key={label}
-                        className="inline-flex items-center gap-1 rounded-[9px] border border-white/[0.12] bg-white/[0.04] px-2.5 py-1 text-[11px] font-normal tracking-[-0.01em] text-[#f4f4f2]/80"
+                        className="inline-flex items-center gap-1 rounded-[9px] border border-black/[0.08] bg-white px-2.5 py-1 text-[11px] font-medium tracking-[-0.015em] text-[#0b0b0b]/78"
                       >
-                        <Icon size={12} strokeWidth={1.6} className="text-[#f4f4f2]/55 shrink-0" />
+                        <Icon size={12} strokeWidth={1.6} className="text-[#0b0b0b]/55 shrink-0" />
                         {label}
                       </span>
                     ))}
                     {svc.moreCount && (
                       <Link
                         href={`/services#${svc.id}`}
-                        className="inline-flex items-center rounded-[9px] bg-[#f4f4f2] hover:bg-white px-2.5 py-1 text-[11px] font-medium text-black transition-colors"
+                        className="inline-flex items-center rounded-[9px] bg-[#1c1c1c] hover:bg-black px-2.5 py-1 text-[11px] font-medium text-[#f4f4f2] transition-colors"
                       >
-                        +{svc.moreCount} ↗
+                        +{svc.moreCount}
                       </Link>
                     )}
                   </div>
                 </div>
 
                 {svc.prismCard ? (
-                  /* Special dark 3D prism centerpiece matching Stitch home_2.png */
+                  /* Special 3D prism centerpiece with orbiting white micro-pills matching Stitch Sheet 2 */
                   <Link
                     href={`/services#${svc.id}`}
                     data-cursor="Explore AI"
-                    className="relative z-[2] block h-[196px] w-full rounded-[20px] overflow-hidden bg-[#0a0a0a] border border-white/[0.12] flex items-center justify-center"
+                    className="relative z-[2] block h-[196px] w-full rounded-[20px] overflow-hidden bg-[#eaeae8] border border-black/[0.06]"
                   >
-                    <svg viewBox="0 0 120 120" fill="currentColor" aria-hidden="true" className="w-24 h-24 text-[#f4f4f2] drop-shadow-[0_0_28px_rgba(255,255,255,0.22)] transition-transform duration-700 group-hover:scale-110 group-hover:rotate-12">
-                      <path d="M50 0.73 L92.11 73.66 L7.89 73.66Z M6.14 24.03 L47.76 0 L6.14 55.27Z M66.81 8.41 L93.86 24.03 L93.86 72.09Z M8.38 75.97 L77.05 84.38 L50 100Z" transform="translate(10,10)" />
-                    </svg>
-                    <span className="absolute top-3 left-3 rounded-full bg-black/80 border border-white/[0.15] text-[#f4f4f2]/85 px-2.5 py-1 text-[10px] font-normal backdrop-blur-md">
+                    <Image
+                      src={svc.previewImg}
+                      alt="3D faceted prism representing AI and automation"
+                      fill
+                      sizes="320px"
+                      loading="eager"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <span className="absolute top-3 left-3 rounded-full bg-white/95 border border-black/[0.08] px-2.5 py-1 text-[10px] font-medium shadow-xs">
                       AI Experiences
                     </span>
-                    <span className="absolute top-3 right-3 rounded-full bg-black/80 border border-white/[0.15] text-[#f4f4f2]/85 px-2.5 py-1 text-[10px] font-normal backdrop-blur-md">
+                    <span className="absolute top-3 right-3 rounded-full bg-white/95 border border-black/[0.08] px-2.5 py-1 text-[10px] font-medium shadow-xs">
                       AI Interfaces
                     </span>
-                    <span className="absolute bottom-3 left-3 rounded-full bg-black/80 border border-white/[0.15] text-[#f4f4f2]/85 px-2.5 py-1 text-[10px] font-normal backdrop-blur-md">
+                    <span className="absolute bottom-3 left-3 rounded-full bg-white/95 border border-black/[0.08] px-2.5 py-1 text-[10px] font-medium shadow-xs">
                       API Integrations
                     </span>
-                    <span className="absolute bottom-3 right-3 rounded-full bg-black/80 border border-white/[0.15] text-[#f4f4f2]/85 px-2.5 py-1 text-[10px] font-normal backdrop-blur-md">
+                    <span className="absolute bottom-3 right-3 rounded-full bg-white/95 border border-black/[0.08] px-2.5 py-1 text-[10px] font-medium shadow-xs">
                       Workflow Automation
                     </span>
                   </Link>
@@ -414,11 +419,11 @@ export const Services = () => {
           </div>
         ))}
 
-        {/* Centered white CTA button matching Stitch home_2.png */}
+        {/* Centered black CTA button */}
         <div className="pt-12 flex justify-center">
           <Link
             href="/services"
-            className="group inline-flex items-center gap-2 rounded-full bg-[#f4f4f2] text-black px-8 py-4 text-[14px] font-medium tracking-[-0.01em] hover:bg-white transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98]"
+            className="group inline-flex items-center gap-2 rounded-full bg-[#0b0b0b] text-[#f4f4f2] px-8 py-4 text-[14px] font-medium tracking-[-0.01em] hover:bg-black transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98]"
           >
             <RollText>See all services</RollText>
             <ArrowRight

@@ -19,7 +19,7 @@ export const About = () => {
               <div className="relative aspect-[4/5] overflow-hidden pt-4">
                 <Image
                   src="/profile/arvindhan-profile.png"
-                  alt={`${siteConfig.name} — Founder of NEXORA DIGITAL`}
+                  alt={`${siteConfig.name} — Founder of Teseract Creative Studios`}
                   fill
                   sizes="(max-width: 1024px) 100vw, 480px"
                   className="object-contain object-bottom scale-[1.03] transition-transform duration-700 ease-out group-hover:scale-[1.07]"

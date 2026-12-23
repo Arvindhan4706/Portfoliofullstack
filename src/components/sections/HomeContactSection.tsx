@@ -101,7 +101,7 @@ export const HomeContactSection = () => {
             </h2>
             <p className="font-body text-[18px] leading-[28px] text-on-surface-variant max-w-prose">
               Available for full-stack web platforms, AI product integrations,
-              and automation systems through NEXORA DIGITAL. Direct reply within
+              and automation systems through Teseract Creative Studios. Direct reply within
               24 hours with clear scope and milestones.
             </p>
 

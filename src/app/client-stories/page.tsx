@@ -4,7 +4,7 @@ import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Client Stories",
-  description: `How ${siteConfig.name} and NEXORA DIGITAL collaborate with clients from proposal to launch.`,
+  description: `How ${siteConfig.name} and Teseract Creative Studios collaborate with clients from proposal to launch.`,
 };
 
 export default function ClientStoriesPage() {

@@ -41,7 +41,7 @@ export default function OpenGraphImage() {
               fontFamily: "monospace",
             }}
           >
-            {siteConfig.name} {"//"} NEXORA DIGITAL
+            {siteConfig.name} {"//"} Teseract Creative Studios
           </div>
           <div
             style={{

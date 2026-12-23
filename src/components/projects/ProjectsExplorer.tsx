@@ -127,29 +127,29 @@ export const ProjectsExplorer = () => {
         </div>
       </section>
 
-      {/* S2 — Dark Transition Strip matching pure obsidian Stitch zip */}
+      {/* S2 — Light Transition Strip (reference.mp4 Sheet 8) */}
       <section
-        data-chapter="dark"
-        data-tone="dark"
-        className="bg-black text-[#f4f4f2] py-20 md:py-28 border-y border-white/[0.08]"
+        data-chapter="light"
+        data-tone="light"
+        className="bg-transparent text-[var(--ink)] py-20 md:py-28 border-b border-black/[0.08] transition-colors duration-500"
       >
         <div className="max-w-[1344px] mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          <h2 className="lg:col-span-6 text-[36px] sm:text-[48px] md:text-[56px] font-light leading-[1.04] tracking-[-0.045em] text-[#f4f4f2]">
+          <h2 className="lg:col-span-6 text-[36px] sm:text-[48px] md:text-[56px] font-light leading-[1.04] tracking-[-0.045em]">
             Every project starts with a different challenge.
           </h2>
-          <div className="lg:col-span-6 space-y-5 divide-y divide-white/[0.08]">
+          <div className="lg:col-span-6 space-y-5 divide-y divide-black/[0.08]">
             {[
               { n: "01", t: "Some need a complete digital transformation." },
               { n: "02", t: "Some need a better way to sell." },
               { n: "03", t: "Some need to explain something complicated." },
               { n: "04", t: "Some simply need to be seen differently." },
             ].map((row) => (
-              <div key={row.n} className="pt-4 flex items-baseline gap-4 text-[18px] font-light text-[#f4f4f2]/82">
-                <span className="text-[11px] tabular-nums text-[#f4f4f2]/45">{row.n}</span>
+              <div key={row.n} className="pt-4 flex items-baseline gap-4 text-[18px] font-light text-[#0b0b0b]/82">
+                <span className="text-[11px] tabular-nums text-[#0b0b0b]/45">{row.n}</span>
                 <span>{row.t}</span>
               </div>
             ))}
-            <div className="pt-5 text-[24px] font-light tracking-[-0.025em] text-[#f4f4f2]">
+            <div className="pt-5 text-[24px] font-light tracking-[-0.025em]">
               There is no single formula.
             </div>
           </div>

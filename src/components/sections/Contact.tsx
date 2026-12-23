@@ -198,16 +198,16 @@ export const Contact = () => {
         </div>
       </section>
 
-      {/* S2 — Obsidian Dark Start a Project Card matching contact_nexora_digital/screen.png */}
+      {/* S2 — Adaptive Start a Project Card: Dark top-of-page -> morphs Light while scrolling (Sheet 10) */}
       <section
         id="project-form"
-        data-chapter="dark"
-        data-tone="dark"
-        className="relative bg-black text-[#f4f4f2] py-10 md:py-20 pb-24"
+        data-chapter="light"
+        data-chapter-at="0.18"
+        className="relative bg-transparent text-[var(--ink)] py-10 md:py-24 pb-24 transition-colors duration-500"
       >
         <div className="max-w-[1220px] mx-auto px-6 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
           {/* Main Form Card */}
-          <div className="relative lg:col-span-8 ts-dark-card p-7 sm:p-10 md:p-12">
+          <div className="relative lg:col-span-8 rounded-[28px] border border-[var(--line)] bg-[var(--surface-1)] p-7 sm:p-10 md:p-12 transition-colors duration-500">
             <CornerDots />
             <div className="relative z-[2]">
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--line)] pb-6 mb-8">

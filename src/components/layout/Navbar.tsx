@@ -26,7 +26,7 @@ const drawerLinks = [
   { name: "Client Stories", href: "/client-stories" },
   { name: "Research", href: "/research" },
   { name: "Tech Stack", href: "/tech-stack" },
-  { name: "NEXORA DIGITAL", href: "/nexora" },
+  { name: "Teseract Creative Studios", href: "/nexora" },
   { name: "Resume", href: "/resume" },
 ];
 
@@ -81,7 +81,7 @@ export const Navbar = () => {
               {siteConfig.name}
             </span>
             <span className="text-[9px] font-normal tracking-[0.26em] opacity-65 uppercase mt-1">
-              NEXORA DIGITAL
+              Teseract Creative Studios
             </span>
           </div>
         </Link>

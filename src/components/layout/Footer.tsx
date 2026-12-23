@@ -89,7 +89,7 @@ export const Footer = () => {
                 {siteConfig.name}
               </div>
               <div className="mt-4 md:mt-6 text-[12px] sm:text-[18px] md:text-[22px] font-light tracking-[0.52em] text-[#f4f4f2]/65 uppercase pl-[0.52em] whitespace-nowrap">
-                NEXORA DIGITAL
+                Teseract Creative Studios
               </div>
             </div>
           </div>
@@ -206,7 +206,7 @@ export const Footer = () => {
                     {siteConfig.name}
                   </span>
                   <span className="text-[8px] tracking-[0.28em] text-[#f4f4f2]/55 uppercase mt-1">
-                    NEXORA DIGITAL
+                    Teseract Creative Studios
                   </span>
                 </div>
               </Link>
@@ -284,7 +284,7 @@ export const Footer = () => {
           <div className="border-t border-white/[0.06] pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[11px] text-[#f4f4f2]/45">
             <div className="flex flex-wrap items-center gap-4">
               <span>
-                © {year} {siteConfig.name} · NEXORA DIGITAL. All rights reserved.
+                © {year} {siteConfig.name} · Teseract Creative Studios. All rights reserved.
               </span>
               <Link href="/research" className="hover:text-[#f4f4f2] transition-colors">
                 Research

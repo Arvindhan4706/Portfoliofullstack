@@ -94,12 +94,12 @@ export const Hero = () => {
           </div>
         </div>
 
-        {/* Kicker — exact Stitch .hero__kicker */}
+        {/* Kicker */}
         <span className="text-[12px] md:text-[13px] tracking-[0.16em] font-medium uppercase text-[#f4f4f2]/62 mb-4">
           Website Design &amp; Development Studio
         </span>
 
-        {/* Main H1 — exact Stitch Inter Tight tight geometric display */}
+        {/* Main H1 */}
         <h1 className="text-[42px] sm:text-[62px] md:text-[74px] lg:text-[82px] font-normal leading-[0.96] tracking-[-0.048em] text-[#f4f4f2] max-w-[880px] text-balance">
           We don&apos;t build ordinary websites.
         </h1>
@@ -114,7 +114,7 @@ export const Hero = () => {
           digital presence around your business, your audience and your vision.
         </p>
 
-        {/* CTA Buttons with + You micro-reveal and vertical text roll */}
+        {/* CTA Buttons */}
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           <Link
             href="/contact"

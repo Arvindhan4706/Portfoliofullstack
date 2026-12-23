@@ -42,11 +42,11 @@ export const IdeaSection = () => {
       {/* Upper Giant Headline + Gloved Hand Pulling Thread with Callout Node Lines */}
       <div className="relative max-w-[1440px] mx-auto pt-20 md:pt-32">
         <div className="px-6 md:px-12 flex items-center justify-end mb-4 text-[10px] sm:text-[11px] tracking-[0.14em] uppercase text-[#f4f4f2]/55">
-          <span>{`ARVINDHAN SM`} · NEXORA DIGITAL</span>
+          <span>{`ARVINDHAN SM`} · Teseract Creative Studios</span>
         </div>
 
         <Reveal className="relative z-10 px-6 md:px-12">
-          <h2 className="text-[42px] sm:text-[68px] md:text-[96px] lg:text-[122px] font-light leading-[0.925] tracking-[-0.057em] text-[#f4f4f2] whitespace-normal lg:whitespace-nowrap">
+          <h2 className="text-[42px] sm:text-[68px] md:text-[96px] lg:text-[124px] font-light leading-[0.93] tracking-[-0.055em] text-[#f4f4f2] whitespace-normal lg:whitespace-nowrap">
             Your business is unique.
             <br />
             Your website should be too.

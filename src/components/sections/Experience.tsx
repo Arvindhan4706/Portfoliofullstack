@@ -40,8 +40,7 @@ export const Experience = () => {
               Verified roles &amp; delivery.
             </h2>
             <p className="text-[15px] font-light leading-[1.65] text-[#0b0b0b]/68">
-              Organizational leadership, independent practice under NEXORA
-              DIGITAL, client software delivery, and incoming internship status.
+              Organizational leadership, independent practice under Teseract Creative Studios, client software delivery, and incoming internship status.
             </p>
           </div>
 

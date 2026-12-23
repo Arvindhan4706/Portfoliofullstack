@@ -134,7 +134,7 @@ export const IntroLoader = () => {
                 transition={{ duration: 0.48, delay: 1.05, ease: [0.22, 1, 0.36, 1] }}
                 className="mt-2 text-[10px] sm:text-[11px] font-normal tracking-[0.32em] uppercase text-[#f4f4f2]"
               >
-                NEXORA DIGITAL
+                Teseract Creative Studios
               </motion.span>
             </div>
           </div>

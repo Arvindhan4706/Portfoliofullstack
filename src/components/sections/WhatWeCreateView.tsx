@@ -78,7 +78,7 @@ const detailedServices: DetailedService[] = [
     title: "Interactive & 3D",
     desc: "Don’t just show people. Let them experience it. We create digital experiences using motion, interaction and 3D.",
     chips: ["Scroll animations", "Interactive storytelling", "Product interactions", "Micro-interactions", "Cinematic experiences"],
-    dark: true,
+    dark: false,
     flip: true,
     previewImg: "/projects/youthfest.png",
     previewLabel: "YouthFest 2026",
@@ -113,7 +113,7 @@ const detailedServices: DetailedService[] = [
     title: "AI & Automation",
     desc: "Make your business work smarter. Practical LLM experiences, RAG pipelines, intelligent dashboards and automated workflows.",
     chips: ["AI Experiences", "Workflow Automation", "AI Interfaces", "Internal Tools", "Intelligent Dashboards", "API Integrations"],
-    dark: true,
+    dark: false,
     prismCenterpiece: true,
     previewImg: "/teseract/services_3d_prism.jpg",
     previewLabel: "AI & Automation",
@@ -125,7 +125,7 @@ const detailedServices: DetailedService[] = [
     title: "Digital Strategy",
     desc: "Before we build, we think. We align positioning, architecture, content hierarchy and user research before shipping.",
     chips: ["Digital Positioning", "Website Strategy", "User Research", "Competitor Analysis", "Content Structure"],
-    dark: true,
+    dark: false,
     flip: true,
     previewImg: "/projects/atmosyn.png",
     previewLabel: "Atmosyn",
@@ -260,20 +260,25 @@ export const WhatWeCreateView = () => {
               {/* Media Column — 3D Prism special showcase on 07 AI & Automation */}
               <div className={`lg:col-span-7 ${svc.flip ? "lg:order-1" : ""}`}>
                 {svc.prismCenterpiece ? (
-                  <div className="relative h-full min-h-[340px] rounded-[24px] overflow-hidden bg-[#0a0a0a] border border-white/[0.1] flex items-center justify-center">
-                    <svg viewBox="0 0 120 120" fill="currentColor" aria-hidden="true" className="w-36 h-36 text-[#f4f4f2] drop-shadow-[0_0_40px_rgba(255,255,255,0.2)]">
-                      <path d="M50 0.73 L92.11 73.66 L7.89 73.66Z M6.14 24.03 L47.76 0 L6.14 55.27Z M66.81 8.41 L93.86 24.03 L93.86 72.09Z M8.38 75.97 L77.05 84.38 L50 100Z" transform="translate(10,10)" />
-                    </svg>
-                    <span className="hidden sm:inline-flex absolute top-6 left-6 rounded-full bg-black/80 border border-white/[0.15] text-[#f4f4f2]/85 px-3.5 py-1.5 text-[11px] backdrop-blur-md">
+                  <div className="relative h-full min-h-[340px] rounded-[24px] overflow-hidden bg-[#eaeae8] border border-black/[0.06]">
+                    <Image
+                      src={svc.previewImg}
+                      alt="3D faceted geometric prism representing AI and automation"
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 56vw"
+                      loading="eager"
+                      className="object-cover"
+                    />
+                    <span className="hidden sm:inline-flex absolute top-6 left-6 rounded-full bg-white/95 border border-black/[0.08] px-3.5 py-1.5 text-[11px] shadow-sm">
                       AI Experiences
                     </span>
-                    <span className="hidden sm:inline-flex absolute top-8 right-6 rounded-full bg-black/80 border border-white/[0.15] text-[#f4f4f2]/85 px-3.5 py-1.5 text-[11px] backdrop-blur-md">
+                    <span className="hidden sm:inline-flex absolute top-8 right-6 rounded-full bg-white/95 border border-black/[0.08] px-3.5 py-1.5 text-[11px] shadow-sm">
                       Workflow Automation
                     </span>
-                    <span className="hidden sm:inline-flex absolute bottom-8 left-8 rounded-full bg-black/80 border border-white/[0.15] text-[#f4f4f2]/85 px-3.5 py-1.5 text-[11px] backdrop-blur-md">
+                    <span className="hidden sm:inline-flex absolute bottom-8 left-8 rounded-full bg-white/95 border border-black/[0.08] px-3.5 py-1.5 text-[11px] shadow-sm">
                       Intelligent Dashboards
                     </span>
-                    <span className="hidden sm:inline-flex absolute bottom-6 right-8 rounded-full bg-black/80 border border-white/[0.15] text-[#f4f4f2]/85 px-3.5 py-1.5 text-[11px] backdrop-blur-md">
+                    <span className="hidden sm:inline-flex absolute bottom-6 right-8 rounded-full bg-white/95 border border-black/[0.08] px-3.5 py-1.5 text-[11px] shadow-sm">
                       API Integrations
                     </span>
                   </div>
@@ -330,7 +335,7 @@ export const WhatWeCreateView = () => {
             </p>
           </Reveal>
 
-          {/* WHAT'S INSIDE 3x2 grid (6 cards) matching Stitch what_we_create screen.png */}
+          {/* WHAT'S INSIDE 3x2 grid matching reference.mp4 Sheet 7 */}
           <div className="space-y-4">
             <span className="text-[10px] tracking-[0.18em] uppercase text-[#f4f4f2]/45 block">
               What&apos;s Inside
@@ -386,7 +391,6 @@ export const WhatWeCreateView = () => {
             </div>
           </div>
 
-          {/* Brand kits we've made heading matching Stitch #3 */}
           <div className="space-y-5">
             <h3 className="text-[28px] md:text-[36px] font-light tracking-[-0.035em] text-[#f4f4f2]">
               Brand kits we&apos;ve made
@@ -400,7 +404,7 @@ export const WhatWeCreateView = () => {
                     Kit 01
                   </span>
                   <h3 className="text-[24px] font-light tracking-[-0.03em]">
-                    NEXORA DIGITAL
+                    Teseract Creative Studios
                   </h3>
                 </div>
                 <span className="text-[11px] text-[#f4f4f2]/45 uppercase tracking-[0.1em]">
@@ -412,7 +416,7 @@ export const WhatWeCreateView = () => {
                 <div className="sm:col-span-2 relative h-28 rounded-[18px] overflow-hidden border border-white/15 bg-[#060606]">
                   <Image
                     src="/brand/nexora-logo.svg"
-                    alt="NEXORA DIGITAL full logo lockup"
+                    alt="Teseract Creative Studios full logo lockup"
                     fill
                     sizes="360px"
                     loading="eager"
@@ -423,7 +427,7 @@ export const WhatWeCreateView = () => {
                 <div className="relative h-28 rounded-[18px] overflow-hidden border border-white/15 bg-[#060606]">
                   <Image
                     src="/brand/nexora-mark.svg"
-                    alt="NEXORA DIGITAL geometric logo mark"
+                    alt="Teseract Creative Studios geometric logo mark"
                     fill
                     sizes="140px"
                     loading="eager"
@@ -513,35 +517,31 @@ export const WhatWeCreateView = () => {
         </div>
       </section>
 
-      {/* S4 — Dark Horizontal Closing CTA Card matching Stitch what_we_create screen.png */}
+      {/* S4 — Light Closing CTA matching reference.mp4 Sheet 7 */}
       <section
         id="create-cta"
-        data-chapter="dark"
-        data-tone="dark"
-        className="relative bg-black text-[#f4f4f2] py-16 md:py-24 px-6"
+        data-chapter="light"
+        data-tone="light"
+        className="relative bg-transparent text-[var(--ink)] py-24 md:py-32 text-center border-t border-black/[0.08] transition-colors duration-500"
       >
-        <div className="max-w-4xl mx-auto ts-dark-card p-8 md:p-12 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-          <div className="md:col-span-6 space-y-4">
-            <div className="w-11 h-11 rounded-2xl bg-white/[0.06] border border-white/[0.14] flex items-center justify-center text-[#f4f4f2]">
-              <BrandMark className="w-5 h-5" />
-            </div>
-            <h2 className="text-[34px] sm:text-[42px] font-light leading-[1.04] tracking-[-0.045em] text-[#f4f4f2]">
-              Not sure what you need?
-            </h2>
+        <div className="max-w-3xl mx-auto px-6 space-y-6 flex flex-col items-center">
+          <div className="w-12 h-12 rounded-2xl bg-black/[0.05] border border-black/[0.12] flex items-center justify-center text-[#0b0b0b]">
+            <BrandMark className="w-6 h-6" />
           </div>
-          <div className="md:col-span-6 space-y-5">
-            <p className="text-[15px] font-light leading-[1.6] text-[#f4f4f2]/65">
-              That&apos;s completely fine. Tell us what you&apos;re trying to
-              achieve. We&apos;ll help you figure out what needs to be built.
-            </p>
-            <Link
-              href="/contact"
-              className="group inline-flex items-center gap-2 rounded-full bg-[#f4f4f2] text-[#0b0b0b] px-7 py-3.5 text-[13.5px] font-medium hover:bg-white transition-transform hover:scale-[1.02]"
-            >
-              <RollText>Let&apos;s Talk</RollText>
-              <ArrowRight size={14} />
-            </Link>
-          </div>
+          <h2 className="text-[40px] sm:text-[56px] font-light leading-[1.02] tracking-[-0.045em]">
+            Not sure what you need?
+          </h2>
+          <p className="text-[16px] md:text-[18px] font-light text-[#0b0b0b]/65 max-w-lg">
+            That&apos;s completely fine. Tell us what you&apos;re trying to
+            achieve. We&apos;ll help you figure out what needs to be built.
+          </p>
+          <Link
+            href="/contact"
+            className="group inline-flex items-center gap-2 rounded-full bg-[#0b0b0b] text-[#f4f4f2] px-8 py-4 text-[14px] font-medium hover:bg-black transition-transform hover:scale-[1.02]"
+          >
+            <RollText>Let&apos;s Talk</RollText>
+            <ArrowRight size={14} />
+          </Link>
         </div>
       </section>
     </div>

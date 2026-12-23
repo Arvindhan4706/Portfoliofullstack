@@ -72,7 +72,7 @@ const capabilities = [
   {
     num: "CAPABILITY 06",
     title: "Product Engineering",
-    desc: "Bridging design craft and software engineering under NEXORA DIGITAL.",
+    desc: "Bridging design craft and software engineering under Teseract Creative Studios.",
     accent: "text-tertiary",
   },
 ];
@@ -92,7 +92,7 @@ export const WhyWorkWithMe = () => {
       <div className="max-w-7xl mx-auto px-6 flex flex-col gap-10">
         <Reveal>
           <span className="font-label text-[11px] tracking-[0.08em] text-tertiary uppercase">
-            WHY CLIENTS &amp; TEAMS CHOOSE NEXORA DIGITAL
+            WHY CLIENTS &amp; TEAMS CHOOSE Teseract Creative Studios
           </span>
           <h2 className="font-display text-4xl sm:text-5xl md:text-[64px] md:leading-[64px] tracking-[0.02em] text-on-surface uppercase mt-1">
             WHY WORK WITH ME
