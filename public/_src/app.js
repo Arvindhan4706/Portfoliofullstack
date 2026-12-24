@@ -3009,7 +3009,7 @@ function t(t,i,e){return Math.max(t,Math.min(i,e))}var i=class{isRunning=!1;valu
      tap on the board the next one.
    - Quotes: scroll-linked ink (--p on the figure); quote 2's full stop lights up orange when the swap completes.
    - Restore (#why): tap / click / Enter (keydown) / Space (keyup) toggles a struck line, never on key repeat; each
-     line's description tells its state; when "Gireesh wanted to build something different." reaches the reading
+     line's description tells its state; when "Arvindhan wanted to build something different." reaches the reading
      line, the lines still struck restore themselves (once).
    - Teaser: the route strip plays once at 40 % visible, replays on tap (and on mouse enter, throttled).
    One rAF loop serves every job, only while one of them is on screen; all jobs read layout first, then write.

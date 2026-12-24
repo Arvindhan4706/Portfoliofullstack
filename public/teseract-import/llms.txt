@@ -8,11 +8,11 @@ From the first idea to the final interaction, we design and build your digital p
 
 - Name: TESERACT Creative Studios (TESERACT), spelled with one S. Tesseract is a geometric concept associated with a fourth dimension. For the agency, the name represents thinking beyond the obvious, exploring new dimensions of digital experiences, and building work that goes beyond ordinary websites. Not affiliated with other companies or software named Tesseract.
 - Tagline: Build beyond the ordinary.
-- Founder: [Gireesh](https://teseract.in/who-we-are/#founder) — Founder · Product Designer · Business & Technology
+- Founder: [Arvindhan](https://teseract.in/who-we-are/#founder) — Founder · Product Designer · Business & Technology
 - Website: https://teseract.in/
 - Where we work: Remotely, with businesses, founders and teams across India and worldwide.
-- Contact: gireesh.uiux@gmail.com; [contact page](https://teseract.in/contact/)
-- Profiles: Instagram https://www.instagram.com/itsgireesh.uiux/, LinkedIn https://www.linkedin.com/in/gireesh-kumar-reddy-kolli-/, GitHub https://github.com/gireeshkumarreddy (the founder's own, used by the studio until it has company pages)
+- Contact: arvindhan476@gmail.com; [contact page](https://teseract.in/contact/)
+- Profiles: Instagram https://www.instagram.com/arvindhansm/, LinkedIn https://www.linkedin.com/in/arvindhan-kumar-reddy-kolli-/, GitHub https://github.com/Arvindhan4706 (the founder's own, used by the studio until it has company pages)
 
 ## What we create
 
@@ -46,8 +46,8 @@ We make complex things feel simple.
 
 ## The founder
 
-Gireesh — Founder · Product Designer · Business & Technology.
-With nearly five years of professional experience across aviation, business, technology and digital innovation, Gireesh brings together a multidisciplinary perspective shaped by different industries and disciplines.
+Arvindhan — Founder · Product Designer · Business & Technology.
+With nearly five years of professional experience across aviation, business, technology and digital innovation, Arvindhan brings together a multidisciplinary perspective shaped by different industries and disciplines.
 
 ## Frequently asked questions
 
@@ -85,7 +85,7 @@ Fan pieces are unofficial and not affiliated with the rights holders.
 - [Avani Homes](https://teseract.in/projects/avani-homes/): Home builder, Greater Houston; 2026. A new website for Avani Homes, a home builder in Greater Houston: search in plain words, an AI Home Match, the Ask Avani home guide, every home on one map and a design studio. Tagline: “Rooted in Living.”
 - [SoBat](https://teseract.in/projects/so-bat/): Building contractor, France; 2026. A new French and English website for SoBat, a Montévrain building contractor: a flat renovated stage by stage as you scroll, a three-step quote form and La visite, a walk through a house being built. Tagline: “Construire. Rénover. Transformer.”
 - [Vesper](https://teseract.in/projects/vesper/): Architectural lighting concept; 2026. A concept storefront for Vesper, an architectural-lighting brand concept: a shop, four collections and a day/night mode; no real orders are processed. Tagline: “Objects of light for quiet architecture — calm by day, generous after dark.” Live site: https://wall-lights.vercel.app/
-- [Sedile](https://teseract.in/projects/sedile/): 3D chair showroom concept; 2026. A concept 3D showroom and demo store for office chairs under the invented brand Sedile, with a Chair Finder, real-time 3D views and a demo checkout. Tagline: “Explore our collection and find the chair that fits your work style.” Live site: https://gireeshkumarreddy.github.io/Sedile/
+- [Sedile](https://teseract.in/projects/sedile/): 3D chair showroom concept; 2026. A concept 3D showroom and demo store for office chairs under the invented brand Sedile, with a Chair Finder, real-time 3D views and a demo checkout. Tagline: “Explore our collection and find the chair that fits your work style.” Live site: https://Arvindhan4706.github.io/Sedile/
 
 ### Fashion & Jewellery
 
@@ -117,18 +117,18 @@ Fan pieces are unofficial and not affiliated with the rights holders.
 
 - [AeroSkys](https://teseract.in/projects/aeroskys/): Travel booking; 2026. A travel booking website for AeroSkys to search and book flights, hotels, holiday packages and buses; a working prototype in which bookings are simulated. Tagline: “Book your trip in a few clicks.” Live site: https://aeroskys.vercel.app/
 - [Vynk Network](https://teseract.in/projects/vynk/): Travel eSIM; 2026. A travel eSIM store for Vynk Network: compare plans by destination and get a QR-code eSIM; in this preview build, accounts, codes and payments are simulated. Tagline: “Global data. No roaming. Total freedom.” Live site: https://vynk-zeta.vercel.app/
-- [Hidden Stories](https://teseract.in/projects/hidden-stories/): Short-stay homes, Hyderabad; 2026. A website for Hidden Stories, eight short-stay homes in Hyderabad: a scroll-driven story around a home-tour film, then search and booking in demo mode. Tagline: “Your stay. Your story.” Live site: https://gireeshkumarreddy.github.io/hidden/
-- [Mundaka Surf Academy](https://teseract.in/projects/mundaka-surf-academy/): Surf school, Bizkaia; 2026. A Spanish and English website for Mundaka Surf Academy in Mundaka, Bizkaia: lessons, instructors, surf forecasts, a gallery and tide-calendar booking in demo mode. Tagline: “Surf lessons at Europe’s most famous left-hand wave, for every level.” Live site: https://gireeshkumarreddy.github.io/mundaka-surf-academy/
+- [Hidden Stories](https://teseract.in/projects/hidden-stories/): Short-stay homes, Hyderabad; 2026. A website for Hidden Stories, eight short-stay homes in Hyderabad: a scroll-driven story around a home-tour film, then search and booking in demo mode. Tagline: “Your stay. Your story.” Live site: https://Arvindhan4706.github.io/hidden/
+- [Mundaka Surf Academy](https://teseract.in/projects/mundaka-surf-academy/): Surf school, Bizkaia; 2026. A Spanish and English website for Mundaka Surf Academy in Mundaka, Bizkaia: lessons, instructors, surf forecasts, a gallery and tide-calendar booking in demo mode. Tagline: “Surf lessons at Europe’s most famous left-hand wave, for every level.” Live site: https://Arvindhan4706.github.io/mundaka-surf-academy/
 - [The Window Seat](https://teseract.in/projects/the-window-seat/): Airline booking concept; 2026. A concept website for The Window Seat, a scroll-through Emirates flight: lift the shade, follow the A380, pick a seat on the cabin map, meet the crew and land in Italy. Not affiliated with Emirates. Tagline: “Lift the shade.” Live site: https://window-seat-concept.vercel.app/
 
 ### Apps & SaaS
 
 - [TSE](https://teseract.in/projects/tse/): Matchmaking service concept; 2026. A landing page concept for TSE, a date-to-marry matchmaking service in India: an illustrated cast whose eyes follow the cursor, chats that type themselves and a know-yourself lab. Tagline: “the opposite of a swipe app.” Live site: https://tse-v1.vercel.app/
-- [LiveCV](https://teseract.in/projects/livecv/): Resume & career platform; 2026. A resume-builder website for LiveCV that turns a resume into one permanent live link, shown with example profiles the site labels illustrative. Tagline: “Your career is bigger than a resume.” Live site: https://gireeshkumarreddy.github.io/Livecv/
-- [Sagewell](https://teseract.in/projects/sagewell/): AI reasoning SaaS concept; 2026. A concept landing page for Sagewell, an invented AI reasoning model for developers and teams, with a prompt composer and a reasoning-trace demo. Tagline: “The model that thinks before it speaks.” Live site: https://gireeshkumarreddy.github.io/landing-concepts/sagewell/
-- [Vantline](https://teseract.in/projects/vantline/): Decision-intelligence SaaS concept; 2026. A concept landing page for Vantline, an invented decision-intelligence copilot that explains what changed in your numbers, shown with sample data. Tagline: “Know what changed and what to do about it.” Live site: https://gireeshkumarreddy.github.io/landing-concepts/vantline/
-- [Tidings](https://teseract.in/projects/tidings/): Chat-commerce SaaS concept; 2026; not affiliated with WhatsApp or Meta. A concept landing page for Tidings, an invented chat-commerce platform for small shops and restaurants, with clickable phone chats and a campaign builder. Tagline: “WhatsApp campaigns customers actually want to open”. Live site: https://gireeshkumarreddy.github.io/landing-concepts/tidings/
-- [Emberpost](https://teseract.in/projects/emberpost/): People-first email SaaS concept; 2026. A concept landing page for Emberpost, an invented people-first email app that files every email under its sender, with a clickable sample inbox. Tagline: “Email organised around the people behind it.” Live site: https://gireeshkumarreddy.github.io/landing-concepts/emberpost/
+- [LiveCV](https://teseract.in/projects/livecv/): Resume & career platform; 2026. A resume-builder website for LiveCV that turns a resume into one permanent live link, shown with example profiles the site labels illustrative. Tagline: “Your career is bigger than a resume.” Live site: https://Arvindhan4706.github.io/Livecv/
+- [Sagewell](https://teseract.in/projects/sagewell/): AI reasoning SaaS concept; 2026. A concept landing page for Sagewell, an invented AI reasoning model for developers and teams, with a prompt composer and a reasoning-trace demo. Tagline: “The model that thinks before it speaks.” Live site: https://Arvindhan4706.github.io/landing-concepts/sagewell/
+- [Vantline](https://teseract.in/projects/vantline/): Decision-intelligence SaaS concept; 2026. A concept landing page for Vantline, an invented decision-intelligence copilot that explains what changed in your numbers, shown with sample data. Tagline: “Know what changed and what to do about it.” Live site: https://Arvindhan4706.github.io/landing-concepts/vantline/
+- [Tidings](https://teseract.in/projects/tidings/): Chat-commerce SaaS concept; 2026; not affiliated with WhatsApp or Meta. A concept landing page for Tidings, an invented chat-commerce platform for small shops and restaurants, with clickable phone chats and a campaign builder. Tagline: “WhatsApp campaigns customers actually want to open”. Live site: https://Arvindhan4706.github.io/landing-concepts/tidings/
+- [Emberpost](https://teseract.in/projects/emberpost/): People-first email SaaS concept; 2026. A concept landing page for Emberpost, an invented people-first email app that files every email under its sender, with a clickable sample inbox. Tagline: “Email organised around the people behind it.” Live site: https://Arvindhan4706.github.io/landing-concepts/emberpost/
 
 ### Events & Weddings
 
@@ -147,11 +147,11 @@ Fan pieces are unofficial and not affiliated with the rights holders.
 ### Portfolios
 
 - [Maya Rao](https://teseract.in/projects/maya-rao/): Artist portfolio concept; 2026. A portfolio concept for Maya Rao, a fictional artist: a ring-bound book where a name tag drops, ink flowers turn to colour and twelve named cursors build each page. Tagline: “This is my portfolio”. Live site: https://designer-portfolio-book.vercel.app/
-- [Ines Morrow](https://teseract.in/projects/ines-morrow/): Film editor portfolio concept; 2026. A portfolio concept for Ines Morrow, a fictional film and commercial editor, with a scrubbable reel timeline and a before-and-after colour-grade slider. Tagline: “Cuts that keep people watching”. Live site: https://gireeshkumarreddy.github.io/landing-concepts/creative-portfolio/
-- [Maren Holt](https://teseract.in/projects/maren-holt/): Book editor & newsletter concept; 2026. A concept landing page for Maren Holt, a fictional developmental editor with a weekly newsletter: a keycap headline, sample essays, a reader and search. Tagline: “Notes for better books”. Live site: https://gireeshkumarreddy.github.io/landing-concepts/maren-holt/
-- [Gireesh](https://teseract.in/projects/gireesh-portfolio/): Designer portfolio; 2026. A one-page personal site for Gireesh: a portrait hero, an about statement, the kinds of digital work he offers to build and a meeting request. Tagline: “Thoughtful design. Lasting impact.” Live site: https://gireeshuiux.vercel.app/
-- [Gireesh — a designer's working desk](https://teseract.in/projects/gireesh-desk/): UI/UX portfolio; 2026. A six-page personal UI/UX portfolio for Gireesh, styled as a designer’s desk, with a work board, a process scene and illustrative case studies. Tagline: “I turn ‘what if’ into things people love to use.”
-- [GIREESH — Artist · Creative · Storyteller](https://teseract.in/projects/gireesh-cinematic/): Cinematic portfolio; 2026. A single-page cinematic personal portfolio for Gireesh, built from WebGL and video scenes: a walk-out opening, a creative universe, a journey through time. Tagline: “Welcome to my world”.
+- [Ines Morrow](https://teseract.in/projects/ines-morrow/): Film editor portfolio concept; 2026. A portfolio concept for Ines Morrow, a fictional film and commercial editor, with a scrubbable reel timeline and a before-and-after colour-grade slider. Tagline: “Cuts that keep people watching”. Live site: https://Arvindhan4706.github.io/landing-concepts/creative-portfolio/
+- [Maren Holt](https://teseract.in/projects/maren-holt/): Book editor & newsletter concept; 2026. A concept landing page for Maren Holt, a fictional developmental editor with a weekly newsletter: a keycap headline, sample essays, a reader and search. Tagline: “Notes for better books”. Live site: https://Arvindhan4706.github.io/landing-concepts/maren-holt/
+- [Arvindhan](https://teseract.in/projects/arvindhan-portfolio/): Designer portfolio; 2026. A one-page personal site for Arvindhan: a portrait hero, an about statement, the kinds of digital work he offers to build and a meeting request. Tagline: “Thoughtful design. Lasting impact.” Live site: https://arvindhanuiux.vercel.app/
+- [Arvindhan — a designer's working desk](https://teseract.in/projects/arvindhan-desk/): UI/UX portfolio; 2026. A six-page personal UI/UX portfolio for Arvindhan, styled as a designer’s desk, with a work board, a process scene and illustrative case studies. Tagline: “I turn ‘what if’ into things people love to use.”
+- [arvindhan — Artist · Creative · Storyteller](https://teseract.in/projects/arvindhan-cinematic/): Cinematic portfolio; 2026. A single-page cinematic personal portfolio for Arvindhan, built from WebGL and video scenes: a walk-out opening, a creative universe, a journey through time. Tagline: “Welcome to my world”.
 
 ## Pages
 
