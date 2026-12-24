@@ -6,7 +6,7 @@ const root = process.cwd();
 const source = process.env.TESERACT_SOURCE || "C:\\Users\\arvin\\Downloads\\teseract1-main\\teseract1-main";
 const publicDir = path.join(root, "public");
 const importedDir = path.join(publicDir, "teseract-import");
-const portraitUrl = "/stitch/arvindhan_portrait.jpg";
+const portraitUrl = "/profile/arvindhan-founder.png";
 const meetingImageSource = "C:\\Users\\arvin\\AppData\\Local\\Temp\\codex-clipboard-e5f97621-2693-41b2-846d-27ca9d238098.png";
 const meetingImageUrl = "/assets/agency/agency-meeting-arvindhan.png";
 if (path.resolve(path.dirname(importedDir)) !== path.resolve(publicDir)) {
@@ -50,20 +50,20 @@ const projectsSource = fs.readFileSync(path.join(root, "src", "data", "projects.
 const compiledProjects = ts.transpile(projectsSource, { module: ts.ModuleKind.CommonJS });
 const projectModule = { exports: {} };
 new Function("exports", "require", "module", compiledProjects)(projectModule.exports, require, projectModule);
-const projectImageDirectory = path.join(publicDir, "projects");
+const projectImageDirectory = path.join(publicDir, "assets", "projects");
 const availableProjectImages = fs.readdirSync(projectImageDirectory)
   .filter((file) => /\.(?:png|jpe?g|webp)$/i.test(file))
   .sort((a, b) => a.localeCompare(b));
-const availableImagePaths = new Set(availableProjectImages.map((file) => `/projects/${file}`));
+const availableImagePaths = new Set(availableProjectImages.map((file) => `/assets/projects/${file}`));
 const usedImagePaths = new Set();
 const ownProjects = projectModule.exports.projects.flatMap((project) => {
-  const image = project.image || (project.slug === "codemind" ? "/projects/codemind-icon.png" : undefined);
+  const image = project.image || (project.slug === "codemind" ? "/assets/projects/codemind-icon.png" : undefined);
   if (!image || !availableImagePaths.has(image) || usedImagePaths.has(image)) return [];
   usedImagePaths.add(image);
   return [{ ...project, image }];
 });
 for (const filename of availableProjectImages) {
-  const image = `/projects/${filename}`;
+  const image = `/assets/projects/${filename}`;
   if (usedImagePaths.has(image)) continue;
   const baseName = path.parse(filename).name;
   const title = baseName.replace(/[-_]+/g, " ").replace(/\b[a-z]/g, (letter) => letter.toUpperCase());
@@ -269,6 +269,19 @@ function updatePortraitAndFounder(html) {
   return replaceElementInner(html, "fdr-name__l1", letters);
 }
 
+function updateFounderJourney(html) {
+  const lines = [
+    "Curiosity sparks ideas.",
+    "Engineering turns ideas into intelligent systems.",
+    "Intelligent systems become products that solve real problems.",
+  ];
+  let index = 0;
+  return html.replace(/(<span class="fdr-dep__t">)[\s\S]*?(<\/span>)/g, (match, open, close) => {
+    if (index >= lines.length) return match;
+    return `${open}${escapeHtml(lines[index++])}${close}`;
+  });
+}
+
 const htmlFiles = [];
 function walk(directory) {
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
@@ -281,6 +294,7 @@ walk(importedDir);
 for (const filename of htmlFiles) {
   let html = fs.readFileSync(filename, "utf8");
   html = updatePortraitAndFounder(html);
+  if (filename === path.join(importedDir, "who-we-are", "index.html")) html = updateFounderJourney(html);
   html = updateStructuredProjectLists(html);
   html = html.replace(/TESERACT(?=[\s\u00a0]+Creative[\s\u00a0]+Studios)/g, "Teseract");
   html = html.replace(/(<span class="fdr-bar__b">)TESERACT(<\/span>)/g, "$1Teseract Creative Studios$2");
@@ -298,4 +312,5 @@ for (const filename of htmlFiles) {
 const stylesheet = path.join(publicDir, "styles.css");
 fs.appendFileSync(stylesheet, "\n/* Fit the founder name and center the requested footer copy. */\n.fdr-name{container-type:inline-size;min-width:0}.fdr-name .fdr-name__l1,.fdr-name--plate .fdr-name__l1,.fdr-name--frame .fdr-name__l1{font-size:20cqi;line-height:1}.fdr-bar{white-space:normal;line-height:1.25;flex-wrap:wrap}.fdr-bar__a{flex:none}.fdr-bar__b{min-width:0;white-space:normal}.ft-bar__meta{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.ft-bar__legal{justify-content:center}.ft-bar__motto{justify-self:center}\n");
 
+require(path.join(root, "scripts", "personalize-what-we-create.cjs"));
 console.log(`Prepared Teseract frontend with ${ownProjects.length} image-backed portfolio projects.`);

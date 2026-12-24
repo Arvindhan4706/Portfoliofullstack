@@ -1,0 +1,19 @@
+/* Show complete portfolio screenshots inside their existing frames. */
+img[src*="/assets/projects/"],
+img[src*="../assets/projects/"],
+img[src*="./assets/projects/"] {
+  object-fit: contain !important;
+  object-position: center !important;
+  scale: 1 !important;
+}
+
+img[src*="/assets/media/"] {
+  object-fit: contain !important;
+  object-position: center !important;
+  scale: 1 !important;
+}
+
+.licensed-project-video {
+  object-fit: contain;
+  object-position: center;
+}
