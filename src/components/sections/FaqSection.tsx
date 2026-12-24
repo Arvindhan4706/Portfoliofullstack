@@ -71,7 +71,7 @@ const faqs = [
   },
   {
     q: "Who builds the projects?",
-    a: "Every project is architected and engineered directly by Arvindhan SM — founder of Teseract Creative Studios and B.Tech AI & Data Science engineer at Chennai Institute of Technology (graduating May 2028) — with zero agency middlemen.",
+    a: "Every project is architected and engineered directly by Arvindhan SM — founder of Teseract Creative Studios and B.Tech AI & Data Science engineer at Chennai Institute of Technology (expected graduation: November 2027) — with zero agency middlemen.",
   },
 ];
 

@@ -50,22 +50,22 @@ export const siteConfig = {
     degree: "B.Tech — Artificial Intelligence and Data Science",
     institution: "Chennai Institute of Technology",
     location: "Chennai, India",
-    graduation: "May 2028",
-    status: "6th Semester · Expected Graduation: May 2028",
+    graduation: "November 2027",
+    status: "B.Tech AI & Data Science · Expected Graduation: November 2027",
   },
   location: "Chennai, India",
   email: "arvindhan476@gmail.com",
   whatsapp: "+917339524706",
   whatsappLink:
     "https://wa.me/917339524706?text=Hi%20Arvindhan,%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20connect.",
-  linkedin: "https://www.linkedin.com/in/arvindhansm",
+  linkedin: "https://www.linkedin.com/in/arvindhansm/",
   github: "https://github.com/Arvindhan4706",
   siteUrl: "https://portfoliofullstack-weld.vercel.app",
   availabilityNote:
     "Booking select client web platforms, AI workflow integrations, and full-stack product builds.",
   about: {
     intro:
-      "I am Arvindhan SM, a B.Tech Artificial Intelligence and Data Science student at Chennai Institute of Technology (graduating May 2028). Alongside my academic work, I run Teseract Creative Studios, an independent digital development practice building production websites, full-stack systems, and applied AI tools for real businesses and teams.",
+      "I am Arvindhan SM, a B.Tech Artificial Intelligence and Data Science student at Chennai Institute of Technology (expected graduation: November 2027). Alongside my academic work, I run Teseract Creative Studios, an independent digital development practice building production websites, full-stack systems, and applied AI tools for real businesses and teams.",
     engineeringApproach:
       "My work starts from the underlying system rather than just the surface UI: parsing code into Tree-sitter ASTs and dependency graphs in CodeMind, processing 16 kHz audio waveforms through PyTorch graph attention networks in VoiceGuard AI, or architecting tenant-isolated portals with Drizzle ORM, PostgreSQL, and Decimal.js in LedgerOS.",
     researchInterests:

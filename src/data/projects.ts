@@ -135,7 +135,7 @@ export const projects: Project[] = [
       "Grounding validator enforcing file-path & line-number citations",
     ],
     githubUrl: "https://github.com/Arvindhan4706/CodeMind",
-    image: "/projects/codemind-icon.png",
+    image: "/assets/projects/codemind-icon.png",
     schematic: "codemind",
     caseStudy: {
       overview:
@@ -260,7 +260,7 @@ export const projects: Project[] = [
       },
     ],
     liveUrl: "https://aics-extension.vercel.app/",
-    image: "/projects/cybershield.png",
+    image: "/assets/projects/cybershield.png",
     schematic: "cybershield",
     caseStudy: {
       overview:
@@ -482,7 +482,7 @@ export const projects: Project[] = [
       },
     ],
     liveUrl: "https://voyage-seven-eta.vercel.app/",
-    image: "/projects/voyage.png",
+    image: "/assets/projects/voyage.png",
     schematic: "voyage",
     caseStudy: {
       overview:
@@ -687,7 +687,7 @@ export const projects: Project[] = [
     ],
     githubUrl: "https://github.com/Arvindhan4706/MECELFAB",
     liveUrl: "https://www.mecelfabpvtltd.com/",
-    image: "/projects/sterling-industrial.png",
+    image: "/assets/projects/sterling-industrial.png",
     schematic: "mecelfab",
     caseStudy: {
       overview:
@@ -786,7 +786,7 @@ export const projects: Project[] = [
     ],
     githubUrl: "https://github.com/Arvindhan4706/class",
     liveUrl: "https://class-rose-alpha.vercel.app/",
-    image: "/projects/nritya-laya.png",
+    image: "/assets/projects/nritya-laya.png",
     schematic: "nrityalaya",
     caseStudy: {
       overview:
@@ -978,7 +978,7 @@ export const projects: Project[] = [
     ],
     githubUrl: "https://github.com/Arvindhan4706/ATMOSYN",
     liveUrl: "https://atmosyn-five.vercel.app/",
-    image: "/projects/atmosyn.png",
+    image: "/assets/projects/atmosyn.png",
     schematic: "atmosyn",
     caseStudy: {
       overview:
@@ -1084,7 +1084,7 @@ export const projects: Project[] = [
       },
     ],
     liveUrl: "https://tamilnadu-smartcare.vercel.app/",
-    image: "/projects/tamilnadu-smartcare.png",
+    image: "/assets/projects/tamilnadu-smartcare.png",
     schematic: "smartcare",
     caseStudy: {
       overview:
@@ -1188,7 +1188,7 @@ export const projects: Project[] = [
       },
     ],
     liveUrl: "https://youthfest-2026.vercel.app/",
-    image: "/projects/youthfest.png",
+    image: "/assets/projects/youthfest.png",
     schematic: "youthfest",
     caseStudy: {
       overview:
@@ -1277,7 +1277,7 @@ export const projects: Project[] = [
     ],
     githubUrl: "https://github.com/Arvindhan4706/cit-portal",
     liveUrl: "https://cit-portal-xi.vercel.app/",
-    image: "/projects/cit-portal.png",
+    image: "/assets/projects/cit-portal.png",
     schematic: "citportal",
     caseStudy: {
       overview:
@@ -1361,7 +1361,7 @@ export const projects: Project[] = [
     ],
     githubUrl: "https://github.com/Arvindhan4706/SnapBooth",
     liveUrl: "https://snap-booth-eight.vercel.app/",
-    image: "/projects/snap-booth.png",
+    image: "/assets/projects/snap-booth.png",
     schematic: "snapbooth",
     caseStudy: {
       overview:
@@ -1449,7 +1449,7 @@ export const projects: Project[] = [
       },
     ],
     liveUrl: "https://resqverse-ai-36xx.vercel.app/",
-    image: "/projects/resqverse.png",
+    image: "/assets/projects/resqverse.png",
     schematic: "resqverse",
     caseStudy: {
       overview:
@@ -1535,7 +1535,7 @@ export const projects: Project[] = [
     ],
     githubUrl: "https://github.com/Arvindhan4706/AegisOS",
     liveUrl: "https://aegisos-blush.vercel.app/",
-    image: "/projects/aegisos.png",
+    image: "/assets/projects/aegisos.png",
     schematic: "aegisos",
     caseStudy: {
       overview:
@@ -1603,7 +1603,7 @@ export const projects: Project[] = [
     ],
     githubUrl: "https://github.com/Arvindhan4706/Yazh_Creations",
     liveUrl: "https://yazh-creations.vercel.app/",
-    image: "/projects/yazh.png",
+    image: "/assets/projects/yazh.png",
     schematic: "yazh",
     caseStudy: {
       overview:
@@ -1757,7 +1757,7 @@ export const projects: Project[] = [
     ],
     githubUrl: "https://github.com/Arvindhan4706/QuizArena",
     liveUrl: "https://andzee.vercel.app/",
-    image: "/projects/andzee.png",
+    image: "/assets/projects/andzee.png",
     schematic: "andzee",
     caseStudy: {
       overview:
@@ -1849,7 +1849,7 @@ export const projects: Project[] = [
     ],
     githubUrl: "https://github.com/Arvindhan4706/LedgerOS",
     liveUrl: "https://ledgeros-pi.vercel.app/",
-    image: "/projects/ledgeros.png",
+    image: "/assets/projects/ledgeros.png",
     schematic: "ledgeros",
     caseStudy: {
       overview:
