@@ -4,7 +4,7 @@ import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "The Work",
-  description: `All verified software engineering, AI, full-stack, and client projects built by ${siteConfig.name} — Teseract Creative Studios.`,
+  description: `All verified software engineering, AI, full-stack, and client projects built by ${siteConfig.name} — Nexus Creative Studios.`,
 };
 
 export default function ProjectsPage() {

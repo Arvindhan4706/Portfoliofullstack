@@ -251,7 +251,7 @@ export const ApproachView = () => {
       >
         <div className="max-w-[1344px] mx-auto px-6 md:px-12">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] pb-5 text-[10px] tracking-[0.2em] uppercase text-[#f4f4f2]/45">
-            <span className="text-[#f4f4f2]/85 tracking-[0.16em]">Teseract Creative Studios</span>
+            <span className="text-[#f4f4f2]/85 tracking-[0.16em]">Nexus Creative Studios</span>
             <div className="hidden sm:flex items-center gap-6">
               <span>Strategy</span>
               <span>Design</span>

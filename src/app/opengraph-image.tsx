@@ -41,7 +41,7 @@ export default function OpenGraphImage() {
               fontFamily: "monospace",
             }}
           >
-            {siteConfig.name} {"//"} Teseract Creative Studios
+            {siteConfig.name} {"//"} Nexus Creative Studios
           </div>
           <div
             style={{

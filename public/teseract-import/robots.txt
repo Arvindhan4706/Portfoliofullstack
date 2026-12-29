@@ -1,4 +1,4 @@
-# TESERACT Creative Studios: search engines and AI assistants are all welcome here.
+# NEXUS Creative Studios: search engines and AI assistants are all welcome here.
 # Named groups follow RFC 9309 (a bot with its own group ignores the * group, so each group allows /).
 
 # Search engines and AI-answer crawlers: these decide whether the studio can be found and cited.
@@ -14,7 +14,7 @@ User-agent: PerplexityBot
 User-agent: Perplexity-User
 Allow: /
 
-# AI model-training crawlers: allowed, so AI models learn who TESERACT is.
+# AI model-training crawlers: allowed, so AI models learn who NEXUS is.
 # To opt out of training only, change "Allow: /" to "Disallow: /" in this group; search and AI answers are unaffected.
 User-agent: GPTBot
 User-agent: ClaudeBot
@@ -29,4 +29,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://teseract.in/sitemap.xml
+Sitemap: https://portfoliofullstack-weld.vercel.app/sitemap.xml

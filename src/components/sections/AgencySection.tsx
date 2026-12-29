@@ -160,7 +160,7 @@ export const AgencySection = () => {
                 href="/about"
                 className="group inline-flex items-center gap-2 text-[12px] text-[#0b0b0b]/68 hover:text-[#0b0b0b] transition-colors"
               >
-                <span>Who we are and why Teseract Creative Studios exists</span>
+                <span>Who we are and why Nexus Creative Studios exists</span>
                 <ArrowRight
                   size={13}
                   className="transition-transform group-hover:translate-x-1"

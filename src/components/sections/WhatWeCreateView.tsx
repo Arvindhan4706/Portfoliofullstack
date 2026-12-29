@@ -38,7 +38,7 @@ const detailedServices: DetailedService[] = [
       "Interaction Design",
     ],
     dark: true,
-    previewImg: "/projects/ledgeros.png",
+    previewImg: "/assets/projects/ledgeros.png",
     previewLabel: "LedgerOS",
     previewHref: "/projects/ledgeros",
   },
@@ -57,7 +57,7 @@ const detailedServices: DetailedService[] = [
     ],
     dark: true,
     flip: true,
-    previewImg: "/projects/sterling-industrial.png",
+    previewImg: "/assets/projects/sterling-industrial.png",
     previewLabel: "MECELFAB",
     previewHref: "/projects/mecelfab",
   },
@@ -68,7 +68,7 @@ const detailedServices: DetailedService[] = [
     desc: "Make buying feel simple. From discovering a product to completing a purchase, we design every step of the experience.",
     chips: ["Product Pages", "Shopping Experiences", "Cart & Checkout", "Payment Integration", "Order Management", "Admin Dashboards"],
     dark: true,
-    previewImg: "/projects/yazh.png",
+    previewImg: "/assets/projects/yazh.png",
     previewLabel: "Yazh Creations",
     previewHref: "/projects/yazh-creations",
   },
@@ -80,7 +80,7 @@ const detailedServices: DetailedService[] = [
     chips: ["Scroll animations", "Interactive storytelling", "Product interactions", "Micro-interactions", "Cinematic experiences"],
     dark: false,
     flip: true,
-    previewImg: "/projects/youthfest.png",
+    previewImg: "/assets/projects/youthfest.png",
     previewLabel: "YouthFest 2026",
     previewHref: "/projects/youthfest-2026",
   },
@@ -91,7 +91,7 @@ const detailedServices: DetailedService[] = [
     desc: "Your brand should feel consistent everywhere. We design your logo and build the brand kit around it: every logo file, your colours, your typefaces and the guidelines.",
     chips: ["Logo Design", "Brand Kits", "Brand Guidelines", "Colour Systems", "Typography", "Digital Assets"],
     dark: true,
-    previewImg: "/projects/nritya-laya.png",
+    previewImg: "/assets/projects/nritya-laya.png",
     previewLabel: "Nritya Laya · Identity",
     previewHref: "/projects/nritya-laya",
   },
@@ -103,7 +103,7 @@ const detailedServices: DetailedService[] = [
     chips: ["Mobile Apps", "Web Apps", "SaaS Platforms", "Dashboards", "User Flows", "Prototypes"],
     dark: true,
     flip: true,
-    previewImg: "/projects/andzee.png",
+    previewImg: "/assets/projects/andzee.png",
     previewLabel: "ANDZEE · QuizArena",
     previewHref: "/projects/andzee-quiz-arena",
   },
@@ -127,7 +127,7 @@ const detailedServices: DetailedService[] = [
     chips: ["Digital Positioning", "Website Strategy", "User Research", "Competitor Analysis", "Content Structure"],
     dark: false,
     flip: true,
-    previewImg: "/projects/atmosyn.png",
+    previewImg: "/assets/projects/atmosyn.png",
     previewLabel: "Atmosyn",
     previewHref: "/projects/atmosyn",
   },
@@ -404,7 +404,7 @@ export const WhatWeCreateView = () => {
                     Kit 01
                   </span>
                   <h3 className="text-[24px] font-light tracking-[-0.03em]">
-                    Teseract Creative Studios
+                    Nexus Creative Studios
                   </h3>
                 </div>
                 <span className="text-[11px] text-[#f4f4f2]/45 uppercase tracking-[0.1em]">
@@ -416,7 +416,7 @@ export const WhatWeCreateView = () => {
                 <div className="sm:col-span-2 relative h-28 rounded-[18px] overflow-hidden border border-white/15 bg-[#060606]">
                   <Image
                     src="/brand/nexora-logo.svg"
-                    alt="Teseract Creative Studios full logo lockup"
+                    alt="Nexus Creative Studios full logo lockup"
                     fill
                     sizes="360px"
                     loading="eager"
@@ -427,7 +427,7 @@ export const WhatWeCreateView = () => {
                 <div className="relative h-28 rounded-[18px] overflow-hidden border border-white/15 bg-[#060606]">
                   <Image
                     src="/brand/nexora-mark.svg"
-                    alt="Teseract Creative Studios geometric logo mark"
+                    alt="Nexus Creative Studios geometric logo mark"
                     fill
                     sizes="140px"
                     loading="eager"
@@ -479,7 +479,7 @@ export const WhatWeCreateView = () => {
 
               <div className="relative h-28 rounded-[18px] overflow-hidden border border-white/15 bg-black">
                 <Image
-                  src="/projects/sterling-industrial.png"
+                  src="/assets/projects/sterling-industrial.png"
                   alt="MECELFAB corporate brand showcase"
                   fill
                   sizes="480px"

@@ -10,20 +10,20 @@ import {
 import { Project, SchematicVariant } from "@/data/projects";
 
 const fallbackScreenshotByVariant: Partial<Record<SchematicVariant, string>> = {
-  cybershield: "/projects/cybershield.png",
-  voyage: "/projects/voyage.png",
-  mecelfab: "/projects/sterling-industrial.png",
-  nrityalaya: "/projects/nritya-laya.png",
-  atmosyn: "/projects/atmosyn.png",
-  smartcare: "/projects/tamilnadu-smartcare.png",
-  youthfest: "/projects/youthfest.png",
-  citportal: "/projects/cit-portal.png",
-  snapbooth: "/projects/snap-booth.png",
-  resqverse: "/projects/resqverse.png",
-  aegisos: "/projects/aegisos.png",
-  yazh: "/projects/yazh.png",
-  andzee: "/projects/andzee.png",
-  ledgeros: "/projects/ledgeros.png",
+  cybershield: "/assets/projects/cybershield.png",
+  voyage: "/assets/projects/voyage.png",
+  mecelfab: "/assets/projects/sterling-industrial.png",
+  nrityalaya: "/assets/projects/nritya-laya.png",
+  atmosyn: "/assets/projects/atmosyn.png",
+  smartcare: "/assets/projects/tamilnadu-smartcare.png",
+  youthfest: "/assets/projects/youthfest.png",
+  citportal: "/assets/projects/cit-portal.png",
+  snapbooth: "/assets/projects/snap-booth.png",
+  resqverse: "/assets/projects/resqverse.png",
+  aegisos: "/assets/projects/aegisos.png",
+  yazh: "/assets/projects/yazh.png",
+  andzee: "/assets/projects/andzee.png",
+  ledgeros: "/assets/projects/ledgeros.png",
 };
 
 interface ProjectSchematicProps {
@@ -78,7 +78,7 @@ export const ProjectSchematic = ({
             <div className="flex items-center gap-2.5">
               <div className="relative w-7 h-7 rounded bg-[#141414] border border-white/[0.12] overflow-hidden shrink-0">
                 <Image
-                  src="/projects/codemind-icon.png"
+                  src="/assets/projects/codemind-icon.png"
                   alt="CodeMind workspace icon"
                   fill
                   sizes="28px"

@@ -7,10 +7,10 @@
       "has": [
         {
           "type": "host",
-          "value": "teseract.pro"
+          "value": "portfoliofullstack-weld.vercel.app"
         }
       ],
-      "destination": "https://teseract.in/$1",
+      "destination": "https://portfoliofullstack-weld.vercel.app/$1",
       "permanent": true
     },
     {
@@ -18,10 +18,10 @@
       "has": [
         {
           "type": "host",
-          "value": "www.teseract.pro"
+          "value": "www.portfoliofullstack-weld.vercel.app"
         }
       ],
-      "destination": "https://teseract.in/$1",
+      "destination": "https://portfoliofullstack-weld.vercel.app/$1",
       "permanent": true
     },
     {
@@ -29,10 +29,10 @@
       "has": [
         {
           "type": "host",
-          "value": "www.teseract.in"
+          "value": "www.portfoliofullstack-weld.vercel.app"
         }
       ],
-      "destination": "https://teseract.in/$1",
+      "destination": "https://portfoliofullstack-weld.vercel.app/$1",
       "permanent": true
     },
     {
@@ -40,10 +40,10 @@
       "has": [
         {
           "type": "host",
-          "value": "teseract-pro.vercel.app"
+          "value": "portfoliofullstack-weld.vercel.app"
         }
       ],
-      "destination": "https://teseract.in/$1",
+      "destination": "https://portfoliofullstack-weld.vercel.app/$1",
       "permanent": true
     },
     {
@@ -92,7 +92,7 @@
         },
         {
           "key": "Access-Control-Allow-Origin",
-          "value": "https://teseract.in"
+          "value": "https://portfoliofullstack-weld.vercel.app"
         },
         {
           "key": "Content-Security-Policy",

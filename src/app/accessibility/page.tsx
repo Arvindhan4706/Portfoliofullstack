@@ -4,7 +4,7 @@ import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Accessibility",
-  description: `Accessibility commitment for ${siteConfig.name} — Teseract Creative Studios.`,
+  description: `Accessibility commitment for ${siteConfig.name} — Nexus Creative Studios.`,
 };
 
 export default function AccessibilityPage() {

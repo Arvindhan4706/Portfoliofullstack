@@ -1,4 +1,4 @@
-/* TESERACT — generated from src/js. Edit the partials, not this file. */
+/* NEXUS — generated from src/js. Edit the partials, not this file. */
 
 /* ---- 00-vendor-lenis.js ---- */
 /*! lenis 1.1.20 | MIT License | https://github.com/darkroomengineering/lenis — vendored, wrapped to avoid leaking globals other than Lenis */
@@ -3330,7 +3330,7 @@ function t(t,i,e){return Math.max(t,Math.min(i,e))}var i=class{isRunning=!1;valu
       });
     }
 
-    /* ---------- 6. restore (Why TESERACT exists) */
+    /* ---------- 6. restore (Why NEXUS exists) */
     function restore() {
       const box = document.querySelector('[data-fdr-rs]');
       if (!box) return;
@@ -5177,7 +5177,7 @@ function t(t,i,e){return Math.max(t,Math.min(i,e))}var i=class{isRunning=!1;valu
 })();
 
 /* ---- 40-chat.js ---- */
-/* Ask TESERACT launcher (markup chrome.chat_dock, look 40-chat.css). Idle: corner obstacles, greeting, living. The
+/* Ask NEXUS launcher (markup chrome.chat_dock, look 40-chat.css). Idle: corner obstacles, greeting, living. The
    chat loads on the first hover / focus / touch or with the greeting (else, or after 4 s: the contact link).
    Living (owner 21 Oct): unscrolled, the mark visits clear spots and says a line now and then (CHAT 'say'); home on
    scroll, menu, dialog, hidden tab; calm after a minute or once opened. Reduced motion or hushed: still. */

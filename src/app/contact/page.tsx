@@ -5,7 +5,7 @@ import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: `Start a project with ${siteConfig.name} and Teseract Creative Studios.`,
+  description: `Start a project with ${siteConfig.name} and Nexus Creative Studios.`,
 };
 
 export default function ContactPage() {

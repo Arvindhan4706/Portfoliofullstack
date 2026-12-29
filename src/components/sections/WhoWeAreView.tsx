@@ -144,7 +144,7 @@ export const WhoWeAreView = () => {
           <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-3">
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center rounded-full bg-[#0b0b0b] text-[#f4f4f2] px-3 py-1 text-[9.5px] tracking-[0.14em] uppercase font-medium">
-                The person behind Teseract Creative Studios
+                The person behind Nexus Creative Studios
               </span>
               <div className="flex items-center gap-1.5">
                 <a
@@ -334,7 +334,7 @@ export const WhoWeAreView = () => {
                 We&apos;re a small studio with big ideas.
               </h2>
               <p className="text-[14px] font-light leading-[1.6] text-[#f4f4f2]/62 max-w-sm">
-                Teseract Creative Studios is a digital creative &amp; engineering studio
+                Nexus Creative Studios is a digital creative &amp; engineering studio
                 focused on design, technology and experiences.
               </p>
             </Reveal>
@@ -353,7 +353,7 @@ export const WhoWeAreView = () => {
             <Reveal className="lg:col-span-3">
               <div className="rounded-[20px] border border-white/[0.12] bg-[#0a0a0a] p-6 space-y-4">
                 <div className="flex items-center justify-between text-[11px] tracking-[0.14em] uppercase text-[#f4f4f2]/55 border-b border-white/[0.08] pb-3">
-                  <span>Teseract Creative Studios</span>
+                  <span>Nexus Creative Studios</span>
                   <span className="tabular-nums">/01</span>
                 </div>
                 <ul className="space-y-2 text-[12px] tracking-[0.14em] uppercase text-[#f4f4f2]/85">
@@ -408,10 +408,10 @@ export const WhoWeAreView = () => {
         <div className="max-w-[1344px] mx-auto px-6 md:px-12 space-y-20">
           <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-3">
-              <span className="pill-label">Why Teseract Creative Studios exists /02</span>
+              <span className="pill-label">Why Nexus Creative Studios exists /02</span>
             </div>
             <h2 className="lg:col-span-9 text-[30px] sm:text-[42px] md:text-[52px] font-light leading-[1.14] tracking-[-0.038em] text-[#f4f4f2]/88">
-              The idea behind Teseract Creative Studios came from a simple observation: businesses
+              The idea behind Nexus Creative Studios came from a simple observation: businesses
               with great ideas were often represented by digital experiences
               that felt{" "}
               <span className="inline-block border border-[#fb2629]/55 bg-[#fb2629]/10 px-2.5 py-0.5 rounded-md text-[#f4f4f2]">
@@ -473,7 +473,7 @@ export const WhoWeAreView = () => {
                 {siteConfig.name} wanted to build something different.
               </h3>
               <p className="text-[16px] md:text-[17px] font-light leading-[1.68] text-[#f4f4f2]/65 max-w-xl">
-                Teseract Creative Studios brings together strategy, design and engineering
+                Nexus Creative Studios brings together strategy, design and engineering
                 to create digital experiences that are not only visually
                 distinctive, but also intuitive, purposeful and built around the
                 people using them.
@@ -572,7 +572,7 @@ export const WhoWeAreView = () => {
           <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.14em] text-[#0b0b0b]/50 border-b border-black/[0.1] pb-5">
             <span>How We Think</span>
             <span>Our Philosophy</span>
-            <span>Teseract Creative Studios</span>
+            <span>Nexus Creative Studios</span>
           </div>
 
           <div className="space-y-24">
