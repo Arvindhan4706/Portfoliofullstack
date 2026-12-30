@@ -7,10 +7,10 @@
       "has": [
         {
           "type": "host",
-          "value": "portfoliofullstack-weld.vercel.app"
+          "value": "lexuscreativestudios.vercel.app"
         }
       ],
-      "destination": "https://portfoliofullstack-weld.vercel.app/$1",
+      "destination": "https://lexuscreativestudios.vercel.app/$1",
       "permanent": true
     },
     {
@@ -18,10 +18,10 @@
       "has": [
         {
           "type": "host",
-          "value": "www.portfoliofullstack-weld.vercel.app"
+          "value": "www.lexuscreativestudios.vercel.app"
         }
       ],
-      "destination": "https://portfoliofullstack-weld.vercel.app/$1",
+      "destination": "https://lexuscreativestudios.vercel.app/$1",
       "permanent": true
     },
     {
@@ -29,10 +29,10 @@
       "has": [
         {
           "type": "host",
-          "value": "www.portfoliofullstack-weld.vercel.app"
+          "value": "www.lexuscreativestudios.vercel.app"
         }
       ],
-      "destination": "https://portfoliofullstack-weld.vercel.app/$1",
+      "destination": "https://lexuscreativestudios.vercel.app/$1",
       "permanent": true
     },
     {
@@ -40,10 +40,10 @@
       "has": [
         {
           "type": "host",
-          "value": "portfoliofullstack-weld.vercel.app"
+          "value": "lexuscreativestudios.vercel.app"
         }
       ],
-      "destination": "https://portfoliofullstack-weld.vercel.app/$1",
+      "destination": "https://lexuscreativestudios.vercel.app/$1",
       "permanent": true
     },
     {
@@ -87,7 +87,7 @@
         },
         {
           "key": "Access-Control-Allow-Origin",
-          "value": "https://portfoliofullstack-weld.vercel.app"
+          "value": "https://lexuscreativestudios.vercel.app"
         },
         {
           "key": "Content-Security-Policy",

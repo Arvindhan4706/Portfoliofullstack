@@ -60,7 +60,7 @@ export const siteConfig = {
     "https://wa.me/917339524706?text=Hi%20Arvindhan,%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20connect.",
   linkedin: "https://www.linkedin.com/in/arvindhansm/",
   github: "https://github.com/Arvindhan4706",
-  siteUrl: "https://portfoliofullstack-weld.vercel.app",
+  siteUrl: "https://lexuscreativestudios.vercel.app",
   availabilityNote:
     "Booking select client web platforms, AI workflow integrations, and full-stack product builds.",
   about: {
