@@ -4,7 +4,7 @@ import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "What We Create",
-  description: `Website design, development, e-commerce, interactive & 3D, brand kits, SaaS apps, AI & automation by ${siteConfig.name} — Nexus Creative Studios.`,
+  description: `Website design, development, e-commerce, interactive & 3D, brand kits, SaaS apps, AI & automation by ${siteConfig.name} — LEXUS Creative Studios.`,
 };
 
 export default function ServicesPage() {

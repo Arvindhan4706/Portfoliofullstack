@@ -137,7 +137,7 @@ export const BelieveSection = () => {
               <div className="md:col-span-3 text-[10px] tracking-[0.16em] uppercase text-[#f4f4f2]/45 leading-relaxed">
                 {siteConfig.name}
                 <br />
-                Nexus Creative Studios
+                LEXUS Creative Studios
                 <br />
                 Philosophy
               </div>

@@ -46,7 +46,7 @@ export const AgencySection = () => {
             {/* Pure-white seamless studio artwork melted into light veil via mix-blend-multiply */}
             <div className="relative w-full max-w-[920px] aspect-[3/2] mx-auto">
               <Image
-                src="/teseract/agency_astronaut_brain.jpg"
+                src="/assets/agency/agency-astronaut-body.webp"
                 alt="Minimalist editorial artwork of a floating astronaut beneath a sculptural crimson brain"
                 fill
                 sizes="(max-width: 1024px) 100vw, 920px"
@@ -160,7 +160,7 @@ export const AgencySection = () => {
                 href="/about"
                 className="group inline-flex items-center gap-2 text-[12px] text-[#0b0b0b]/68 hover:text-[#0b0b0b] transition-colors"
               >
-                <span>Who we are and why Nexus Creative Studios exists</span>
+                <span>Who we are and why LEXUS Creative Studios exists</span>
                 <ArrowRight
                   size={13}
                   className="transition-transform group-hover:translate-x-1"
@@ -172,7 +172,7 @@ export const AgencySection = () => {
           <Reveal delay={0.08} className="lg:col-span-6 relative">
             <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[24px]">
               <Image
-                src="/teseract/agency_clients_collab.jpg"
+                src="/assets/agency/agency-meeting.webp"
                 alt="Overhead editorial studio photograph of two collaborators shaking hands across a round white table"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"

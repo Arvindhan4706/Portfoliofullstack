@@ -42,7 +42,7 @@ export const IdeaSection = () => {
       {/* Upper Giant Headline + Gloved Hand Pulling Thread with Callout Node Lines */}
       <div className="relative max-w-[1440px] mx-auto pt-20 md:pt-32">
         <div className="px-6 md:px-12 flex items-center justify-end mb-4 text-[10px] sm:text-[11px] tracking-[0.14em] uppercase text-[#f4f4f2]/55">
-          <span>{`ARVINDHAN SM`} · Nexus Creative Studios</span>
+          <span>{`ARVINDHAN SM`} · LEXUS Creative Studios</span>
         </div>
 
         <Reveal className="relative z-10 px-6 md:px-12">
@@ -57,7 +57,7 @@ export const IdeaSection = () => {
         <div className="relative w-full max-w-[1440px] mx-auto -mt-4 sm:-mt-8 md:-mt-12 overflow-hidden select-none">
           <div className="relative aspect-[16/7.2] w-full">
             <Image
-              src="/teseract/idea_thread.jpg"
+              src="/assets/idea/idea-hand-dk.webp"
               alt="Minimalist studio photograph of a gloved hand pinching a taut silver thread"
               fill
               sizes="100vw"
@@ -141,7 +141,7 @@ export const IdeaSection = () => {
           <div className="relative rounded-[28px] overflow-hidden bg-[#0b0b0b]">
             <div className="relative aspect-[16/10] w-full">
               <Image
-                src="/teseract/idea_laptop.jpg"
+                src="/assets/projects/sterling-industrial.png"
                 alt="Modern silver laptop resting on sculptural travertine stone slabs"
                 fill
                 sizes="(max-width: 1024px) 100vw, 66vw"

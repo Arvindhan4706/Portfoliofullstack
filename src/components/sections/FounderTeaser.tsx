@@ -17,7 +17,7 @@ export const FounderTeaser = () => {
       <div className="max-w-[1344px] mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
         <Reveal className="lg:col-span-6 space-y-5">
           <span className="inline-flex items-center rounded-full bg-[#0b0b0b] text-[#f4f4f2] px-3.5 py-1.5 text-[10px] tracking-[0.16em] uppercase font-medium">
-            The Person Behind Nexus Creative Studios
+            The Person Behind LEXUS Creative Studios
           </span>
           <h2
             aria-label={siteConfig.name}

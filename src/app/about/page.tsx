@@ -4,7 +4,7 @@ import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Who We Are",
-  description: `About ${siteConfig.name} and Nexus Creative Studios — ${siteConfig.education.degree} at ${siteConfig.education.institution}.`,
+  description: `About ${siteConfig.name} and LEXUS Creative Studios — ${siteConfig.education.degree} at ${siteConfig.education.institution}.`,
 };
 
 export default function AboutPage() {

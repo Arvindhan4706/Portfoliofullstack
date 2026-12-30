@@ -4,7 +4,6 @@ import {
   AudioWaveform,
   FileText,
   GitBranch,
-  Lock,
   ShoppingBag,
 } from "lucide-react";
 import { Project, SchematicVariant } from "@/data/projects";
@@ -216,36 +215,6 @@ export const ProjectSchematic = ({
           <div className="text-[10px] text-[#f4f4f2]/45 flex items-center justify-between border-t border-white/[0.08] pt-2 font-mono">
             <span>CLOUDINARY + EXPRESS</span>
             <span>Source Available</span>
-          </div>
-        </>
-      )}
-
-      {project.schematic === "orgi" && (
-        <>
-          <div className="flex items-center justify-between">
-            <span className="inline-flex items-center gap-1.5 text-[11px] text-[#f4f4f2] uppercase tracking-[0.08em]">
-              <Lock size={13} className="text-[#f75817]" /> ORGI Instruments
-            </span>
-            <span className="text-[10px] px-2.5 py-0.5 rounded-full border border-[#f75817]/40 bg-[#f75817]/10 text-[#f75817] uppercase">
-              Private Repo
-            </span>
-          </div>
-          <div className="grid grid-cols-3 gap-2 my-auto">
-            <div className="rounded-[12px] bg-black/80 border border-white/[0.09] p-2.5">
-              <div className="text-[9px] text-[#f4f4f2]/50 uppercase">Catalogue</div>
-              <div className="text-[12px] font-light text-[#f4f4f2] mt-0.5">Sensors</div>
-            </div>
-            <div className="rounded-[12px] bg-black/80 border border-white/[0.09] p-2.5">
-              <div className="text-[9px] text-[#f75817] uppercase">Roles</div>
-              <div className="text-[12px] font-light text-[#f4f4f2] mt-0.5">QM / CEO / MD</div>
-            </div>
-            <div className="rounded-[12px] bg-black/80 border border-white/[0.09] p-2.5">
-              <div className="text-[9px] text-[#f4f4f2]/50 uppercase">Storage</div>
-              <div className="text-[12px] font-light text-[#f4f4f2] mt-0.5">GitHub Flow</div>
-            </div>
-          </div>
-          <div className="text-[10px] text-[#f4f4f2]/45 border-t border-white/[0.08] pt-2 font-mono">
-            CONFIDENTIAL CLIENT DETAILS OMITTED
           </div>
         </>
       )}

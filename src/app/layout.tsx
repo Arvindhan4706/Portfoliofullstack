@@ -23,18 +23,18 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: `${siteConfig.name} | Nexus Creative Studios — Creative Website Design & AI Studio`,
+    default: `${siteConfig.name} | LEXUS Creative Studios — Creative Website Design & AI Studio`,
     template: `%s | ${siteConfig.name}`,
   },
   description:
-    "We don’t build ordinary websites. Interactive, thoughtful, and tailor-made web platforms and AI-powered digital experiences by Arvindhan SM — Nexus Creative Studios.",
+    "We don’t build ordinary websites. Interactive, thoughtful, and tailor-made web platforms and AI-powered digital experiences by Arvindhan SM — LEXUS Creative Studios.",
   metadataBase: new URL(siteConfig.siteUrl),
   alternates: {
     canonical: siteConfig.siteUrl,
   },
   keywords: [
     "Arvindhan SM",
-    "Nexus Creative Studios",
+    "LEXUS Creative Studios",
     "Website Design Studio",
     "Full-Stack Developer",
     "AI Engineer",
@@ -47,17 +47,17 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: siteConfig.name, url: siteConfig.github }],
   openGraph: {
-    title: `${siteConfig.name} | Nexus Creative Studios — Creative Website Design & AI Studio`,
+    title: `${siteConfig.name} | LEXUS Creative Studios — Creative Website Design & AI Studio`,
     description:
       "We create interactive, thoughtful and tailor-made digital experiences for businesses that want to be different.",
     url: siteConfig.siteUrl,
-    siteName: `${siteConfig.name} — Nexus Creative Studios`,
+    siteName: `${siteConfig.name} — LEXUS Creative Studios`,
     type: "website",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} | Nexus Creative Studios`,
+    title: `${siteConfig.name} | LEXUS Creative Studios`,
     description:
       "We create interactive, thoughtful and tailor-made digital experiences for businesses that want to be different.",
   },

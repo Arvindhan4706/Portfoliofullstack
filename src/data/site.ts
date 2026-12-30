@@ -50,8 +50,8 @@ export const siteConfig = {
     degree: "B.Tech — Artificial Intelligence and Data Science",
     institution: "Chennai Institute of Technology",
     location: "Chennai, India",
-    graduation: "November 2027",
-    status: "B.Tech AI & Data Science · Expected Graduation: November 2027",
+    graduation: "May 2028",
+    status: "B.Tech AI & Data Science · Expected Graduation: May 2028",
   },
   location: "Chennai, India",
   email: "arvindhan476@gmail.com",
@@ -65,13 +65,13 @@ export const siteConfig = {
     "Booking select client web platforms, AI workflow integrations, and full-stack product builds.",
   about: {
     intro:
-      "I am Arvindhan SM, a B.Tech Artificial Intelligence and Data Science student at Chennai Institute of Technology (expected graduation: November 2027). Alongside my academic work, I run Nexus Creative Studios, an independent digital development practice building production websites, full-stack systems, and applied AI tools for real businesses and teams.",
+      "I am Arvindhan SM, founder of LEXUS Creative Studios and a B.Tech Artificial Intelligence & Data Science engineer at Chennai Institute of Technology (Class of May 2028), focused on turning complex technical problems into dependable software products, full-stack platforms, and applied AI systems.",
     engineeringApproach:
       "My work starts from the underlying system rather than just the surface UI: parsing code into Tree-sitter ASTs and dependency graphs in CodeMind, processing 16 kHz audio waveforms through PyTorch graph attention networks in VoiceGuard AI, or architecting tenant-isolated portals with Drizzle ORM, PostgreSQL, and Decimal.js in LedgerOS.",
     researchInterests:
       "My technical and research interests center on multi-representation code intelligence, explainable threat detection, real-time audio anti-spoofing, and reproducible MLOps pipelines that remain honest about dataset scope, evaluation bounds, and failure modes.",
     productApproach:
-      "Whether shipping an industrial B2B platform like MECELFAB, a real-time multiplayer quiz engine like ANDZEE, or a private calibration workflow platform for ORGI Instruments & Sensors, I focus on end-to-end architecture — from data schemas and API contracts to accessible, responsive interfaces.",
+      "Whether shipping an industrial B2B platform like MECELFAB, a real-time multiplayer quiz engine like ANDZEE, or a tenant-isolated operations platform like LedgerOS, I focus on end-to-end architecture — from data schemas and API contracts to accessible, responsive interfaces.",
   },
   navLinks: [
     { name: "About", href: "/#about" },
@@ -229,10 +229,6 @@ export const siteConfig = {
           name: "SQLite & SQLAlchemy",
           usedIn: ["Voyage AI", "Nritya Laya", "Veda Aura", "AstroHealth"],
         },
-        {
-          name: "GitHub-Based Content Storage",
-          usedIn: ["ORGI Instruments & Sensors"],
-        },
       ],
     },
     {
@@ -312,7 +308,7 @@ export const siteConfig = {
         },
         {
           name: "QRCode & GitHub Workflows",
-          usedIn: ["LedgerOS", "Tamil Nadu SmartCare", "YouthFest 2026", "ORGI Instruments"],
+          usedIn: ["LedgerOS", "Tamil Nadu SmartCare", "YouthFest 2026"],
         },
       ],
     },
@@ -326,18 +322,16 @@ export const siteConfig = {
       period: "Offer: 14 Dec 2026 · Starts: 21 Dec 2026",
       location: "Chennai, India",
       summary:
-        "Incoming Software Development Intern (stipend: ₹15,000), following ongoing work on ORGI's private corporate website, product catalogue, and GitHub-backed administrative publishing platform.",
+        "Incoming Software Development Intern (stipend: ₹15,000).",
       contributions: [
-        "Internship offer received on 14 December 2026 with scheduled start date on 21 December 2026 (not yet started as of 15 December 2026).",
-        "Separately building ORGI's private corporate & calibration catalogue platform with QM, CEO, MD, and staff review/approval workflows (In Development).",
+        "Internship offer received on 14 December 2026 with scheduled start date on 21 December 2026.",
       ],
-      technologies: ["Next.js", "TypeScript", "GitHub Content Storage", "Automated Workflows"],
-      projectSlug: "orgi-instruments",
+      technologies: ["Next.js", "TypeScript", "Automated Workflows"],
     },
     {
       id: "nexora-digital",
       title: "Founder & Independent Developer",
-      organization: "Nexus Creative Studios",
+      organization: "LEXUS Creative Studios",
       category: "Independent Practice",
       period: "2025 — Present",
       location: "Chennai, India",

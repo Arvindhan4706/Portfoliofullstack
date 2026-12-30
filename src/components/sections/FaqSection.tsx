@@ -10,8 +10,8 @@ import { CornerDots, Reveal, STUDIO_EASE } from "@/components/motion/MotionPrimi
 
 const faqs = [
   {
-    q: "What does Nexus Creative Studios do?",
-    a: "Nexus Creative Studios is the independent web design, full-stack development, and applied AI practice founded by Arvindhan SM. We create interactive, thoughtful and tailor-made websites and digital experiences for businesses that want to be different.",
+    q: "What does LEXUS Creative Studios do?",
+    a: "LEXUS Creative Studios is the independent web design, full-stack development, and applied AI practice founded by Arvindhan SM. We create interactive, thoughtful and tailor-made websites and digital experiences for businesses that want to be different.",
   },
   {
     q: "I want a website for my business. Where do I start?",
@@ -71,7 +71,7 @@ const faqs = [
   },
   {
     q: "Who builds the projects?",
-    a: "Every project is architected and engineered directly by Arvindhan SM — founder of Nexus Creative Studios and B.Tech AI & Data Science engineer at Chennai Institute of Technology (expected graduation: November 2027) — with zero agency middlemen.",
+    a: "Every project is architected and engineered directly by Arvindhan SM — founder of LEXUS Creative Studios and B.Tech AI & Data Science engineer at Chennai Institute of Technology (expected graduation: May 2028) — with zero agency middlemen.",
   },
 ];
 

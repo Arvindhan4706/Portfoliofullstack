@@ -55,11 +55,6 @@
       "source": "/(.*)/index.html",
       "destination": "/$1/",
       "permanent": true
-    },
-    {
-      "source": "/projects/one-piece/",
-      "destination": "/work/",
-      "permanent": true
     }
   ],
   "headers": [

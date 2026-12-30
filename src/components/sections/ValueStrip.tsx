@@ -9,7 +9,7 @@ export const ValueStrip = () => {
     "NEXT.JS & TYPESCRIPT SYSTEMS",
     "FASTAPI & SOCKET.IO BACKENDS",
     "DRIZZLE & PRISMA POSTGRESQL",
-    "Nexus Creative Studios STUDIO",
+    "LEXUS Creative Studios STUDIO",
   ];
 
   return (

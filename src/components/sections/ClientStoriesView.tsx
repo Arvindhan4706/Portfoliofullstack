@@ -120,7 +120,7 @@ export const ClientStoriesView = () => {
 
             <div className="relative z-[2] flex flex-col sm:items-end gap-1.5">
               <a
-                href={`mailto:${siteConfig.email}?subject=Project%20Review%20%E2%80%94%20Nexus%20Creative%20Studios`}
+                href={`mailto:${siteConfig.email}?subject=Project%20Review%20%E2%80%94%20LEXUS%20Creative%20Studios`}
                 className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#0b0b0b] text-[#f4f4f2] px-7 py-3 text-[13px] font-medium hover:bg-black transition-transform hover:scale-[1.02]"
               >
                 <RollText>Leave a Review</RollText>

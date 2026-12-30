@@ -157,7 +157,7 @@ const CursorPill = () => {
 };
 
 const assistantPrompts = [
-  "Hi, I'm the Nexus Creative Studios assistant. Ask me anything about the studio.",
+  "Hi, I'm the LEXUS Creative Studios assistant. Ask me anything about the studio.",
   "Planning a website? Ask me how we work.",
   "Curious what we build? Ask me.",
   "Selling online? Ask me about online stores.",
@@ -179,7 +179,7 @@ const assistantReplies: { q: string; a: string; href?: string; cta?: string }[] 
   },
   {
     q: "Can I see your work?",
-    a: "Every build is backed by real source code or a live deployment URL — 20 verified builds across web design, SaaS, client platforms, and AI systems.",
+    a: "Every build is backed by real source code or a live deployment URL — 19 GitHub-backed builds across web design, SaaS, client platforms, and AI systems.",
     href: "/projects",
     cta: "Explore The Work",
   },
@@ -220,7 +220,7 @@ const QuickLauncher = () => {
             <div className="flex items-start justify-between gap-2 pb-2.5 border-b border-white/[0.08]">
               <div>
                 <div className="text-[13px] font-medium">
-                  Nexus Creative Studios Studio Assistant
+                  LEXUS Creative Studios Studio Assistant
                 </div>
                 <div className="text-[11px] text-[#f4f4f2]/55 mt-0.5">
                   Answers from this site. Anything else goes to Arvindhan.

@@ -26,7 +26,7 @@ const drawerLinks = [
   { name: "Client Stories", href: "/client-stories" },
   { name: "Research", href: "/research" },
   { name: "Tech Stack", href: "/tech-stack" },
-  { name: "Nexus Creative Studios", href: "/nexora" },
+  { name: "LEXUS Creative Studios", href: "/nexora" },
   { name: "Resume", href: "/resume" },
 ];
 
@@ -81,7 +81,7 @@ export const Navbar = () => {
               {siteConfig.name}
             </span>
             <span className="text-[9px] font-normal tracking-[0.26em] opacity-65 uppercase mt-1">
-              Nexus Creative Studios
+              LEXUS Creative Studios
             </span>
           </div>
         </Link>

@@ -5,7 +5,7 @@ import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Our Approach",
-  description: `How an idea becomes a real product — the 9-step approach, leadership, and verified engineering journey of ${siteConfig.name} and Nexus Creative Studios.`,
+  description: `How an idea becomes a real product — the 9-step approach, leadership, and verified engineering journey of ${siteConfig.name} and LEXUS Creative Studios.`,
 };
 
 export default function ExperiencePage() {

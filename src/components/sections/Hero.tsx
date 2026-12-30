@@ -36,7 +36,7 @@ const masonryHeights = [
   "h-[240px] md:h-[280px]",
 ];
 
-// Split all 20 projects cleanly across 4 staggered vertical gallery columns
+// Split all 19 GitHub projects cleanly across 4 staggered vertical gallery columns
 const galleryColumns = [
   projects.filter((_, i) => i % 4 === 0),
   projects.filter((_, i) => i % 4 === 1),
@@ -172,7 +172,7 @@ export const Hero = () => {
         </div>
       </div>
 
-      {/* Full-Bleed 4-Column Masonry Work Gallery Wall (All 20 Projects) */}
+      {/* Full-Bleed 4-Column Masonry Work Gallery Wall (All 19 GitHub Projects) */}
       <div className="relative">
         {/* Sticky Pause Motion control (.hero-gallery__ui pattern) */}
         <div className="pointer-events-none absolute inset-0 z-20 flex flex-col items-end px-4 md:px-7 py-3">

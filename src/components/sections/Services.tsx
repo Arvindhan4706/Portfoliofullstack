@@ -175,7 +175,7 @@ const trioRowTwo: ServiceItem[] = [
       { label: "AI Interfaces", Icon: Sparkles },
     ],
     moreCount: 3,
-    previewImg: "/teseract/services_3d_prism.jpg",
+    previewImg: "/assets/projects/cybershield.png",
     previewLabel: "CyberShield AI",
     previewHref: "/projects/cybershield-ai",
     accentBg: "bg-[#eaeae8]",

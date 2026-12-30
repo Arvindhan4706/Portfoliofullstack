@@ -115,7 +115,7 @@ const detailedServices: DetailedService[] = [
     chips: ["AI Experiences", "Workflow Automation", "AI Interfaces", "Internal Tools", "Intelligent Dashboards", "API Integrations"],
     dark: false,
     prismCenterpiece: true,
-    previewImg: "/teseract/services_3d_prism.jpg",
+    previewImg: "/assets/projects/cybershield.png",
     previewLabel: "AI & Automation",
     previewHref: "/projects/cybershield-ai",
   },
@@ -404,7 +404,7 @@ export const WhatWeCreateView = () => {
                     Kit 01
                   </span>
                   <h3 className="text-[24px] font-light tracking-[-0.03em]">
-                    Nexus Creative Studios
+                    LEXUS Creative Studios
                   </h3>
                 </div>
                 <span className="text-[11px] text-[#f4f4f2]/45 uppercase tracking-[0.1em]">
@@ -413,26 +413,26 @@ export const WhatWeCreateView = () => {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
-                <div className="sm:col-span-2 relative h-28 rounded-[18px] overflow-hidden border border-white/15 bg-[#060606]">
+                <div className="sm:col-span-2 relative h-28 rounded-[18px] overflow-hidden border border-white/15 bg-black">
                   <Image
-                    src="/brand/nexora-logo.svg"
-                    alt="Nexus Creative Studios full logo lockup"
+                    src="/assets/brand/lexus-logo-dark.jpg"
+                    alt="LEXUS Creative Studios dark logo lockup"
                     fill
                     sizes="360px"
                     loading="eager"
                     unoptimized
-                    className="object-contain p-3"
+                    className="object-contain p-2"
                   />
                 </div>
-                <div className="relative h-28 rounded-[18px] overflow-hidden border border-white/15 bg-[#060606]">
+                <div className="relative h-28 rounded-[18px] overflow-hidden border border-white/15 bg-white">
                   <Image
-                    src="/brand/nexora-mark.svg"
-                    alt="Nexus Creative Studios geometric logo mark"
+                    src="/assets/brand/lexus-logo-light.jpg"
+                    alt="LEXUS Creative Studios light logo lockup"
                     fill
                     sizes="140px"
                     loading="eager"
                     unoptimized
-                    className="object-contain p-3"
+                    className="object-contain p-2"
                   />
                 </div>
               </div>

@@ -4,7 +4,7 @@ import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Privacy",
-  description: `How ${siteConfig.name} and Nexus Creative Studios handle contact form details.`,
+  description: `How ${siteConfig.name} and LEXUS Creative Studios handle contact form details.`,
 };
 
 export default function PrivacyPage() {

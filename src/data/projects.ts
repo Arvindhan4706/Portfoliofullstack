@@ -27,7 +27,6 @@ export type SchematicVariant =
   | "vedaaura"
   | "andzee"
   | "ledgeros"
-  | "orgi"
   | "atmosyn"
   | "smartcare"
   | "youthfest"
@@ -1900,85 +1899,6 @@ export const projects: Project[] = [
       resultsAndLimitations: [
         "Live preview deployed on Vercel (`ledgeros-pi.vercel.app`).",
         "Conditionally production-ready: full production deployment requires configuring external PostgreSQL backup/restore procedures, `SESSION_SECRET`, and SMTP environment variables.",
-      ],
-    },
-  },
-  {
-    slug: "orgi-instruments",
-    title: "ORGI Instruments & Sensors",
-    tagline: "Private Corporate Catalogue & GitHub-Backed Approval Workflow Platform",
-    featured: false,
-    categories: [
-      "Full-Stack Development",
-      "Web Applications",
-      "Client & Organizational Projects",
-    ],
-    primaryCategoryLabel: "Private Client Platform (In Development)",
-    originType: "Client & Organizational",
-    status: "In Development",
-    isPrivateRepo: true,
-    shortDescription:
-      "Private client platform for an instrumentation and calibration business, featuring a corporate website, product catalogue, role-based administrative workflows (QM, CEO, MD, staff), review/approval processes, and automated GitHub-backed content publishing.",
-    problem:
-      "An instrumentation and calibration business needed a unified corporate presence and structured internal approval workflow for catalogue updates, documents, and images without heavy database infrastructure.",
-    contribution:
-      "Architecting and developing the corporate website, product catalogue, multi-role review/approval workflows, and automated GitHub-backed publishing pipeline.",
-    technologies: [
-      "Next.js",
-      "TypeScript",
-      "Tailwind CSS",
-      "GitHub-Based Content Storage",
-      "Automated Publishing Workflows",
-    ],
-    capabilities: [
-      "Corporate website & structured instrumentation/calibration product catalogue",
-      "Administrative access with QM, CEO, MD, and staff role workflows",
-      "Multi-stage review and approval processes before publishing",
-      "GitHub-based content storage with automated publishing & document/image management",
-    ],
-    schematic: "orgi",
-    caseStudy: {
-      overview:
-        "ORGI Instruments & Sensors is a private client engagement building a corporate website, product catalogue, and internal administrative workflow platform for an instrumentation and calibration business. The project is currently In Development.",
-      problemStatement:
-        "Publishing technical calibration catalogues and corporate updates requires structured sign-off across Quality Management (QM), executive leadership (CEO, MD), and staff while keeping operational hosting lean.",
-      objectives: [
-        "Deliver a clear corporate presentation and searchable instrumentation/calibration catalogue.",
-        "Implement role-scoped administrative workflows for QM, CEO, MD, and staff.",
-        "Use GitHub-based content storage and automated publishing workflows for traceable, versioned updates.",
-      ],
-      solution:
-        "Designing a Next.js + TypeScript web platform backed by GitHub-based content storage and automated publishing pipelines, with role-gated review/approval states and document/image management.",
-      architectureSummary:
-        "Next.js frontend & admin workflow UI backed by GitHub-based content storage and automated publishing workflows (confidential client details omitted).",
-      architectureLayers: [
-        {
-          layer: "Public Corporate & Catalogue UI",
-          components: ["Company Presentation", "Instrumentation & Calibration Catalogue"],
-          responsibility: "Presents verified product specifications and calibration services to clients.",
-        },
-        {
-          layer: "Approval & Publishing Workflow",
-          components: ["QM / CEO / MD / Staff Roles", "Review & Approval States", "GitHub Content Storage"],
-          responsibility: "Governs content, document, and image updates through traceable automated publishing.",
-        },
-      ],
-      coreFeatures: [
-        "Corporate catalogue and instrumentation/calibration presentation.",
-        "QM, CEO, MD, and staff administrative workflows with review and approval.",
-        "Document and image management backed by GitHub-based content storage.",
-      ],
-      roleAndContributions: [
-        "Full-stack developer building the private client platform (In Development), alongside an incoming Software Development Intern role starting 21 December 2026.",
-      ],
-      engineeringChallenges: [
-        "Designing reliable multi-role review/approval state transitions on top of GitHub-based content storage without exposing confidential client internals.",
-      ],
-      testingAndValidation: [
-        "Active development and internal client review; confidential repository and staging details are kept private.",
-      ],
-      resultsAndLimitations: [
-        "Currently In Development as a private client project; no public repository or public deployment URL is exposed.",
       ],
     },
   },
