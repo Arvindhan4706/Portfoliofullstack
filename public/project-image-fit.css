@@ -312,3 +312,188 @@ img[src*="/assets/media/"] {
 .fdr-roles .fdr-nw {
   white-space: normal !important;
 }
+
+/* --- Idea Section: redesigned circular radial interactive graph (other elements untouched) --- */
+.hx-idea-core.hx-constellation.hx-constellation--hub {
+  position: absolute !important;
+  left: 50% !important;
+  top: 23.5% !important;
+  transform: translateX(-50%) !important;
+  width: clamp(320px, 34vw, 460px) !important;
+  height: clamp(320px, 34vw, 460px) !important;
+  aspect-ratio: 1 !important;
+  border-radius: 50% !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(251, 38, 41, 0.14) 0%, rgba(251, 38, 41, 0.03) 34%, transparent 66%),
+    repeating-radial-gradient(circle at 50% 50%, transparent 0 46px, rgba(255, 255, 255, 0.045) 46px 47px),
+    rgba(9, 9, 12, 0.78) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  box-shadow:
+    0 30px 70px -24px rgba(0, 0, 0, 0.94),
+    0 0 0 1px rgba(255, 255, 255, 0.04),
+    inset 0 0 48px rgba(0, 0, 0, 0.7) !important;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  cursor: pointer;
+  z-index: 3;
+  overflow: visible !important;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.hx-idea-core.hx-constellation.hx-constellation--hub::before {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.13);
+  pointer-events: none;
+  animation: hx-orbit-spin 42s linear infinite;
+}
+
+.hx-idea-core.hx-constellation.hx-constellation--hub::after {
+  content: "";
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  border: 1px solid rgba(251, 38, 41, 0.22);
+  pointer-events: none;
+}
+
+@keyframes hx-orbit-spin {
+  to { transform: rotate(360deg); }
+}
+
+.hx-idea-core.hx-constellation.hx-constellation--hub:hover {
+  border-color: rgba(251, 38, 41, 0.45) !important;
+  box-shadow:
+    0 34px 80px -24px rgba(251, 38, 41, 0.26),
+    0 0 0 1px rgba(251, 38, 41, 0.18),
+    inset 0 0 54px rgba(0, 0, 0, 0.7) !important;
+}
+
+.hx-constellation__cv {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 50%;
+}
+
+.hx-idea-core__mark {
+  position: relative;
+  z-index: 2;
+  width: clamp(54px, 5.2vw, 76px);
+  height: clamp(54px, 5.2vw, 76px);
+  object-fit: contain;
+  filter: drop-shadow(0 0 28px rgba(251, 38, 41, 0.5));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.hx-constellation:hover .hx-idea-core__mark {
+  transform: scale(1.1) rotate(8deg);
+}
+
+/* Hide boxy corner ticks for the circular radial design */
+.hx-corner {
+  display: none !important;
+}
+
+/* Symmetrical orbital discipline nodes resting on the outer ring */
+.hx-node {
+  position: absolute;
+  z-index: 4;
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(11, 11, 15, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: rgba(244, 244, 242, 0.92);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.85);
+  transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hx-node::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: #fb2629;
+  box-shadow: 0 0 9px #fb2629;
+  vertical-align: middle;
+}
+
+.hx-node:hover,
+.hx-node.is-active {
+  border-color: rgba(251, 38, 41, 0.9);
+  background: rgba(32, 10, 13, 0.96);
+  color: #fff;
+  transform: scale(1.07);
+  box-shadow: 0 0 0 1px rgba(251, 38, 41, 0.35), 0 16px 34px -10px rgba(251, 38, 41, 0.52);
+}
+
+.hx-node--tl { top: 12%; left: -12%; }
+.hx-node--tr { top: 12%; right: -6%; }
+.hx-node--bl { bottom: 14%; left: -6%; }
+.hx-node--br { bottom: 14%; right: -16%; }
+
+.hx-constellation__tag {
+  position: absolute;
+  bottom: -36px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(12, 12, 16, 0.85);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(244, 244, 242, 0.65);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hx-idea-core.hx-constellation.hx-constellation--hub::before {
+    animation: none;
+  }
+}
+
+@media (max-width: 799.98px) {
+  .hx-idea-core.hx-constellation.hx-constellation--hub {
+    left: 50% !important;
+    top: 46% !important;
+    transform: translate(-50%, -50%) !important;
+    width: 240px !important;
+    height: 240px !important;
+  }
+  .hx-node {
+    font-size: 9px;
+    padding: 6px 10px;
+  }
+  .hx-node--tl { top: 4%; left: -18%; }
+  .hx-node--tr { top: 4%; right: -10%; }
+  .hx-node--bl { bottom: 6%; left: -10%; }
+  .hx-node--br { bottom: 6%; right: -22%; }
+  .hx-constellation__tag {
+    bottom: -34px;
+    font-size: 8px;
+    max-width: 90vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
